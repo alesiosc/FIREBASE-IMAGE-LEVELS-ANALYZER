@@ -1,0 +1,21 @@
+zone-extractor-app/
+│
+├── packages/
+│   │
+│   ├── ui-app/                 # The Electron/React Frontend Application
+│   │   ├── src/
+│   │   │   ├── components/     # Reusable React UI components
+│   │   │   ├── main.js         # Electron's main process entry point
+│   │   │   └── index.js        # React app's renderer process entry point
+│   │   └── package.json
+│   │
+│   └── analysis-service/       # The Python/FastAPI Backend Service
+│       ├── app/
+│       │   ├── api/            # API endpoint definitions (e.g., /analyze)
+│       │   ├── core/           # The core zoning algorithm and logic
+│       │   └── main.py         # FastAPI application startup
+│       └── requirements.txt
+│
+├── docs/                       # Project documentation (PRD, Architecture)
+│
+└── package.json                # Root monorepo package.json to manage workspaces

@@ -1,0 +1,33 @@
+- **Introduction**
+    - This document outlines the overall project architecture. The project will be built from scratch, not based on a pre-existing template.
+- **High-Level Architecture**
+    - The system is a cross-platform desktop application using a **Local Client-Server** model. An **Electron/React UI** communicates with a local **Python/FastAPI** analysis engine, all managed within a **monorepo**.
+- **Tech Stack**
+    - **UI**: Electron, React, Node.js
+    - **Backend**: Python, FastAPI
+    - **Image Processing**: OpenCV-Python
+    - **Packaging**: electron-builder
+- **Data Models**
+    - The system uses two core models: **Level** (a single data point) and **Zone** (a calculated group of levels).
+- **Components**
+    - **UI (Electron/React App)**: Manages the user interface and interactions.
+    - **Python Analysis Service (Updated)**: The core analysis engine. It now contains a **"Rule Set Manager"** to select the correct, ticker-specific zoning algorithm for each analysis.
+    - **AI Service Wrapper**: Handles all communication with the external OpenRouter AI provider.
+- **External APIs**
+    - **OpenRouter AI API**: Used for vision-based text extraction from chart images. Requires a Bearer Token for authentication.
+- **Core Workflow (Updated)**
+    - The workflow now includes a step where the **Python Analysis Service** consults the **Rule Set Manager** to retrieve the correct set of zoning rules based on the user-selected "Default Ticker."
+- **REST API Spec (Updated)**
+    - The `/analyze` endpoint's request body has been updated to include a `defaultTicker` field, allowing the UI to specify which set of rules to use.
+- **Database Schema**
+    - The MVP is **stateless** and does not require a database.
+- **Source Tree**
+    - A monorepo structure under `packages/` separates the `ui-app/` from the `analysis-service/`.
+- **Infrastructure and Deployment**
+    - The application is packaged into native desktop installers (e.g., `.exe`, `.dmg`) via an automated process using **GitHub Actions**.
+- **Error Handling Strategy**
+    - The application follows a strict **"stop-on-failure"** policy, halting any batch process and reporting a specific, plain-English error if any step fails.
+- **Coding Standards & Test Strategy**
+    - The project will use standard, modern best practices for linting, formatting, and testing for both the Python and JavaScript codebases, including unit, integration, and end-to-end tests.
+- **Security**
+    - The primary security measure is the safe handling of the **OpenRouter API key**, which must be loaded from a local `.env` file by the Python service and never packaged into the final application.

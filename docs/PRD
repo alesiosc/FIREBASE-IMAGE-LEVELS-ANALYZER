@@ -1,0 +1,49 @@
+- **Goals and Background Context**
+    - **Goals**: To generate trading zones with the highest possible degree of accuracy and precision, faithfully replicating an expert's manual analysis and inspiring user trust.
+    - **Background Context**: The current process for identifying trading zones is manual, subjective, and time-consuming. This project will create an automated desktop tool that applies a sophisticated, user-defined algorithm to chart images, increasing speed and consistency.
+
+---
+
+- **Requirements**
+    - **Functional Requirements**
+        - **FR1**: The system must allow the user to upload multiple chart images (up to 20) for analysis.
+        - **FR2**: The user must be able to configure all parameters of the zoning algorithm **and select a 'Default Ticker' (e.g., NQ, ES)** through a user interface.
+        - **FR3**: The system must process the uploaded images using the **correct, ticker-specific zoning algorithm** based on the user's selection.
+        - **FR4**: The system must display the generated zones and their component levels in a clear, readable format.
+        - **FR5**: The user must be able to export the results, which must include a **Custom Summary String** in the format `max_value,T1=count,...,min_value;`.
+    - **Non-Functional Requirements**
+        - **NFR1**: The application must be built using technologies that ensure zero operational cost.
+        - **NFR2**: The application must be delivered as a standalone desktop executable that can be launched from a desktop icon.
+
+---
+
+- **User Interface Design Goals**
+    - **Overall UX Vision**: A clean, data-focused interface that prioritizes speed and clarity.
+    - **Key Interaction Paradigms**: The tool will use standard desktop interactions: file selection, settings dropdowns, a **"Default Ticker" dropdown**, a primary "Analyze" button, and a scrollable, copyable results panel.
+    - **Core Screens and Views**: A single, primary application window will contain all controls and outputs.
+    - **Target Device and Platforms**: The application must be a cross-platform desktop tool (Windows, macOS).
+
+---
+
+- **Technical Assumptions**
+    - **Repository Structure**: **Monorepo** to manage the JavaScript frontend and Python backend.
+    - **Service Architecture**: **Local Client-Server** model where the Electron UI is the client and the Python analysis engine is the server.
+    - **Testing Requirements**: The project will require both **Unit + Integration Tests**.
+
+---
+
+- **Epic List**
+    - **Epic 1: Foundational Setup & Core Analysis Engine**: Establish the core desktop application, allow a user to process a batch of images with ticker selection, and display the results.
+    - **Epic 2: Batch Processing & Advanced Exporting**: Enhance user efficiency by fully implementing batch processing and the required data export formats.
+
+---
+
+- **Epic 1 Details**
+    - **Story 1.1: Initial Project Scaffolding**: Sets up the monorepo, Electron shell, and Python environment.
+    - **Story 1.2: Multiple Image Upload and Ticker Configuration**: Implements the UI for uploading up to 20 images and selecting the 'Default Ticker'.
+    - **Story 1.3: Core Algorithm Execution & Data Extraction**: Implements the backend logic to receive images and the default ticker, and to return both the final zones and the raw extracted levels for troubleshooting.
+    - **Story 1.4: Display Formatted Summary & Detailed Results**: Implements the UI for displaying the final summary string and the detailed breakdown of the zones.
+- **Epic 2 Details**
+    - **Story 2.1: Implement Batch Processing**: Implements the backend logic to handle an array of images with a single default ticker setting.
+    - **Story 2.2: Implement Detailed Results Export**: Adds a button to export the full, human-readable analysis to a file.
+    - **Story 2.3: Implement Custom Summary String Export**: Adds a button to export the specific, machine-readable summary string to a file.

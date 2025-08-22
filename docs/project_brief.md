@@ -1,0 +1,1 @@
+- **Problem Statement**    - The current method for identifying significant trading zones from chart data is manual, time-consuming, and inconsistent. The complex rules for what constitutes a valid zone are not formally documented, leading to

@@ -155,6 +155,9 @@ desktop.ini
 *.kate-swp
 *.org-id-locations
 
+# Pytest
+.pytest_cache/
+
 # Database
 *.db
 *.db3
@@ -223,3 +226,7 @@ application.log
 *.db
 New Text Document.txt
 0-DO_NOT_TOUCH
+
+# UI app
+ui-app/node_modules/
+packages/ui-app/node_modules/

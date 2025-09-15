@@ -1,0 +1,153 @@
+
+have we done a qa on the backend code- Epic 1
+    
+    This epic is foundational. Its purpose is to build the core local data processing engine, effectively replacing the old system's logic and removing the need for any external services. Each story represents a logical, sequential step toward achieving that goal.
+    
+    Please review the following stories and their acceptance criteria for Epic 1.
+    
+    ---
+    
+    ### **Epic 1: Local Data Processing Engine**
+    
+    **Goal**: To refactor the application's backend to become a fully self-contained data processing engine. This involves removing the dependency on external services by implementing local logic for image data extraction, analysis, grouping, and storage using a file-based database. This epic is complete when the application can successfully process uploaded screenshots and run a basic analysis using only local resources.
+    
+    ---
+    
+    ### **Story 1.1: Foundational Database Setup and Firebase Removal**
+    
+    - **As a** developer,
+    - **I want** to set up a local SQLite database and remove all Firebase-related code,
+    - **so that** the application has a clean, self-contained foundation for the new local data processing engine.
+    
+    **Acceptance Criteria:**
+    
+    1. A new service module (e.g., database_service.py) is created to handle all interactions with the local database.
+    2. The application initializes a local SQLite database file on startup if one does not already exist.
+    3. The services/firebase_service.py file is completely deleted from the project.
+    4. All imports and function calls related to the old Firebase service are removed from all other files (e.g., main.py, services/levels_service.py).
+    5. The application can be started and runs without any errors after these changes are made.
+    
+    ---
+    
+    ### **Story 1.2: Implement Image Data Extraction and Local Storage**
+    
+    - **As a** system,
+    - **I want** to implement the logic to extract level data from uploaded images and save it to the local SQLite database,
+    - **so that** user-provided screenshot data is processed and persisted locally for future analysis.
+    
+    **Acceptance Criteria:**
+    
+    1. The /api/upload endpoint correctly receives an image file from the user.
+    2. A new backend service successfully extracts structured level data (e.g., name, ticker, value) from the image content.
+    3. The extracted data is correctly saved into the local SQLite database, associated with the user-specified date.
+    4. The API endpoint returns a success response, including a count of the levels that were successfully processed.
+    5. The system provides a clear error message if the uploaded file is not a valid image or if no level data can be extracted.
+    
+    ---
+    
+    ### **Story 1.3: Implement New Local Grouping and Analysis Logic**
+    
+    - **As a** system,
+    - **I want** to develop and apply a new, more accurate grouping analysis to the extracted level data,
+    - **so that** the raw data is organized into meaningful groups required for the final summary.
+    
+    **Acceptance Criteria:**
+    
+    1. A new service module is created that contains the proprietary grouping logic.
+    2. This service takes the raw, extracted level data for a specific date from the database as input.
+    3. It applies the new grouping algorithm to the data.
+    4. The results of the grouping are saved back to the local SQLite database.
+    5. The new grouping logic is covered by unit tests that verify its accuracy with a predefined set of inputs and expected outputs.
+    
+    ---
+    
+    ### **Story 1.4: Refactor Analysis Endpoint to Use Local Data**
+    
+    - **As a** user,
+    - **I want** the main analysis to be generated using the new local data engine,
+    - **so that** I can see the results of the new, more accurate, self-contained processing.
+    
+    **Acceptance Criteria:**
+    
+    1. The /api/analyze endpoint is refactored to query the local SQLite database instead of any external service.
+    2. The endpoint retrieves the locally processed and grouped data for the date specified by the user.
+    3. The final analysis summary is calculated based *only* on this local data.
+    4. The endpoint returns the analysis summary in the same JSON format as the original application, ensuring the UI can display it correctly.
+    5. If no data exists in the local database for the requested date, the endpoint returns a clear and user-friendly message.
+
+- Epic 2
+    
+    Here is the breakdown for **Epic 2**, which focuses on creating the user-facing filtering feature.
+    
+    ---
+    
+    ### **Epic 2: Advanced Filtering Feature**
+    
+    **Goal**: To build a powerful, user-facing filtering feature on top of the new local data engine. This involves creating a new API endpoint to serve date-specific levels, developing a dynamic UI component for selecting exclusions, and integrating this filtering capability into the core analysis logic. This epic is complete when a user can successfully exclude specific levels or groups from the final analysis.
+    
+    ---
+    
+    ### **Story 2.1: Create API Endpoint for Date-Specific Levels**
+    
+    - **As a** frontend developer,
+    - **I want** a new API endpoint that provides all unique levels for a specific date,
+    - **so that** I can populate the advanced filtering UI component with the correct data.
+    
+    **Acceptance Criteria:**
+    
+    1. A new GET /api/levels/{date} endpoint is created in the Flask application.
+    2. When called with a valid date (e.g., 2023-10-27), the endpoint queries the local SQLite database.
+    3. The endpoint returns a JSON array of unique level objects available for that date.
+    4. Each object in the array contains the necessary fields for filtering (e.g., name, ticker, group).
+    5. If no levels are found for the given date, the endpoint returns an empty array [].
+    
+    ---
+    
+    ### **Story 2.2: Develop the Advanced Filter UI Component**
+    
+    - **As a** user,
+    - **I want** a new UI component that displays all available levels for a selected date and allows me to select exclusions,
+    - **so that** I can define the exact dataset for my analysis.
+    
+    **Acceptance Criteria:**
+    
+    1. A new, reusable Vue.js component (AdvancedLevelFilter.vue) is created.
+    2. When the component loads or the selected date changes, it calls the GET /api/levels/{date} endpoint to fetch the levels.
+    3. The component displays a searchable list of all individual levels with checkboxes.
+    4. The component dynamically generates "quick filter" buttons for deselecting entire groups (e.g., "Exclude all T1 for SPY").
+    5. The component correctly manages its internal state to track the user's individual and group exclusion selections.
+    
+    ---
+    
+    ### **Story 2.3: Integrate Filtering Logic into Backend Analysis**
+    
+    - **As a** system,
+    - **I want** to update the core analysis endpoint to accept and process a list of exclusions,
+    - **so that** the final analysis accurately reflects the user's filtering choices.
+    
+    **Acceptance Criteria:**
+    
+    1. The POST /api/analyze endpoint is modified to accept a new exclusions object in its request body.
+    2. The core analysis service logic is updated to parse this exclusions object.
+    3. The service correctly filters the dataset based on the user's selections *before* performing the main analysis calculation.
+    4. The backend logic is covered by unit tests that verify various exclusion scenarios (individual, group, and combined).
+    
+    ---
+    
+    ### **Story 2.4: Connect UI Filter to Backend Analysis**
+    
+    - **As a** user,
+    - **I want** my selections in the filter component to be used when I run the analysis,
+    - **so that** I can see the final, filtered results on the screen.
+    
+    **Acceptance Criteria:**
+    
+    1. The AdvancedLevelFilter.vue component is correctly integrated into the main App.vue view.
+    2. When the user clicks the "Run Analysis" button, the parent App.vue component retrieves the current exclusions state from the filter component.
+    3. The exclusions object is correctly included in the request body of the POST /api/analyze API call.
+    4. The final analysis results returned from the backend are successfully displayed in the UI.
+    5. The entire end-to-end flow is verified with an integration test.
+    
+    ---
+    
+    This concludes the story breakdown for both epics. We now have a complete and detailed **Product Requirements Document**.

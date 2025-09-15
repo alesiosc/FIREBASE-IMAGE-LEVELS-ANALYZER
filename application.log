@@ -23,3 +23,53 @@
 2025-09-01 19:45:16,198 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
 2025-09-01 19:45:16,199 - mcp.server.lowlevel.server - DEBUG - Dispatching request of type ListToolsRequest
 2025-09-01 19:45:16,199 - mcp.server.lowlevel.server - DEBUG - Response sent
+2025-09-14 18:55:51,241 - mcp.server.lowlevel.server - DEBUG - Initializing server 'agentmode'
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for ListToolsRequest
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for CallToolRequest
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for ListResourcesRequest
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for ReadResourceRequest
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for PromptListRequest
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for GetPromptRequest
+2025-09-14 18:55:51,245 - mcp.server.lowlevel.server - DEBUG - Registering handler for ListResourceTemplatesRequest
+2025-09-14 18:55:51,295 - logger - INFO - Parsed arguments: {'mysql:host': 'host', 'mysql:port': 'port', 'mysql:username': 'username', 'mysql:password': 'password', 'mysql:database_name': 'database_name', 'mysql:read_only': True}
+2025-09-14 18:55:51,295 - logger - INFO - Parsed arguments: {'mysql:host': 'host', 'mysql:port': 'port', 'mysql:username': 'username', 'mysql:password': 'password', 'mysql:database_name': 'database_name', 'mysql:read_only': True}
+2025-09-14 18:55:51,377 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-09-14 18:55:51,378 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-09-14 18:55:51,392 - logger - INFO - Setting up connections...
+2025-09-14 18:55:51,392 - logger - INFO - Setting up connections...
+2025-09-14 18:55:51,402 - logger - INFO - Creating tool for connection: mysql
+2025-09-14 18:55:51,402 - logger - INFO - Creating tool for connection: mysql
+2025-09-14 18:55:51,403 - logger - ERROR - Failed to create database connection: invalid literal for int() with base 10: 'port'
+2025-09-14 18:55:51,403 - logger - ERROR - Failed to create database connection: invalid literal for int() with base 10: 'port'
+2025-09-14 18:55:51,403 - logger - ERROR - Failed to connect to mysql
+2025-09-14 18:55:51,403 - logger - ERROR - Failed to connect to mysql
+2025-09-14 18:55:51,560 - mcp.server.lowlevel.server - DEBUG - Received message: root=InitializedNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
+2025-09-14 18:55:51,664 - mcp.server.lowlevel.server - DEBUG - Received message: <mcp.shared.session.RequestResponder object at 0x000002650C573610>
+2025-09-14 18:55:51,665 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-09-14 18:55:51,665 - mcp.server.lowlevel.server - DEBUG - Dispatching request of type ListToolsRequest
+2025-09-14 18:55:51,665 - mcp.server.lowlevel.server - DEBUG - Response sent
+2025-09-15 07:53:51,757 - mcp.server.lowlevel.server - DEBUG - Initializing server 'agentmode'
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for ListToolsRequest
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for CallToolRequest
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for ListResourcesRequest
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for ReadResourceRequest
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for PromptListRequest
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for GetPromptRequest
+2025-09-15 07:53:51,766 - mcp.server.lowlevel.server - DEBUG - Registering handler for ListResourceTemplatesRequest
+2025-09-15 07:53:51,857 - logger - INFO - Parsed arguments: {'mysql:host': 'host', 'mysql:port': 'port', 'mysql:username': 'username', 'mysql:password': 'password', 'mysql:database_name': 'database_name', 'mysql:read_only': True}
+2025-09-15 07:53:51,857 - logger - INFO - Parsed arguments: {'mysql:host': 'host', 'mysql:port': 'port', 'mysql:username': 'username', 'mysql:password': 'password', 'mysql:database_name': 'database_name', 'mysql:read_only': True}
+2025-09-15 07:53:51,858 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-09-15 07:53:51,858 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-09-15 07:53:51,905 - logger - INFO - Setting up connections...
+2025-09-15 07:53:51,905 - logger - INFO - Setting up connections...
+2025-09-15 07:53:51,922 - logger - INFO - Creating tool for connection: mysql
+2025-09-15 07:53:51,922 - logger - INFO - Creating tool for connection: mysql
+2025-09-15 07:53:51,923 - logger - ERROR - Failed to create database connection: invalid literal for int() with base 10: 'port'
+2025-09-15 07:53:51,923 - logger - ERROR - Failed to create database connection: invalid literal for int() with base 10: 'port'
+2025-09-15 07:53:51,923 - logger - ERROR - Failed to connect to mysql
+2025-09-15 07:53:51,923 - logger - ERROR - Failed to connect to mysql
+2025-09-15 07:53:54,121 - mcp.server.lowlevel.server - DEBUG - Received message: root=InitializedNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
+2025-09-15 07:53:54,311 - mcp.server.lowlevel.server - DEBUG - Received message: <mcp.shared.session.RequestResponder object at 0x000002A52C8C0F50>
+2025-09-15 07:53:54,311 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-09-15 07:53:54,311 - mcp.server.lowlevel.server - DEBUG - Dispatching request of type ListToolsRequest
+2025-09-15 07:53:54,312 - mcp.server.lowlevel.server - DEBUG - Response sent

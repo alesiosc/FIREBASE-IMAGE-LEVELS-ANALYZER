@@ -230,3 +230,11 @@ New Text Document.txt
 # UI app
 ui-app/node_modules/
 packages/ui-app/node_modules/
+
+# Python cache files
+*.pyc
+*.pyo
+*.pyd
+*.pyc
+*.pyo
+*.pyd

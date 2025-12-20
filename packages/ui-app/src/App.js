@@ -247,11 +247,7 @@ function App() {
 
       }
 
-      // Check threshold
-      if (Math.abs(level.value) < zoneThreshold) {
-        return false;
-      }
-
+      // Zone threshold is used during analysis to cap zone sizes, not for filtering levels here
       return true;
     });
   };
@@ -597,7 +593,7 @@ function App() {
 
                 <div className="threshold-control">
 
-                  <label htmlFor="threshold-slider">Minimum Zone Value (1-30): </label>
+                  <label htmlFor="threshold-slider">Maximum Zone Size (1-30): </label>
 
                   <input
 
@@ -623,7 +619,7 @@ function App() {
 
                 <p className="threshold-help">
 
-                  Levels below this threshold will be filtered out. Adjust to focus on significant levels.
+                  Zones larger than this threshold will be capped. Smaller zones are OK.
 
                 </p>
 

@@ -545,7 +545,6 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
         <h1>Firebase Image Levels Analyzer</h1>
 
         <div className="three-column-layout">
@@ -1194,7 +1193,7 @@ function App() {
 
                         <h3>Zones ({analysisResults.zones?.length || 0})</h3>
 
-                        <div style={{ maxHeight: '906px', overflowY: 'auto' }}>
+                        <div style={{ maxHeight: '906px', minHeight: '906px', overflowY: 'auto' }}>
                           {analysisResults.zones?.map((zone, zoneIndex) => {
                             const levels = zone.levels || [];
                             if (levels.length === 0) return null;

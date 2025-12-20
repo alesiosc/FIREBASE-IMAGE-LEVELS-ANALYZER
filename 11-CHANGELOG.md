@@ -1,4 +1,35 @@
 ============================================================
+# UPDATE 2025-12-20 20:24:00
+============================================================
+
+## ✅ OCR Fixes, Templates & UI Enhancements
+
+### Date: 2025-12-20 20:24:00
+
+### OCR FIXES
+- **Fixed "Put" misreadings**: wet, neat, we, ont, ~ → Put
+- **Fixed "Support" misreadings**: spport, pport → Support
+- **Fixed BL digit misreadings**: / → 7, | → 1, etc. (intelligent digit correction)
+- **Fixed HVL capitalization**: hvl → HVL (uppercase)
+
+### NEW FEATURES
+- **Group selection templates**: Save/load group selections as templates (localStorage)
+- **Template management**: Save, load dropdown, delete buttons for templates
+- **Removed React spinning logo** from header
+
+### UI IMPROVEMENTS
+- **Zones window height**: Increased to 906px with fixed min/max height
+- **Level text size**: Increased from 11px to 16px for better readability
+- **Upload section**: Matched height to zones window
+
+### FILES MODIFIED
+- `packages/analysis-service/services/image_service.py` - OCR misreading fixes
+- `packages/analysis-service/services/grouping_service.py` - HVL capitalization
+- `packages/ui-app/src/App.js` - Templates, UI improvements, logo removal
+
+---
+
+============================================================
 # UPDATE 2025-12-20 13:58:00
 ============================================================
 

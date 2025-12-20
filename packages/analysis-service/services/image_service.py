@@ -630,12 +630,20 @@ def fix_partial_level_names(level_name):
 
     # === OCR MISREADING CORRECTIONS ===
     # Fix common OCR misreadings where "Put" is read as various garbage
-    ocr_put_misreadings = ['wet', 'neat', 'we', 'wut', 'nut', 'net', 'pul', 'puf', 'pui', 'put.', 'pu+', 'pyt']
+    ocr_put_misreadings = ['wet', 'neat', 'we', 'wut', 'nut', 'net', 'pul', 'puf', 'pui', 'put.', 'pu+', 'pyt', 'ont', '~']
     for misread in ocr_put_misreadings:
         if level_name_lower.startswith(misread + ' '):
             level_name = 'Put ' + level_name[len(misread) + 1:]
             level_name_lower = level_name.lower()
             break
+    
+    # Fix "spport" -> "Support" and "pport" -> "Support" (OCR dropping letters)
+    if 'spport' in level_name_lower:
+        level_name = level_name.replace('Spport', 'Support').replace('spport', 'Support')
+        level_name_lower = level_name.lower()
+    if 'pport' in level_name_lower and 'support' not in level_name_lower:
+        level_name = level_name.replace('pport', 'Support')
+        level_name_lower = level_name.lower()
     
     # Fix common OCR misreadings where "Call" is read as garbage
     ocr_call_misreadings = ['cali', 'cal!', 'cail', 'cal.', 'coll', 'call.', 'ca11']
@@ -645,9 +653,31 @@ def fix_partial_level_names(level_name):
             level_name_lower = level_name.lower()
             break
 
-    # Handle "BL /" case (OCR misreading digits as slashes)
-    if level_name_lower == 'bl /':
-        return 'BL OCR_ERROR'
+    # Handle BL with OCR misreadings of digits
+    if level_name_lower.startswith('bl '):
+        bl_suffix = level_name[3:].strip()
+        bl_suffix_lower = bl_suffix.lower()
+        
+        # Common OCR misreadings of digits
+        ocr_digit_fixes = {
+            '/': '7',      # 7 often misread as /
+            '|': '1',      # 1 often misread as |
+            'i': '1',      # 1 often misread as i
+            'l': '1',      # 1 often misread as l
+            'o': '0',      # 0 often misread as o
+            's': '5',      # 5 often misread as s
+            'z': '2',      # 2 often misread as z
+            'b': '8',      # 8 often misread as b
+            'g': '9',      # 9 often misread as g
+            'q': '9',      # 9 often misread as q
+        }
+        
+        if bl_suffix_lower in ocr_digit_fixes:
+            return f"BL {ocr_digit_fixes[bl_suffix_lower]}"
+        elif bl_suffix.isdigit():
+            return f"BL {bl_suffix}"
+        else:
+            return 'BL OCR_ERROR'
 
     # Handle single numbers (likely BL levels)
     if level_name_lower.isdigit():

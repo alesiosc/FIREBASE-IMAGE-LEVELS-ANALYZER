@@ -82,8 +82,12 @@ def standardize_level_name(level_name: str) -> str:
     if level_name_lower.startswith('bl'):
         return level_name.upper()
 
+    # HVL should be uppercase
+    if level_name_lower == 'hvl' or level_name_lower.startswith('hvl '):
+        return 'HVL' if level_name_lower == 'hvl' else 'HVL ' + level_name[4:]
+    
     # Special trading terms should be title case
-    special_terms = ['hvl', 'gamma wall', 'call resistance', 'put support']
+    special_terms = ['gamma wall', 'call resistance', 'put support']
     for term in special_terms:
         if level_name_lower.startswith(term):
             return term.title()

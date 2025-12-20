@@ -2,6 +2,8 @@
 
 ## Project Summary
 
+NEED TO: make results window 950 pixels.
+
 This project is a full-stack application consisting of:
 
 1. **Backend (Python/FastAPI)**: 

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import logo from './logo.svg';
 import './App.css';
 import AdvancedLevelFilter from './components/AdvancedLevelFilter';
@@ -28,6 +28,59 @@ function App() {
   const [levelNameFilter, setLevelNameFilter] = useState('');
 
   const [selectedTicker, setSelectedTicker] = useState('ALL'); // Track selected ticker tab
+
+  // Template state - load from localStorage on init
+  const [savedTemplates, setSavedTemplates] = useState(() => {
+    const saved = localStorage.getItem('groupSelectionTemplates');
+    return saved ? JSON.parse(saved) : {};
+  });
+  const [newTemplateName, setNewTemplateName] = useState('');
+
+  // Save templates to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('groupSelectionTemplates', JSON.stringify(savedTemplates));
+  }, [savedTemplates]);
+
+  // Save current group selection as template
+  const saveTemplate = () => {
+    const name = newTemplateName.trim();
+    if (!name) {
+      alert('Please enter a template name');
+      return;
+    }
+    const selectedGroupNames = Object.keys(selectedGroups).filter(g => selectedGroups[g]);
+    if (selectedGroupNames.length === 0) {
+      alert('No groups selected to save');
+      return;
+    }
+    setSavedTemplates(prev => ({ ...prev, [name]: selectedGroupNames }));
+    setNewTemplateName('');
+    alert(`Template "${name}" saved!`);
+  };
+
+  // Load a template
+  const loadTemplate = (templateName) => {
+    const groups = savedTemplates[templateName];
+    if (!groups) return;
+
+    // Create new selectedGroups object with only template groups selected
+    const newSelectedGroups = {};
+    Object.keys(selectedGroups).forEach(g => {
+      newSelectedGroups[g] = groups.includes(g);
+    });
+    setSelectedGroups(newSelectedGroups);
+  };
+
+  // Delete a template
+  const deleteTemplate = (templateName) => {
+    if (window.confirm(`Delete template "${templateName}"?`)) {
+      setSavedTemplates(prev => {
+        const updated = { ...prev };
+        delete updated[templateName];
+        return updated;
+      });
+    }
+  };
 
   const fileInputRef = useRef(null);
 
@@ -503,7 +556,7 @@ function App() {
 
             {/* File Upload Section */}
 
-            <div className="file-upload-section">
+            <div className="file-upload-section" style={{ maxHeight: '903px', overflowY: 'auto' }}>
 
               <h2>Upload Trading Chart Images</h2>
 
@@ -755,6 +808,92 @@ function App() {
 
                     ))}
 
+                  </div>
+
+                  {/* Template Controls */}
+                  <div style={{
+                    marginTop: '15px',
+                    padding: '10px',
+                    backgroundColor: '#2a2a4e',
+                    borderRadius: '6px',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    alignItems: 'center'
+                  }}>
+                    <span style={{ fontWeight: 'bold', color: '#61dafb' }}>Templates:</span>
+
+                    {/* Save Template */}
+                    <input
+                      type="text"
+                      value={newTemplateName}
+                      onChange={(e) => setNewTemplateName(e.target.value)}
+                      placeholder="Template name"
+                      style={{
+                        padding: '5px 10px',
+                        borderRadius: '4px',
+                        border: '1px solid #444',
+                        backgroundColor: '#1a1a2e',
+                        color: 'white',
+                        width: '120px'
+                      }}
+                    />
+                    <button
+                      onClick={saveTemplate}
+                      style={{
+                        padding: '5px 10px',
+                        backgroundColor: '#4CAF50',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '4px',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Save
+                    </button>
+
+                    {/* Load Template Dropdown */}
+                    {Object.keys(savedTemplates).length > 0 && (
+                      <>
+                        <select
+                          onChange={(e) => e.target.value && loadTemplate(e.target.value)}
+                          style={{
+                            padding: '5px 10px',
+                            borderRadius: '4px',
+                            border: '1px solid #444',
+                            backgroundColor: '#1a1a2e',
+                            color: 'white',
+                            cursor: 'pointer'
+                          }}
+                          defaultValue=""
+                        >
+                          <option value="">Load template...</option>
+                          {Object.keys(savedTemplates).map(name => (
+                            <option key={name} value={name}>{name}</option>
+                          ))}
+                        </select>
+
+                        {/* Delete buttons */}
+                        {Object.keys(savedTemplates).map(name => (
+                          <button
+                            key={name}
+                            onClick={() => deleteTemplate(name)}
+                            style={{
+                              padding: '3px 8px',
+                              backgroundColor: '#dc3545',
+                              color: 'white',
+                              border: 'none',
+                              borderRadius: '3px',
+                              cursor: 'pointer',
+                              fontSize: '11px'
+                            }}
+                            title={`Delete "${name}" template`}
+                          >
+                            ✕ {name}
+                          </button>
+                        ))}
+                      </>
+                    )}
                   </div>
 
                 </div>
@@ -1055,7 +1194,7 @@ function App() {
 
                         <h3>Zones ({analysisResults.zones?.length || 0})</h3>
 
-                        <div style={{ maxHeight: '600px', overflowY: 'auto' }}>
+                        <div style={{ maxHeight: '906px', overflowY: 'auto' }}>
                           {analysisResults.zones?.map((zone, zoneIndex) => {
                             const levels = zone.levels || [];
                             if (levels.length === 0) return null;
@@ -1100,7 +1239,7 @@ function App() {
                                     ✕
                                   </button>
                                 </div>
-                                <ul style={{ margin: '5px 0 0 20px', fontSize: '11px', color: '#aaa' }}>
+                                <ul style={{ margin: '5px 0 0 20px', fontSize: '16px', color: '#aaa' }}>
                                   {[...levels].sort((a, b) => a.value - b.value).map((level, levelIndex) => (
                                     <li key={levelIndex}>
                                       {level.ticker} {level.name}: {level.value.toFixed(2)} ({level.source_image || 'Unknown'})

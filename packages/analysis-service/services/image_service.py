@@ -624,8 +624,26 @@ def parse_ocr_data_for_levels(ocr_data: pd.DataFrame, source_image: str = None, 
 def fix_partial_level_names(level_name):
     """
     Fixes partial level names by adding missing prefixes based on context.
+    Also fixes common OCR misreadings.
     """
     level_name_lower = level_name.lower()
+
+    # === OCR MISREADING CORRECTIONS ===
+    # Fix common OCR misreadings where "Put" is read as various garbage
+    ocr_put_misreadings = ['wet', 'neat', 'we', 'wut', 'nut', 'net', 'pul', 'puf', 'pui', 'put.', 'pu+', 'pyt']
+    for misread in ocr_put_misreadings:
+        if level_name_lower.startswith(misread + ' '):
+            level_name = 'Put ' + level_name[len(misread) + 1:]
+            level_name_lower = level_name.lower()
+            break
+    
+    # Fix common OCR misreadings where "Call" is read as garbage
+    ocr_call_misreadings = ['cali', 'cal!', 'cail', 'cal.', 'coll', 'call.', 'ca11']
+    for misread in ocr_call_misreadings:
+        if level_name_lower.startswith(misread + ' '):
+            level_name = 'Call ' + level_name[len(misread) + 1:]
+            level_name_lower = level_name.lower()
+            break
 
     # Handle "BL /" case (OCR misreading digits as slashes)
     if level_name_lower == 'bl /':

@@ -945,6 +945,54 @@ function App() {
 
           <div className="results-column">
 
+            {/* Algorithm + Run Analysis Controls at top */}
+            {(processingStage === 'complete' || extractedLevels.length > 0) && (
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '15px',
+                marginBottom: '15px',
+                padding: '10px',
+                backgroundColor: '#1a1a2e',
+                borderRadius: '8px'
+              }}>
+                <select
+                  value={groupingAlgorithm}
+                  onChange={(e) => setGroupingAlgorithm(e.target.value)}
+                  style={{
+                    padding: '8px 12px',
+                    borderRadius: '4px',
+                    border: '1px solid #444',
+                    backgroundColor: '#2a2a4e',
+                    color: 'white',
+                    cursor: 'pointer'
+                  }}
+                  title={groupingAlgorithm === 'default'
+                    ? 'Groups only the selected levels'
+                    : 'Merges all nearby levels within threshold'}
+                >
+                  <option value="default">Selected Only</option>
+                  <option value="auto_merge">Auto Merge</option>
+                </select>
+
+                <button
+                  onClick={handleRunAnalysis}
+                  disabled={loading || selectedLevelsList.length === 0}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '4px',
+                    border: 'none',
+                    backgroundColor: loading ? '#555' : '#4CAF50',
+                    color: 'white',
+                    cursor: loading || selectedLevelsList.length === 0 ? 'not-allowed' : 'pointer',
+                    fontWeight: 'bold'
+                  }}
+                >
+                  {loading ? 'Running...' : `Run Analysis (${selectedLevelsList.length})`}
+                </button>
+              </div>
+            )}
+
             {/* Analysis Results */}
 
             {analysisResults && (
@@ -1007,7 +1055,7 @@ function App() {
 
                         <h3>Zones ({analysisResults.zones?.length || 0})</h3>
 
-                        <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+                        <div style={{ maxHeight: '600px', overflowY: 'auto' }}>
                           {analysisResults.zones?.map((zone, zoneIndex) => {
                             const levels = zone.levels || [];
                             if (levels.length === 0) return null;

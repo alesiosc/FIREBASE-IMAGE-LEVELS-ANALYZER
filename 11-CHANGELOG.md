@@ -1,7 +1,42 @@
 ============================================================
-# UPDATE 2025-12-11 16:30:00
+# UPDATE 2025-12-20 13:58:00
 ============================================================
 
+## ✅ Major Enhancements - Zone Grouping & UI Improvements
+
+### Date: 2025-12-20 13:58:00
+
+### CRITICAL FIXES
+- **Fixed SPY/NQ ticker misclassification** - Changed ticker OCR to run on grayscale image instead of thresholded image, preserving colored header text
+- **Fixed zone grouping algorithm** - Now properly merges ALL levels within threshold into combined zones
+
+### NEW FEATURES
+- **Two grouping algorithms available:**
+  - **Selected Only**: Groups only levels from selected groups
+  - **Auto Merge**: Merges all nearby levels within threshold, outputs zones containing selected levels
+- **Zone deletion feature**: Click ✕ button to remove zones, summary string auto-regenerates
+- **Improved UI layout**:
+  - Algorithm dropdown + Run Analysis button moved to top of results column
+  - Zones window increased from 400px to 600px for better visibility
+  - Interactive zone list with delete buttons per zone
+- **Zone threshold renamed**: "Maximum Zone Size" with default value of 10
+
+### FILES MODIFIED
+- `packages/analysis-service/services/analysis_service.py` - Two algorithms, zone filtering for auto_merge
+- `packages/analysis-service/services/image_service.py` - Grayscale OCR for ticker detection
+- `packages/ui-app/src/App.js` - Zone deletion, UI improvements, algorithm dropdown
+- `18-COMMON SOLUTIONS.md` - Documented SPY/NQ misclassification fix
+
+### SYSTEM STATUS
+- **All 115 levels detected** with correct 23/23/23/23/23 distribution
+- **Zone deletion working** with summary string regeneration
+- **Both algorithms tested** and working correctly
+
+---
+
+============================================================
+# UPDATE 2025-12-11 16:30:00
+============================================================
 ## ✅ COMPLETION - All Project Objectives Achieved!
 
 ### Date: 2025-12-11 16:30:00

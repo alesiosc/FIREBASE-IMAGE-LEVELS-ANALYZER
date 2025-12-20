@@ -19,13 +19,16 @@ def analyze_levels(levels: List[Dict[str, Any]], excluded_groups: List[str] = No
         excluded_groups: A list of group names to exclude from analysis.
         included_groups: A list of group names to include in the analysis.
         zone_threshold: The threshold value for grouping nearby levels
-        grouping_algorithm: Which grouping algorithm to use ("default", "tradingview", etc.)
+        grouping_algorithm: Which grouping algorithm to use ("default", "auto_merge", etc.)
 
     Returns:
         A dictionary containing the analysis results in the desired format.
     """
     logger.info("INFO:     Performing analysis...")
-    logger.debug(f"DEBUG:    Analyzing {len(levels)} levels")
+    logger.debug(f"DEBUG:    Analyzing {len(levels)} levels with algorithm: {grouping_algorithm}")
+
+    # Keep a copy of all levels BEFORE filtering (for auto_merge algorithm)
+    all_levels_unfiltered = levels.copy()
 
     # Filter out excluded groups if excluded_groups list is provided
     if excluded_groups:
@@ -62,20 +65,26 @@ def analyze_levels(levels: List[Dict[str, Any]], excluded_groups: List[str] = No
         }
 
     # Perform zone analysis
+    # For auto_merge, pass ALL unfiltered levels so zones can be formed across groups
+    # For default (selected only), pass only the filtered levels
     logger.debug("DEBUG:    Performing zone analysis...")
-    analysis_results = perform_zone_analysis(filtered_levels, zone_threshold, grouping_algorithm)
+    if grouping_algorithm == "auto_merge":
+        analysis_results = perform_zone_analysis(all_levels_unfiltered, zone_threshold, grouping_algorithm, filtered_levels)
+    else:
+        analysis_results = perform_zone_analysis(filtered_levels, zone_threshold, grouping_algorithm)
 
     logger.info(f"INFO:     Analysis complete. {len(filtered_levels)} levels analyzed.")
     return analysis_results
 
-def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 3.0, grouping_algorithm: str = "default") -> Dict[str, Any]:
+def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 3.0, grouping_algorithm: str = "default", selected_levels: List[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     Organizes levels into zones and assigns tier classifications using a specified algorithm.
 
     Args:
-        levels: A list of level dictionaries to analyze.
+        levels: A list of level dictionaries to analyze (ALL levels for auto_merge, filtered for others).
         zone_threshold: The threshold value for grouping nearby levels
-        grouping_algorithm: Which grouping algorithm to use ("default", "tradingview", etc.)
+        grouping_algorithm: Which grouping algorithm to use ("default", "auto_merge", etc.)
+        selected_levels: For auto_merge only - the levels from selected groups to include in output
 
     Returns:
         A dictionary containing zone analysis results.
@@ -145,11 +154,26 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
         level['tier'] = get_tier(level)
 
     # Select grouping algorithm based on parameter
-    if grouping_algorithm == "tradingview":
+    if grouping_algorithm == "auto_merge":
+        raw_zones = grouping_algorithm_auto_merge(sorted_levels, zone_threshold)
+        
+        # For auto_merge: filter zones to only include those containing at least one selected level
+        if selected_levels:
+            selected_level_ids = set(id(l) for l in selected_levels)
+            filtered_zones = []
+            for zone_data in raw_zones:
+                # Check if any level in this zone is from the selected groups
+                zone_has_selected = any(id(l) in selected_level_ids for l in zone_data['levels'])
+                if zone_has_selected:
+                    filtered_zones.append(zone_data)
+            raw_zones = filtered_zones
+            logger.debug(f"DEBUG: Auto-merge filtered to {len(raw_zones)} zones containing selected levels")
+            
+    elif grouping_algorithm == "tradingview":
         raw_zones = grouping_algorithm_tradingview(sorted_levels, zone_threshold)
     elif grouping_algorithm == "alternative":
         raw_zones = grouping_algorithm_alternative(sorted_levels, zone_threshold)
-    else:  # default algorithm
+    else:  # default algorithm - selected only
         raw_zones = grouping_algorithm_default(sorted_levels, zone_threshold)
 
     # Determine if we're in "specific group selection mode" (only few groups selected)
@@ -369,172 +393,87 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
 
 def grouping_algorithm_default(sorted_levels: List[Dict[str, Any]], zone_threshold: float) -> List[Dict[str, Any]]:
     """
-    Default grouping algorithm with special T1 zone logic
+    Default 'Selected Only' algorithm: Groups only the levels that were passed in.
+    Levels are pre-filtered by the caller based on selected groups.
+    
+    Note: This uses the same grouping logic as auto_merge, but the difference is that
+    auto_merge receives ALL levels from the database while default only receives
+    the levels from selected groups.
     """
-    # Group levels into zones based on the threshold
+    logger.debug(f"DEBUG: Using 'Selected Only' algorithm with threshold {zone_threshold}")
+    return _group_levels_by_threshold(sorted_levels, zone_threshold)
+
+
+def grouping_algorithm_auto_merge(sorted_levels: List[Dict[str, Any]], zone_threshold: float) -> List[Dict[str, Any]]:
+    """
+    Auto Merge algorithm: Merges ALL levels within threshold into one zone.
+    This receives all levels from database, not just selected groups.
+    
+    Logic:
+    1. Sort all levels by value
+    2. Group any levels within threshold of each other into the same zone
+    3. A level only gets a "solo zone" if NO other levels are within threshold
+    """
+    logger.debug(f"DEBUG: Using 'Auto Merge' algorithm with threshold {zone_threshold}")
+    return _group_levels_by_threshold(sorted_levels, zone_threshold)
+
+
+def _group_levels_by_threshold(sorted_levels: List[Dict[str, Any]], zone_threshold: float) -> List[Dict[str, Any]]:
+    """
+    Core grouping logic used by both default and auto_merge algorithms.
+    Groups levels that are within threshold of each other.
+    """
+    if not sorted_levels:
+        return []
+    
+    # Sort levels by value
+    all_levels = sorted(sorted_levels, key=lambda x: x['value'])
+    
+    # Simple threshold-based grouping: merge all levels within threshold
     raw_zones = []
-
-    # First, identify 1D Min/Max levels and create fixed-width zones for them
-    one_d_levels = [level for level in sorted_levels if '1d' in level.get('name', '').lower() or '1d' in level.get('group', '').lower() or '1D' in level.get('name', '') or '1D' in level.get('group', '')]
-    other_levels = [level for level in sorted_levels if '1d' not in level.get('name', '').lower() and '1d' not in level.get('group', '').lower() and '1D' not in level.get('name', '') and '1D' not in level.get('group', '')]
-
-    # Create zones for 1D Min/Max levels
-    for one_d_level in one_d_levels:
-        ticker = one_d_level.get('ticker', '')
-        # Fixed width: 3 points for NQ, 1 point for ES
-        fixed_width = 3 if ticker == 'NQ' else 1
-
-        zone = [one_d_level]
-        one_d_value = one_d_level['value']
-        # Center the zone on the 1D level
-        zone_min = one_d_value - (fixed_width / 2)
-        zone_max = one_d_value + (fixed_width / 2)
-
-        # Find other levels within this fixed range
-        other_levels_in_range = []
-        for level in other_levels:
-            if zone_min <= level['value'] <= zone_max:
-                zone.append(level)
-                other_levels_in_range.append(level)
-
-        # If 2 or more other levels are in range, expand to threshold rule
-        if len(other_levels_in_range) >= 2:
-            # Use threshold rule: zone extends from min to max within threshold
-            all_values = [one_d_value] + [lvl['value'] for lvl in other_levels_in_range]
-            zone_min = min(all_values)
-            # Expand to threshold distance from the minimum
-            zone_max = zone_min + zone_threshold
-
-            # Add any additional levels that fall within the expanded range
-            for level in other_levels:
-                if level not in other_levels_in_range and zone_min <= level['value'] <= zone_max:
-                    zone.append(level)
-
-        # Store zone boundaries for 1D levels
-        zone_data = {
-            'levels': zone,
-            'zone_min': zone_min,
-            'zone_max': zone_max,
-            'is_one_d_zone': True
-        }
-        logger.debug(f"DEBUG: Created 1D zone - level: {one_d_value}, zone_min: {zone_min}, zone_max: {zone_max}, fixed_width: {fixed_width}")
-        raw_zones.append(zone_data)
-
-    # Remove levels that were already included in 1D zones
-    used_levels = set()
-    for zone_data in raw_zones:
-        for level in zone_data['levels']:
-            used_levels.add(id(level))
-
-    remaining_levels = [level for level in other_levels if id(level) not in used_levels]
-
-    # Check for special T1 single-level zones FIRST, before regular threshold-based grouping
-    special_t1_zones = []
-    levels_processed_in_special_zones = set()
-    remaining_levels_after_special = remaining_levels.copy()
-
-    for level in remaining_levels:
-        # Check if this is a T1 level that should form its own zone
-        if level['tier'] == 'T1':
-            # Only process this T1 level if it hasn't already been processed
-            if id(level) in levels_processed_in_special_zones:
-                continue
-
-            # Determine the appropriate range based on ticker
-            ticker = level.get('ticker', '')
-            special_range = 10.0 if ticker == 'NQ' else 2.0
-
-            # Find all levels within the special range of this T1 level
-            nearby_levels = []
-            for other_level in remaining_levels:
-                # Only consider levels that haven't been processed in other special zones
-                if id(other_level) not in levels_processed_in_special_zones and abs(other_level['value'] - level['value']) <= special_range:
-                    nearby_levels.append(other_level)
-
-            # If this T1 level is alone within its range, create a special zone for it
-            if len(nearby_levels) == 1:  # Only this T1 level
-                # Create a zone just for this T1 level
-                zone_data = {
-                    'levels': nearby_levels,
-                    'zone_min': level['value'] - (special_range / 2),
-                    'zone_max': level['value'] + (special_range / 2),
-                    'is_one_d_zone': False,
-                    'is_special_t1_zone': True
-                }
-                special_t1_zones.append(zone_data)
-                # Mark these levels as processed to avoid double processing
-                for nearby_level in nearby_levels:
-                    levels_processed_in_special_zones.add(id(nearby_level))
-            elif len(nearby_levels) > 1:
-                # If there are multiple T1 levels within each other's special ranges, process them together
-                # but we need to make sure we handle each level only once
-                if id(level) not in levels_processed_in_special_zones:
-                    # Check if these levels should form a special zone (if they're all T1 levels and isolated from other types)
-                    t1_levels_in_range = [l for l in nearby_levels if l['tier'] == 'T1']
-                    non_t1_levels_in_range = [l for l in nearby_levels if l['tier'] != 'T1']
-
-                    # If only T1 levels in range with no other tier types, or if there's only 1 T1 level with no other tiers
-                    if len(t1_levels_in_range) == len(nearby_levels) or (len(t1_levels_in_range) == 1 and len(non_t1_levels_in_range) == 0):
-                        # Create special zone for isolated T1 levels
-                        zone_data = {
-                            'levels': nearby_levels,
-                            'zone_min': min(l['value'] for l in nearby_levels) - (special_range / 2),
-                            'zone_max': max(l['value'] for l in nearby_levels) + (special_range / 2),
-                            'is_one_d_zone': False,
-                            'is_special_t1_zone': True
-                        }
-                        special_t1_zones.append(zone_data)
-                        # Mark these levels as processed to avoid double processing
-                        for nearby_level in nearby_levels:
-                            levels_processed_in_special_zones.add(id(nearby_level))
-                    else:
-                        # These levels should continue to regular processing
-                        pass
-            else:
-                # This should be rare, but handle if no levels found
-                zone_data = {
-                    'levels': [level],
-                    'zone_min': level['value'] - (special_range / 2),
-                    'zone_max': level['value'] + (special_range / 2),
-                    'is_one_d_zone': False,
-                    'is_special_t1_zone': True
-                }
-                special_t1_zones.append(zone_data)
-                levels_processed_in_special_zones.add(id(level))
-
-    # Now create a list of levels that were NOT processed in special zones
-    levels_for_regular_grouping = [level for level in remaining_levels if id(level) not in levels_processed_in_special_zones]
-
-    # Now group the remaining levels by proximity (threshold-based) - this is the regular grouping
-    if levels_for_regular_grouping:
-        # Sort by value to ensure proper grouping
-        sorted_remaining = sorted(levels_for_regular_grouping, key=lambda x: x['value'])
-        current_zone = [sorted_remaining[0]]
-        current_min = sorted_remaining[0]['value']
-
-        for level in sorted_remaining[1:]:
-            if level['value'] - current_min <= zone_threshold:
-                current_zone.append(level)
-            else:
-                raw_zones.append({
-                    'levels': current_zone,
-                    'zone_min': min(l['value'] for l in current_zone),
-                    'zone_max': max(l['value'] for l in current_zone),
-                    'is_one_d_zone': False
-                })
-                current_zone = [level]
-                current_min = level['value']
-
+    current_zone = [all_levels[0]]
+    current_zone_min = all_levels[0]['value']
+    
+    for level in all_levels[1:]:
+        # Check if this level is within threshold of the zone minimum
+        # This ensures zones don't grow beyond threshold from their starting point
+        if level['value'] - current_zone_min <= zone_threshold:
+            current_zone.append(level)
+        else:
+            # Finalize current zone
+            zone_min = min(l['value'] for l in current_zone)
+            zone_max = max(l['value'] for l in current_zone)
+            
+            # Check if this is a special single-level zone (1D, T1, etc.)
+            is_special_single = len(current_zone) == 1 and current_zone[0]['tier'] == 'T1'
+            
+            raw_zones.append({
+                'levels': current_zone,
+                'zone_min': zone_min,
+                'zone_max': zone_max,
+                'is_one_d_zone': any('1d' in l.get('name', '').lower() or '1d' in l.get('group', '').lower() for l in current_zone),
+                'is_special_t1_zone': is_special_single
+            })
+            
+            # Start new zone
+            current_zone = [level]
+            current_zone_min = level['value']
+    
+    # Don't forget the last zone
+    if current_zone:
+        zone_min = min(l['value'] for l in current_zone)
+        zone_max = max(l['value'] for l in current_zone)
+        is_special_single = len(current_zone) == 1 and current_zone[0]['tier'] == 'T1'
+        
         raw_zones.append({
             'levels': current_zone,
-            'zone_min': min(l['value'] for l in current_zone),
-            'zone_max': max(l['value'] for l in current_zone),
-            'is_one_d_zone': False
+            'zone_min': zone_min,
+            'zone_max': zone_max,
+            'is_one_d_zone': any('1d' in l.get('name', '').lower() or '1d' in l.get('group', '').lower() for l in current_zone),
+            'is_special_t1_zone': is_special_single
         })
-
-    # Add the special T1 zones to raw_zones
-    raw_zones.extend(special_t1_zones)
-
+    
+    logger.debug(f"DEBUG: Created {len(raw_zones)} zones from {len(all_levels)} levels")
     return raw_zones
 
 

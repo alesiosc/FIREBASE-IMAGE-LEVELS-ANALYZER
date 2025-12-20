@@ -353,6 +353,74 @@ function App() {
     }
   };
 
+  // Remove a zone from analysis results and regenerate summary string
+  const removeZone = (zoneIndex) => {
+    if (!analysisResults || !analysisResults.zones) return;
+
+    // Remove the zone at the specified index
+    const updatedZones = analysisResults.zones.filter((_, index) => index !== zoneIndex);
+
+    // Regenerate summary string from remaining zones
+    const summaryParts = updatedZones.map(zone => {
+      const levels = zone.levels || [];
+      if (levels.length === 0) return null;
+
+      const zoneMax = Math.max(...levels.map(l => l.value));
+      const tierCounts = { T1: 0, T2: 0, O1: 0, O2: 0 };
+      levels.forEach(level => {
+        const tier = level.tier;
+        if (tier in tierCounts) tierCounts[tier]++;
+      });
+
+      // Find highest priority level for reference value
+      const priorityOrder = { T1: 0, T2: 1, O1: 2, O2: 3 };
+      const sortedLevels = [...levels].sort((a, b) =>
+        (priorityOrder[a.tier] || 3) - (priorityOrder[b.tier] || 3)
+      );
+      const refValue = sortedLevels[0]?.value || zoneMax;
+
+      return `${zoneMax.toFixed(2)},T1=${tierCounts.T1},T2=${tierCounts.T2},O1=${tierCounts.O1},O2=${tierCounts.O2},${refValue.toFixed(2)}`;
+    }).filter(Boolean);
+
+    const newSummaryString = summaryParts.join(';');
+
+    // Regenerate detailed output
+    const detailedLines = updatedZones.map((zone, i) => {
+      const levels = zone.levels || [];
+      if (levels.length === 0) return '';
+
+      const zoneMin = Math.min(...levels.map(l => l.value));
+      const zoneMax = Math.max(...levels.map(l => l.value));
+      const tierCounts = { T1: 0, T2: 0, O1: 0, O2: 0 };
+      levels.forEach(level => {
+        const tier = level.tier;
+        if (tier in tierCounts) tierCounts[tier]++;
+      });
+
+      const zoneLabel = zone.is_special_t1_zone ? `Special T1 Zone ${i + 1}` : `Zone ${i + 1}`;
+      let output = `${zoneLabel}: ${zoneMin.toFixed(2)} - ${zoneMax.toFixed(2)} (T1:${tierCounts.T1}, T2:${tierCounts.T2}, O1:${tierCounts.O1}, O2:${tierCounts.O2})`;
+
+      // Add levels
+      const sortedLevels = [...levels].sort((a, b) => a.value - b.value);
+      sortedLevels.forEach(level => {
+        const source = level.source_image || 'Unknown';
+        const ticker = level.ticker || 'Unknown';
+        output += `\n  - ${ticker} ${level.name}: ${level.value.toFixed(2)} (${source})`;
+      });
+
+      return output;
+    }).filter(Boolean);
+
+    // Update state with modified results
+    setAnalysisResults({
+      ...analysisResults,
+      zones: updatedZones,
+      summary_string: newSummaryString,
+      detailed_output: detailedLines.join('\n\n'),
+      total_levels: updatedZones.reduce((sum, z) => sum + (z.levels?.length || 0), 0)
+    });
+  };
+
   // Reset everything
   const handleReset = () => {
     setUploadedFiles([]);
@@ -737,17 +805,9 @@ function App() {
 
 
 
-                    <option value="default">Default Algorithm</option>
+                    <option value="default" title="Only groups selected levels, no merging with unselected levels">Selected Only</option>
 
-
-
-                    <option value="tradingview">TradingView Algorithm</option>
-
-
-
-                    <option value="alternative">Alternative Algorithm</option>
-
-
+                    <option value="auto_merge" title="Merges ALL levels within threshold into one zone, even if not selected for analysis">Auto Merge</option>
 
                   </select>
 
@@ -757,7 +817,9 @@ function App() {
 
 
 
-                    Choose the algorithm to use for grouping levels into zones
+                    {groupingAlgorithm === 'default'
+                      ? 'Groups only the selected levels without merging with others'
+                      : 'Merges all nearby levels within threshold into combined zones'}
 
 
 
@@ -939,17 +1001,68 @@ function App() {
 
 
 
-                      {/* Detailed Output */}
+                      {/* Detailed Output with Delete Buttons */}
 
                       <div className="detailed-output">
 
-                        <h3>Detailed Output</h3>
+                        <h3>Zones ({analysisResults.zones?.length || 0})</h3>
 
-                        <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'monospace', fontSize: '12px' }}>
+                        <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+                          {analysisResults.zones?.map((zone, zoneIndex) => {
+                            const levels = zone.levels || [];
+                            if (levels.length === 0) return null;
 
-                          {analysisResults.detailed_output || ''}
+                            const zoneMin = Math.min(...levels.map(l => l.value));
+                            const zoneMax = Math.max(...levels.map(l => l.value));
+                            const tierCounts = { T1: 0, T2: 0, O1: 0, O2: 0 };
+                            levels.forEach(level => {
+                              if (level.tier in tierCounts) tierCounts[level.tier]++;
+                            });
 
-                        </pre>
+                            const zoneLabel = zone.is_special_t1_zone
+                              ? `Special T1 Zone ${zoneIndex + 1}`
+                              : `Zone ${zoneIndex + 1}`;
+
+                            return (
+                              <div key={zoneIndex} style={{
+                                marginBottom: '10px',
+                                padding: '8px',
+                                border: '1px solid #444',
+                                borderRadius: '4px',
+                                backgroundColor: '#1a1a2e'
+                              }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                  <strong style={{ color: '#61dafb' }}>
+                                    {zoneLabel}: {zoneMin.toFixed(2)} - {zoneMax.toFixed(2)}
+                                    (T1:{tierCounts.T1}, T2:{tierCounts.T2}, O1:{tierCounts.O1}, O2:{tierCounts.O2})
+                                  </strong>
+                                  <button
+                                    onClick={() => removeZone(zoneIndex)}
+                                    style={{
+                                      background: '#dc3545',
+                                      color: 'white',
+                                      border: 'none',
+                                      borderRadius: '3px',
+                                      padding: '2px 8px',
+                                      cursor: 'pointer',
+                                      fontSize: '12px'
+                                    }}
+                                    title="Remove this zone"
+                                  >
+                                    ✕
+                                  </button>
+                                </div>
+                                <ul style={{ margin: '5px 0 0 20px', fontSize: '11px', color: '#aaa' }}>
+                                  {[...levels].sort((a, b) => a.value - b.value).map((level, levelIndex) => (
+                                    <li key={levelIndex}>
+                                      {level.ticker} {level.name}: {level.value.toFixed(2)} ({level.source_image || 'Unknown'})
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            );
+                          })}
+                        </div>
 
                       </div>
 

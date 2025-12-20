@@ -1,26 +1,58 @@
-Starting Analysis Service Backend...
-Checking for virtual environment...
-Activating existing Python environment...
-Installing Python dependencies...
-Requirement already satisfied: fastapi in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (0.124.0)
-Requirement already satisfied: uvicorn in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (0.38.0)
-Requirement already satisfied: python-multipart in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (0.0.20)
-Requirement already satisfied: python-dotenv in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (1.2.1)
-Requirement already satisfied: starlette<0.51.0,>=0.40.0 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from fastapi) (0.50.0)
-Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from fastapi) (2.12.5)
-Requirement already satisfied: typing-extensions>=4.8.0 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from fastapi) (4.15.0)
-Requirement already satisfied: annotated-doc>=0.0.2 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from fastapi) (0.0.4)
-Requirement already satisfied: click>=7.0 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from uvicorn) (8.3.1)
-Requirement already satisfied: h11>=0.8 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from uvicorn) (0.16.0)
-Requirement already satisfied: colorama in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from click>=7.0->uvicorn) (0.4.6)
-Requirement already satisfied: annotated-types>=0.6.0 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi) (0.7.0)
-Requirement already satisfied: pydantic-core==2.41.5 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi) (2.41.5)
-Requirement already satisfied: typing-inspection>=0.4.2 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi) (0.4.2)
-Requirement already satisfied: anyio<5,>=3.6.2 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from starlette<0.51.0,>=0.40.0->fastapi) (4.12.0)
-Requirement already satisfied: idna>=2.8 in d:\mypythonprojects_2\firebase_image_levels_analyzer\venv\lib\site-packages (from anyio<5,>=3.6.2->starlette<0.51.0,>=0.40.0->fastapi) (3.11)
+Zone 1: 24575.20 - 24576.20 (T1:1, T2:0, O1:0, O2:0)
+  - QQQ 1D Min: 24575.70 (2025-12-18_173641.png)
 
-[notice] A new release of pip is available: 24.0 -> 25.3
-[notice] To update, run: python.exe -m pip install --upgrade pip
-Starting backend server...
-←[33mWARNING←[0m:  You must pass the application as an import string to enable 'reload' or 'workers'.
-Press any key to continue . . .
+Zone 2: 24593.95 - 24596.95 (T1:1, T2:0, O1:0, O2:0)
+  - NQ 1D Min: 24595.45 (2025-12-18_173555.png)
+
+Zone 3: 24651.50 - 24652.50 (T1:1, T2:0, O1:0, O2:0)
+  - SPX 1D Min: 24652.00 (2025-12-18_173702.png)
+
+Zone 4: 24668.50 - 24669.50 (T1:1, T2:0, O1:0, O2:0)
+  - SPY 1D Min: 24669.00 (2025-12-18_173619.png)
+
+Zone 5: 24673.53 - 24674.53 (T1:1, T2:0, O1:0, O2:0)
+  - ES 1D Min: 24674.03 (2025-12-18_173725.png)
+
+Zone 6: 25120.23 - 25121.23 (T1:1, T2:0, O1:0, O2:0)
+  - SPX 1D Max: 25120.73 (2025-12-18_173702.png)
+
+Zone 7: 25122.91 - 25123.91 (T1:1, T2:0, O1:0, O2:0)
+  - ES 1D Max: 25123.41 (2025-12-18_173725.png)
+
+Zone 8: 25127.43 - 25128.43 (T1:1, T2:0, O1:0, O2:0)
+  - SPY 1D Max: 25127.93 (2025-12-18_173619.png)
+
+Zone 9: 25200.55 - 25203.55 (T1:1, T2:0, O1:0, O2:0)
+  - NQ 1D Max: 25202.05 (2025-12-18_173555.png)
+
+Zone 10: 25221.30 - 25222.30 (T1:1, T2:0, O1:0, O2:0)
+  - QQQ 1D Max: 25221.80 (2025-12-18_173641.png)
+
+Zone 11: 24881.00 - 24881.75 (T1:1, T2:1, O1:0, O2:0)
+  - QQQ neat Support: 24881.00 (2025-12-18_173641.png)
+  - QQQ Put Support 0DTE: 24881.75 (2025-12-18_173641.png)
+
+Zone 12: 25712.33 - 25712.33 (T1:1, T2:1, O1:0, O2:0)
+  - ES Call Resistance: 25712.33 (2025-12-18_173725.png)
+  - ES Call Resistance 0DTE: 25712.33 (2025-12-18_173725.png)
+
+Special T1 Zone 13: 23995.00 - 24005.00 (T1:1, T2:0, O1:0, O2:0)
+  - NQ Put Support: 24000.00 (2025-12-18_173555.png)
+
+Special T1 Zone 14: 24818.41 - 24820.41 (T1:1, T2:0, O1:0, O2:0)
+  - SPX we Support: 24819.41 (2025-12-18_173702.png)
+
+Special T1 Zone 15: 24845.83 - 24847.83 (T1:1, T2:0, O1:0, O2:0)
+  - SPY wet Support: 24846.83 (2025-12-18_173619.png)
+
+Special T1 Zone 16: 25929.73 - 25931.73 (T1:1, T2:0, O1:0, O2:0)
+  - SPX Call Resistance: 25930.73 (2025-12-18_173702.png)
+
+Special T1 Zone 17: 25958.37 - 25960.37 (T1:1, T2:0, O1:0, O2:0)
+  - SPY Call Resistance: 25959.37 (2025-12-18_173619.png)
+
+Special T1 Zone 18: 26539.53 - 26541.53 (T1:1, T2:0, O1:0, O2:0)
+  - QQQ Call Resistance: 26540.53 (2025-12-18_173641.png)
+
+Special T1 Zone 19: 26995.00 - 27005.00 (T1:1, T2:0, O1:0, O2:0)
+  - NQ Call Resistance: 27000.00 (2025-12-18_173555.png)

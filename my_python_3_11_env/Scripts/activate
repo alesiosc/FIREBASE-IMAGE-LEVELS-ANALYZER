@@ -35,7 +35,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="D:\MyPythonProjects\FIREBASE_IMAGE_LEVELS_ANALYZER\my_python_3_11_env"
+VIRTUAL_ENV="D:\MyPythonProjects_2\FIREBASE_IMAGE_LEVELS_ANALYZER\my_python_3_11_env"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"

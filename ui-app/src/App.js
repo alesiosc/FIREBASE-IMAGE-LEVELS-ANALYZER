@@ -1,19 +1,860 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
+import logo from './logo.svg';
 import './App.css';
-import AdvancedLevelFilter from './components/AdvancedLevelFilter';
-import ImageUpload from './components/ImageUpload';
 
-function App() {
+function App() {
+  const [analysisResults, setAnalysisResults] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [uploadedFiles, setUploadedFiles] = useState([]);
+  const [zoneThreshold, setZoneThreshold] = useState(15); // Default threshold for zone filtering (within 1-30 range)
+  const [groupingAlgorithm, setGroupingAlgorithm] = useState('default'); // Default algorithm selection
+  const [processingStage, setProcessingStage] = useState('idle'); // idle, uploading, processing, complete
+  const [extractedLevels, setExtractedLevels] = useState([]);
+  const [selectedGroups, setSelectedGroups] = useState({}); // Track which groups are selected
+  const [selectedLevels, setSelectedLevels] = useState({}); // Track which individual levels are selected
+  const [levelNameFilter, setLevelNameFilter] = useState('');
+  const [selectedTicker, setSelectedTicker] = useState('ALL'); // Track selected ticker tab
+  const fileInputRef = useRef(null);
+
+  // Handle file selection and immediate processing
+  const handleFileSelect = async (event) => {
+    const files = Array.from(event.target.files);
+    if (files.length === 0) return;
+    
+    setUploadedFiles(files);
+    setProcessingStage('uploading');
+    setError(null);
+    
+    try {
+      // Create FormData for file upload
+      const formData = new FormData();
+      // Extract date from filename if possible, otherwise use current date
+      let uploadDate = new Date().toISOString().split('T')[0]; // Default to today's date (YYYY-MM-DD)
+      
+      // Try to extract date from the first file's name if it follows the pattern YYYY-MM-DD_HHMMSS
+      if (files.length > 0) {
+        const fileName = files[0].name;
+        const dateMatch = fileName.match(/^(\d{4}-\d{2}-\d{2})_/);
+        if (dateMatch && dateMatch[1]) {
+          uploadDate = dateMatch[1]; // Use date from filename
+        }
+      }
+      
+      formData.append('date', uploadDate);
+      
+      files.forEach(file => {
+        formData.append('files', file);
+      });
+      
+      // Upload files to the backend
+      const response = await fetch('http://127.0.0.1:8000/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Failed to upload files: ${response.statusText}`);
+      }
+      
+      const result = await response.json();
+      console.log('Upload result:', result);
+      
+      // After successful upload, trigger grouping first
+      setProcessingStage('processing');
+      const groupingResponse = await fetch(`http://127.0.0.1:8000/api/grouping/${uploadDate}`, {
+        method: 'POST'
+      });
+      if (!groupingResponse.ok) {
+        console.warn('Grouping request failed, continuing with ungrouped levels');
+      }
+      
+      // Now fetch the processed levels using the same date
+      const levelsResponse = await fetch(`http://127.0.0.1:8000/api/levels/${uploadDate}`);
+      if (!levelsResponse.ok) {
+        throw new Error(`Failed to fetch levels: ${levelsResponse.statusText}`);
+      }
+      
+      const levels = await levelsResponse.json();
+      setExtractedLevels(levels);
+      setProcessingStage('complete');
+      
+      // Initialize group selections
+      const groups = [...new Set(levels.map(level => level.group))];
+      // Group all BL levels together and combine related pairs, but keep GEX separate
+
+      const normalizedGroups = groups.map(group => {
+
+        if (group.toLowerCase().startsWith('blind spot')) {
+
+          return 'BLIND SPOTS';
+
+        } else if (group.toLowerCase().includes('1d max') || group.toLowerCase().includes('1d min')) {
+
+          return '1D MAX/MIN';
+
+        } else if (group.toLowerCase().includes('call resistance') || group.toLowerCase().includes('put support')) {
+
+          // Check if this is a 0DTE level
+
+          const has0DTELevel = levels.some(l => l.group === group && (l.name.toLowerCase().includes('0dte') || l.group.toLowerCase().includes('0dte')));
+
+          if (has0DTELevel) {
+
+            return '0DTE';
+
+          }
+
+          return 'CALL/PUT RESISTANCE/SUPPORT';
+
+        } else if (group.toLowerCase().startsWith('gex ')) {
+
+          // Keep GEX numbered groups separate (GEX 1, GEX 2, etc.)
+
+          return group.toUpperCase();
+
+        }
+
+        return group.toUpperCase();
+
+      });
+      // Filter out uncategorized group
+      const uniqueGroups = [...new Set(normalizedGroups)].filter(group => group !== 'UNCATEGORIZED');
+      
+      const initialGroupSelections = {};
+      uniqueGroups.forEach(group => {
+        initialGroupSelections[group] = true; // Selected by default
+      });
+      setSelectedGroups(initialGroupSelections);
+      
+      // Initialize level selections (all selected by default)
+      const initialLevelSelections = {};
+      levels.forEach(level => {
+        // Ensure each level has an id for proper React key handling
+        const levelId = level.id || `level_${uploadDate}_${level.value || Math.random()}`;
+        initialLevelSelections[levelId] = true; // Selected by default
+      });
+      setSelectedLevels(initialLevelSelections);
+      
+      console.log('Extracted levels:', levels);
+      
+    } catch (error) {
+      console.error('Error processing files:', error);
+      setError(`Error processing files: ${error.message}`);
+      setProcessingStage('idle');
+    }
+  };
+
+  // Handle zone threshold change
+  const handleThresholdChange = (e) => {
+    setZoneThreshold(parseInt(e.target.value));
+  };
+
+  // Toggle group selection
+  const toggleGroupSelection = (groupName) => {
+    setSelectedGroups(prev => ({
+      ...prev,
+      [groupName]: !prev[groupName]
+    }));
+  };
+
+  // Toggle individual level selection
+  const toggleLevelSelection = (levelId) => {
+    setSelectedLevels(prev => ({
+      ...prev,
+      [levelId]: !prev[levelId]
+    }));
+  };
+
+  // Get filtered levels based on current selections, threshold, and ticker
+  const getFilteredLevels = () => {
+    return extractedLevels.filter(level => {
+      // Filter by ticker if not "ALL"
+      if (selectedTicker !== 'ALL' && level.ticker !== selectedTicker) {
+        return false;
+      }
+      
+      // Check if group is selected (normalize related groups)
+
+      let normalizedGroup;
+
+      if (level.group.toLowerCase().startsWith('blind spot')) {
+
+        normalizedGroup = 'BLIND SPOTS';
+
+      } else if (level.group.toLowerCase().includes('1d max') || level.group.toLowerCase().includes('1d min')) {
+
+        normalizedGroup = '1D MAX/MIN';
+
+      } else if (level.group.toLowerCase().includes('call resistance') || level.group.toLowerCase().includes('put support')) {
+
+        if (level.name.toLowerCase().includes('0dte') || level.group.toLowerCase().includes('0dte')) {
+
+          normalizedGroup = '0DTE';
+
+        } else {
+
+          normalizedGroup = 'CALL/PUT RESISTANCE/SUPPORT';
+
+        }
+
+      } else if (level.group.toLowerCase().startsWith('gex ')) {
+
+        // Keep GEX numbered groups separate (GEX 1, GEX 2, etc.)
+
+        normalizedGroup = level.group.toUpperCase();
+
+      } else {
+
+        normalizedGroup = level.group.toUpperCase();
+
+      }
+
+      if (!selectedGroups[normalizedGroup]) {
+
+        return false;
+
+      }
+      
+      // Check threshold
+      if (Math.abs(level.value) < zoneThreshold) {
+        return false;
+      }
+      
+      return true;
+    });
+  };
+
+  // Get currently selected levels (for analysis)
+  const getSelectedLevels = () => {
+    return getFilteredLevels();
+  };
+
+  // Run analysis with current selections
+  const handleRunAnalysis = async () => {
+    const selectedLevelsList = getSelectedLevels();
+    if (selectedLevelsList.length === 0) {
+      setError('Please select at least one level for analysis');
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    
+    try {
+      // Get the date from the first level or use today's date
+      const currentDate = extractedLevels.length > 0 && extractedLevels[0].analysis_date 
+        ? extractedLevels[0].analysis_date 
+        : new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+
+      // Map normalized group names back to original names for the API
+
+      const mapNormalizedToOriginal = (normalizedGroup) => {
+
+        if (normalizedGroup === 'BLIND SPOTS') {
+
+          return ['blind spots'];
+
+        } else if (normalizedGroup === '1D MAX/MIN') {
+
+          return ['1d max', '1d min'];
+
+        } else if (normalizedGroup === 'CALL/PUT RESISTANCE/SUPPORT') {
+
+          return ['call resistance', 'put support'];
+
+        } else if (normalizedGroup === '0DTE') {
+
+          return ['call resistance 0dte', 'put support 0dte'];
+
+        } else if (normalizedGroup.startsWith('GEX ')) {
+
+          return [normalizedGroup.toLowerCase()];
+
+        }
+
+        return [normalizedGroup.toLowerCase()];
+
+      };
+
+      const included_groups = Object.entries(selectedGroups)
+        .filter(([_, isSelected]) => isSelected)
+        .flatMap(([group, _]) => mapNormalizedToOriginal(group));
+
+      const excluded_groups = Object.entries(selectedGroups)
+        .filter(([_, isSelected]) => !isSelected)
+        .flatMap(([group, _]) => mapNormalizedToOriginal(group));
+      
+      const response = await fetch('http://127.0.0.1:8000/api/analyze', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          date: currentDate,
+          included_groups: included_groups,
+          excluded_groups: excluded_groups,
+          zone_threshold: zoneThreshold,
+          grouping_algorithm: groupingAlgorithm
+        }),
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Failed to run analysis: ${response.statusText}`);
+      }
+      
+      const result = await response.json();
+      setAnalysisResults(result);
+      console.log('Analysis result:', result);
+    } catch (error) {
+      console.error('Error running analysis:', error);
+      setError(`Error running analysis: ${error.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Reset everything
+  const handleReset = () => {
+    setUploadedFiles([]);
+    setExtractedLevels([]);
+    setAnalysisResults(null);
+    setProcessingStage('idle');
+    setError(null);
+    setZoneThreshold(15); // Reset to middle of 1-30 range
+    setSelectedGroups({});
+    setSelectedLevels({});
+    setLevelNameFilter('');
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  // Get unique tickers from extracted levels
+  const tickers = ['ALL', ...new Set(extractedLevels.map(level => level.ticker).filter(Boolean).sort())];
+  
+  // Get unique groups and normalize related pairs (for currently selected ticker)
+  const tickerFilteredLevels = selectedTicker === 'ALL' 
+    ? extractedLevels 
+    : extractedLevels.filter(level => level.ticker === selectedTicker);
+  
+  const groups = [...new Set(tickerFilteredLevels.map(level => {
+
+    if (level.group.toLowerCase().startsWith('blind spot')) {
+
+      return 'BLIND SPOTS';
+
+    } else if (level.group.toLowerCase().includes('1d max') || level.group.toLowerCase().includes('1d min')) {
+
+      return '1D MAX/MIN';
+
+    } else if (level.group.toLowerCase().includes('call resistance') || level.group.toLowerCase().includes('put support')) {
+
+      if (level.name.toLowerCase().includes('0dte') || level.group.toLowerCase().includes('0dte')) {
+
+        return '0DTE';
+
+      }
+
+      return 'CALL/PUT RESISTANCE/SUPPORT';
+
+    } else if (level.group.toLowerCase().startsWith('gex ')) {
+
+      // Keep GEX numbered groups separate (GEX 1, GEX 2, etc.)
+
+      return level.group.toUpperCase();
+
+    }
+
+    return level.group.toUpperCase();
+
+  }))].filter(group => group !== 'UNCATEGORIZED');
+  
+  // Filter levels based on current selections
+  const filteredLevels = getFilteredLevels();
+  const selectedLevelsList = getSelectedLevels();
+  
+  // Count levels per ticker
+  const levelCountByTicker = {};
+  extractedLevels.forEach(level => {
+    if (level.ticker) {
+      levelCountByTicker[level.ticker] = (levelCountByTicker[level.ticker] || 0) + 1;
+    }
+  });
+
   return (
     <div className="App">
       <header className="App-header">
-        <h1>Daily Levels Analyzer</h1>
+        <img src={logo} className="App-logo" alt="logo" />
+        <h1>Firebase Image Levels Analyzer</h1>
+
+        <div className="three-column-layout">
+
+          {/* Left Column - File Upload Section */}
+
+          <div className="upload-column">
+
+            {/* File Upload Section */}
+
+            <div className="file-upload-section">
+
+              <h2>Upload Trading Chart Images</h2>
+
+              
+
+              <div className="upload-controls">
+
+                <input
+
+                  type="file"
+
+                  id="image-upload"
+
+                  ref={fileInputRef}
+
+                  accept="image/*"
+
+                  multiple
+
+                  onChange={handleFileSelect}
+
+                  disabled={processingStage === 'uploading' || processingStage === 'processing'}
+
+                  style={{display: 'none'}}
+
+                />
+
+                
+
+                <label 
+
+                  htmlFor="image-upload" 
+
+                  className={`upload-button ${processingStage === 'uploading' || processingStage === 'processing' ? 'disabled' : ''}`}
+
+                >
+
+                  {processingStage === 'idle' && 'Select Images'}
+
+                  {processingStage === 'uploading' && 'Uploading Images...'}
+
+                  {processingStage === 'processing' && 'Processing Images...'}
+
+                  {processingStage === 'complete' && 'Select Different Images'}
+
+                </label>
+
+                
+
+                {uploadedFiles.length > 0 && (
+
+                  <button 
+
+                    onClick={handleReset}
+
+                    className="reset-button"
+
+                  >
+
+                    Reset All
+
+                  </button>
+
+                )}
+
+              </div>
+
+              
+
+              {uploadedFiles.length > 0 && (
+
+                <div className="upload-summary">
+
+                  <p>Selected {uploadedFiles.length} file(s):</p>
+
+                  <ul className="file-list">
+
+                    {uploadedFiles.map((file, index) => (
+
+                      <li key={index}>{file.name}</li>
+
+                    ))}
+
+                  </ul>
+
+                </div>
+
+              )}
+
+            </div>
+
+          </div>
+
+          
+
+          {/* Middle Column - Ticker Tabs, Group Selection, and Run Analysis */}
+
+          <div className="filters-column">
+
+            {/* Ticker Tabs */}
+
+            {(processingStage === 'complete' || extractedLevels.length > 0) && tickers.length > 1 && (
+
+              <div className="ticker-tabs-section">
+
+                <h2>Filter by Ticker</h2>
+
+                <div className="ticker-tabs">
+
+                  {tickers.map(ticker => (
+
+                    <button
+
+                      key={ticker}
+
+                      onClick={() => setSelectedTicker(ticker)}
+
+                      className={`ticker-tab ${selectedTicker === ticker ? 'active' : ''}`}
+
+                    >
+
+                      {ticker}
+
+                      {ticker !== 'ALL' && levelCountByTicker[ticker] && (
+
+                        <span className="level-count"> ({levelCountByTicker[ticker]})</span>
+
+                      )}
+
+                      {ticker === 'ALL' && (
+
+                        <span className="level-count"> ({extractedLevels.length})</span>
+
+                      )}
+
+                    </button>
+
+                  ))}
+
+                </div>
+
+              </div>
+
+            )}
+
+            
+
+            {/* Zone Threshold Setting */}
+
+            {(processingStage === 'complete' || extractedLevels.length > 0) && (
+
+              <div className="threshold-section">
+
+                <h2>Set Zone Threshold</h2>
+
+                <div className="threshold-control">
+
+                  <label htmlFor="threshold-slider">Minimum Zone Value (1-30): </label>
+
+                  <input
+
+                    type="range"
+
+                    id="threshold-slider"
+
+                    min="1"
+
+                    max="30"
+
+                    value={zoneThreshold}
+
+                    onChange={handleThresholdChange}
+
+                    className="slider"
+
+                  />
+
+                  <span className="threshold-value">{zoneThreshold}</span>
+
+                </div>
+
+                <p className="threshold-help">
+
+                  Levels below this threshold will be filtered out. Adjust to focus on significant levels.
+
+                </p>
+
+              </div>
+
+            )}
+
+            
+
+            {/* Group Selection */}
+
+            {(processingStage === 'complete' || extractedLevels.length > 0) && groups.length > 0 && (
+
+              <div className="group-selection-section">
+
+                <h2>Select Groups to Include</h2>
+
+                <div className="group-selection-controls">
+
+                  <p>Select which groups of levels to include in analysis:</p>
+
+                  <div className="group-buttons">
+
+                    <button
+
+                      onClick={() => {
+
+                        const allSelected = Object.values(selectedGroups).every(v => v);
+
+                        const newSelections = {};
+
+                        groups.forEach(group => {
+
+                          newSelections[group] = !allSelected;
+
+                        });
+
+                        setSelectedGroups(newSelections);
+
+                      }}
+
+                      className="group-toggle all-button"
+
+                    >
+
+                      {Object.values(selectedGroups).every(v => v) ? '✗ All' : '✓ All'}
+
+                    </button>
+
+                    {groups.map(group => (
+
+                      <button
+
+                        key={group}
+
+                        onClick={() => toggleGroupSelection(group)}
+
+                        className={`group-toggle ${selectedGroups[group] ? 'selected' : 'unselected'}`}
+
+                      >
+
+                        {selectedGroups[group] ? `✓ ${group.toUpperCase()}` : `✗ ${group.toUpperCase()}`}
+
+                      </button>
+
+                    ))}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            )}
+
+            
+
+            {/* Analysis Controls */}
+
+            {/* Algorithm Selection */}
+
+            {(processingStage === 'complete' || extractedLevels.length > 0) && (
+
+              <div className="algorithm-selection-section">
+
+                <h2>Select Grouping Algorithm</h2>
+
+                <div className="algorithm-selection-controls">
+
+                  <select 
+
+                    value={groupingAlgorithm} 
+
+                    onChange={(e) => setGroupingAlgorithm(e.target.value)}
+
+                    className="algorithm-select"
+
+                  >
+
+                    <option value="default">Default Algorithm</option>
+
+                    <option value="tradingview">TradingView Algorithm</option>
+
+                    <option value="alternative">Alternative Algorithm</option>
+
+                  </select>
+
+                  <p className="algorithm-help">
+
+                    Choose the algorithm to use for grouping levels into zones
+
+                  </p>
+
+                </div>
+
+              </div>
+
+            )}
+
+            
+
+            {(processingStage === 'complete' || extractedLevels.length > 0) && (
+
+              <div className="analysis-controls">
+
+                <h2>Run Analysis</h2>
+
+                <div className="analysis-button-controls">
+
+                  <button 
+
+                    onClick={handleRunAnalysis} 
+
+                    disabled={loading || selectedLevelsList.length === 0}
+
+                    className={`run-analysis-button ${loading ? 'loading' : ''}`}
+
+                  >
+
+                    {loading ? 'Running Analysis...' : `Run Analysis (${selectedLevelsList.length} levels)`}
+
+                  </button>
+
+                  
+
+                  {selectedLevelsList.length === 0 && (
+
+                    <p className="warning">No levels available for analysis</p>
+
+                  )}
+
+                </div>
+
+              </div>
+
+            )}
+
+            
+
+            {/* Error Display */}
+
+            {error && (
+
+              <div className="error-message">
+
+                <p>Error: {error}</p>
+
+                <button onClick={() => setError(null)} className="dismiss-error">
+
+                  Dismiss
+
+                </button>
+
+              </div>
+
+            )}
+
+          </div>
+
+          
+
+          {/* Right Column - Analysis Results */}
+
+          <div className="results-column">
+
+            {/* Analysis Results */}
+
+            {analysisResults && (
+
+              <div className="analysis-results">
+
+                <h2>Analysis Results</h2>
+
+                <div className="results-content">
+
+                  {analysisResults.total_levels > 0 ? (
+
+                    <div className="results-visualizations">
+
+                      {/* Summary String */}
+
+                      <div className="summary-string">
+
+                        <h3>Custom Summary String</h3>
+
+                        <div style={{display: 'flex', gap: '10px', marginBottom: '10px'}}>
+
+                          <textarea 
+
+                            value={analysisResults.summary_string || ''} 
+
+                            readOnly 
+
+                            style={{width: '100%', height: '100px', fontFamily: 'monospace'}}
+
+                          />
+
+                          <button 
+
+                            onClick={() => {
+
+                              navigator.clipboard.writeText(analysisResults.summary_string || '');
+
+                              alert('Summary string copied to clipboard!');
+
+                            }}
+
+                            style={{padding: '5px 10px', cursor: 'pointer'}}
+
+                          >
+
+                            Copy
+
+                          </button>
+
+                        </div>
+
+                      </div>
+
+                      
+
+                      {/* Detailed Output */}
+
+                      <div className="detailed-output">
+
+                        <h3>Detailed Output</h3>
+
+                        <pre style={{whiteSpace: 'pre-wrap', fontFamily: 'monospace', fontSize: '12px'}}>
+
+                          {analysisResults.detailed_output || ''}
+
+                        </pre>
+
+                      </div>
+
+                    </div>
+
+                  ) : (
+
+                    <p>No levels to analyze. Please ensure you have selected groups with levels.</p>
+
+                  )}
+
+                </div>
+
+              </div>
+
+            )}
+
+          </div>
+
+        </div>
+
       </header>
-      <main>
-        <ImageUpload />
-        <hr />
-        <AdvancedLevelFilter />
-      </main>
     </div>
   );
 }

@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=D:\MyPythonProjects\FIREBASE_IMAGE_LEVELS_ANALYZER\my_python_3_11_env
+set VIRTUAL_ENV=D:\MyPythonProjects_2\FIREBASE_IMAGE_LEVELS_ANALYZER\my_python_3_11_env
 
 if not defined PROMPT set PROMPT=$P$G
 

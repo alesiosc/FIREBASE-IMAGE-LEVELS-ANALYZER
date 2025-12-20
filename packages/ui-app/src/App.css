@@ -15,14 +15,13 @@
 
 .App-header {
   background-color: #282c34;
+  padding: 20px;
+  color: white;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 20px;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
 .App-link {
@@ -36,6 +35,225 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Date selector styling */
+.date-selector {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date-selector label {
+  margin-bottom: 5px;
+}
+
+.date-selector input {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: black;
+}
+
+/* Analysis controls */
+.analysis-controls {
+  margin: 20px 0;
+}
+
+.analysis-controls button {
+  background-color: #61dafb;
+  border: none;
+  color: #282c34;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.analysis-controls button:hover:not(:disabled) {
+  background-color: #21a1c4;
+}
+
+.analysis-controls button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.analysis-controls button.loading {
+  background-color: #cccccc;
+}
+
+/* Error message styling */
+.error-message {
+  background-color: #ff6b6b;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  margin: 10px 0;
+  max-width: 500px;
+  text-align: center;
+}
+
+/* Loading indicator */
+.loading {
+  text-align: center;
+  padding: 10px;
+}
+
+/* No data message */
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #aaa;
+}
+
+/* Analysis results styling */
+.analysis-results {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  max-width: 800px;
+  text-align: left;
+}
+
+.analysis-results h2 {
+  margin-top: 0;
+  border-bottom: 1px solid #61dafb;
+  padding-bottom: 10px;
+}
+
+.results-visualizations {
+  margin-top: 20px;
+}
+
+.summary-metrics {
+  margin-bottom: 30px;
+}
+
+.summary-metrics ul {
+  list-style-type: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.summary-metrics li {
+  background-color: #444;
+  padding: 10px;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.levels-visualization h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.level-card {
+  background-color: #444;
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.level-ticker {
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #61dafb;
+}
+
+.level-name {
+  margin: 5px 0;
+}
+
+.level-value {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.level-group {
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+.chart-container {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #444;
+  border-radius: 4px;
+}
+
+/* Quick filters in AdvancedLevelFilter */
+.quick-filters {
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.group-toggle {
+  background-color: #61dafb;
+  border: none;
+  color: #282c34;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.group-toggle.excluded {
+  background-color: #ff6b6b;
+}
+
+/* Level list styling */
+.levels-list ul {
+  list-style-type: none;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.level-item {
+  margin: 5px 0;
+  padding: 8px;
+  background-color: #444;
+  border-radius: 4px;
+}
+
+.level-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.level-info {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.level-value {
+  font-weight: bold;
+  min-width: 60px;
+  text-align: right;
 }
 
 /* Advanced Level Filter Styles */
@@ -139,26 +357,598 @@
   color: #61dafb;
 }
 
+.level-info-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
 .error {
   color: #ff6b6b;
   font-weight: bold;
-}
-
-.date-selector {
-  margin: 20px 0;
-}
-
-.date-selector label {
-  margin-right: 10px;
-}
-
-.date-selector input {
-  padding: 5px;
-  border-radius: 4px;
-  border: 1px solid #61dafb;
+  text-align: center;
+  padding: 10px;
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* === NEW ENHANCED UI STYLES === */
+
+/* File Upload Section */
+.file-upload-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.file-upload-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.upload-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.upload-button {
+  background-color: #61dafb;
+  border: none;
+  color: #282c34;
+  padding: 12px 24px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  font-weight: bold;
+}
+
+.upload-button:hover:not(.disabled) {
+  background-color: #21a1c4;
+}
+
+.upload-button.disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.reset-button {
+  background-color: #ff6b6b;
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  font-weight: bold;
+}
+
+.reset-button:hover {
+  background-color: #ff5252;
+}
+
+.upload-summary {
+  margin-top: 20px;
+}
+
+.upload-summary p {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.file-list {
+  max-height: 150px;
+  overflow-y: auto;
+  background-color: #282c34;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.file-list li {
+  text-align: left;
+  padding: 5px 0;
+  border-bottom: 1px solid #444;
+}
+
+.file-list li:last-child {
+  border-bottom: none;
+}
+
+/* Ticker Tabs Section */
+.ticker-tabs-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.ticker-tabs-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.ticker-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.ticker-tab {
+  padding: 12px 20px;
+  border: 2px solid #61dafb;
+  background-color: #282c34;
+  color: #61dafb;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s;
+  min-width: 100px;
+}
+
+.ticker-tab:hover {
+  background-color: #3a3f4b;
+}
+
+.ticker-tab.active {
+  background-color: #61dafb;
+  color: #282c34;
+}
+
+.ticker-tab .level-count {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Threshold Section */
+.threshold-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.threshold-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.threshold-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.threshold-control label {
+  font-weight: bold;
+  min-width: 200px;
+}
+
+.slider {
+  flex-grow: 1;
+  height: 8px;
+  border-radius: 5px;
+  background: #444;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #61dafb;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #61dafb;
+  cursor: pointer;
+}
+
+.threshold-value {
+  font-weight: bold;
+  font-size: 18px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.threshold-help {
+  color: #aaa;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* Group Selection Section */
+.group-selection-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.group-selection-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.group-selection-controls p {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.group-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.group-toggle {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+  min-width: 120px;
+}
+
+.group-toggle.selected {
+  background-color: #61dafb;
+  color: #282c34;
+}
+
+.group-toggle.unselected {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.group-toggle:hover.selected {
+  background-color: #21a9d9;
+}
+
+.group-toggle:hover.unselected {
+  background-color: #ff5252;
+}
+
+/* Level Name Filter Section */
+.level-name-filter-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.level-name-filter-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.name-filter-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid #61dafb;
+  background-color: #282c34;
+  color: white;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.filter-help {
+  color: #aaa;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Level Selection Section */
+.level-selection-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.level-selection-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.level-selection-section p {
+  text-align: center;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.levels-list {
+  max-height: 400px;
+  overflow-y: auto;
+  background-color: #282c34;
+  border-radius: 4px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.level-item {
+  list-style: none;
+  margin: 8px 0;
+  padding: 10px;
+  background-color: #444;
+  border-radius: 4px;
+}
+
+.level-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+}
+
+.level-label input[type="checkbox"] {
+  margin-right: 15px;
+  transform: scale(1.3);
+}
+
+.level-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-grow: 1;
+  align-items: center;
+}
+
+.level-ticker {
+  font-weight: bold;
+  color: #61dafb;
+  min-width: 60px;
+}
+
+.level-name {
+  flex-grow: 1;
+  min-width: 120px;
+}
+
+.level-group {
+  color: #aaa;
+  font-size: 0.9em;
+  min-width: 100px;
+}
+
+.level-value {
+  font-weight: bold;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* Algorithm Selection Section */
+.algorithm-selection-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #20232a;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.algorithm-selection-section h2 {
+  color: #61dafb;
+  margin-top: 0;
+  text-align: center;
+}
+
+.algorithm-selection-controls {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.algorithm-select {
+  padding: 10px 15px;
+  border-radius: 4px;
+  border: 1px solid #61dafb;
+  background-color: #282c34;
+  color: white;
+  font-size: 16px;
+  margin: 10px 0;
+  min-width: 200px;
+}
+
+.algorithm-help {
+  color: #aaa;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Analysis Button Controls */
+.analysis-button-controls {
+  text-align: center;
+}
+
+.run-analysis-button {
+  background-color: #61dafb;
+  border: none;
+  color: #282c34;
+  padding: 15px 30px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 18px;
+  margin: 10px 0;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  font-weight: bold;
+  min-width: 250px;
+}
+
+.run-analysis-button:hover:not(:disabled) {
+  background-color: #21a1c4;
+}
+
+.run-analysis-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.run-analysis-button.loading {
+  background-color: #cccccc;
+}
+
+.warning {
+  color: #ffcc66;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.dismiss-error {
+  background-color: white;
+  border: none;
+  color: #ff6b6b;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.dismiss-error:hover {
+  background-color: #ff5252;
+  color: white;
+}
+
+  /* Three-column layout for upload, filters, and results */
+  .three-column-layout {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .upload-column {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .filters-column {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .results-column {
+    flex: 1;
+    min-width: 300px;
+  }
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .App-header {
+    padding: 10px;
+  }
+  
+  .three-column-layout {
+    flex-direction: column;
+  }
+
+  .upload-column,
+  .filters-column,
+  .results-column {
+    min-width: unset;
+    width: 100%;
+  }
+  
+  .file-upload-section,
+  .ticker-tabs-section,
+  .threshold-section,
+  .group-selection-section,
+  .level-name-filter-section,
+  .level-selection-section,
+  .analysis-controls,
+  .analysis-results {
+    margin: 15px auto;
+    padding: 15px;
+    width: 95%;
+  }
+  
+  .threshold-control {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  
+  .group-buttons {
+    flex-direction: column;
+  }
+  
+  .group-toggle {
+    width: 100%;
+  }
+  
+  .level-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .summary-metrics ul {
+    grid-template-columns: 1fr;
+  }
+  
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
 }

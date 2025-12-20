@@ -1,31 +1,15 @@
 {
   "name": "firebase-image-levels-analyzer",
   "version": "1.0.0",
-  "description": "A cross-platform desktop application for automated analysis of trading zones from chart images",
+  "description": "A tool to analyze trading chart images and extract price levels",
   "main": "index.js",
   "scripts": {
-    "setup": "npm run setup:frontend && npm run setup:backend",
-    "setup:frontend": "cd packages/ui-app && npm install",
-    "setup:backend": "pip install -r requirements.txt",
-    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
-    "start:backend": "cd packages/analysis-service && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000",
-    "start:frontend": "cd packages/ui-app && npm start",
-    "test": "concurrently \"npm run test:backend\" \"npm run test:frontend\"",
-    "test:backend": "cd packages/analysis-service && python -m pytest",
-    "test:frontend": "cd packages/ui-app && npm test"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [
-    "trading",
-    "analysis",
-    "image-processing",
-    "electron",
-    "react",
-    "fastapi",
-    "python"
-  ],
-  "author": "Gemini CLI",
-  "license": "MIT",
-  "devDependencies": {
-    "concurrently": "^9.2.0"
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bmad-method": "^4.44.1"
   }
 }

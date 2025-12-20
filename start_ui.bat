@@ -1,0 +1,13 @@
+@echo off
+echo Starting UI App...
+cd /d "%~dp0\ui-app"
+if exist "node_modules" (
+    echo Node modules found, starting UI...
+    npm start
+) else (
+    echo Installing dependencies first...
+    npm install
+    echo Starting UI after installation...
+    npm start
+)
+pause

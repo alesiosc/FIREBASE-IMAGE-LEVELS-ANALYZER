@@ -18,7 +18,7 @@ const ImageUpload = () => {
         formData.append('files', file);
         formData.append('date', date);
 
-        fetch('http://localhost:8000/api/upload', {
+        fetch('http://127.0.0.1:8000/api/upload', {
             method: 'POST',
             body: formData,
         })

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import logo from './logo.svg';
 import './App.css';
 import AdvancedLevelFilter from './components/AdvancedLevelFilter';
 
@@ -15,7 +14,7 @@ function App() {
 
   const [zoneThreshold, setZoneThreshold] = useState(10); // Default threshold for zone filtering (within 1-30 range)
 
-  const [groupingAlgorithm, setGroupingAlgorithm] = useState('default'); // Default algorithm selection
+  const [groupingAlgorithm, setGroupingAlgorithm] = useState('auto_merge'); // Default algorithm selection
 
   const [processingStage, setProcessingStage] = useState('idle'); // idle, uploading, processing, complete
 
@@ -29,20 +28,29 @@ function App() {
 
   const [selectedTicker, setSelectedTicker] = useState('ALL'); // Track selected ticker tab
 
-  // Template state - load from localStorage on init
-  const [savedTemplates, setSavedTemplates] = useState(() => {
-    const saved = localStorage.getItem('groupSelectionTemplates');
-    return saved ? JSON.parse(saved) : {};
-  });
+  // Search scenario template state - loaded from backend file
+  // Templates save complete search scenarios: algorithm + threshold + groups
+  const [savedTemplates, setSavedTemplates] = useState({});
   const [newTemplateName, setNewTemplateName] = useState('');
 
-  // Save templates to localStorage whenever they change
+  // Load templates from backend file on component mount
   useEffect(() => {
-    localStorage.setItem('groupSelectionTemplates', JSON.stringify(savedTemplates));
-  }, [savedTemplates]);
+    const loadTemplatesFromServer = async () => {
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/templates');
+        if (response.ok) {
+          const data = await response.json();
+          setSavedTemplates(data.templates || {});
+        }
+      } catch (error) {
+        console.error('Failed to load templates:', error);
+      }
+    };
+    loadTemplatesFromServer();
+  }, []);
 
-  // Save current group selection as template
-  const saveTemplate = () => {
+  // Save current search scenario as template (algorithm + threshold + groups)
+  const saveTemplate = async () => {
     const name = newTemplateName.trim();
     if (!name) {
       alert('Please enter a template name');
@@ -53,15 +61,40 @@ function App() {
       alert('No groups selected to save');
       return;
     }
-    setSavedTemplates(prev => ({ ...prev, [name]: selectedGroupNames }));
-    setNewTemplateName('');
-    alert(`Template "${name}" saved!`);
+    // Save complete search scenario
+    const scenario = {
+      groups: selectedGroupNames,
+      algorithm: groupingAlgorithm,
+      threshold: zoneThreshold
+    };
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/templates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, scenario })
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setSavedTemplates(data.templates || {});
+        setNewTemplateName('');
+        alert(`Search scenario "${name}" saved to file!`);
+      } else {
+        alert('Failed to save template');
+      }
+    } catch (error) {
+      console.error('Failed to save template:', error);
+      alert('Failed to save template: ' + error.message);
+    }
   };
 
-  // Load a template
+  // Load a search scenario template
   const loadTemplate = (templateName) => {
-    const groups = savedTemplates[templateName];
-    if (!groups) return;
+    const scenario = savedTemplates[templateName];
+    if (!scenario) return;
+
+    // Handle legacy templates (just array of groups) and new format (object with groups/algorithm/threshold)
+    const groups = Array.isArray(scenario) ? scenario : scenario.groups;
 
     // Create new selectedGroups object with only template groups selected
     const newSelectedGroups = {};
@@ -69,16 +102,31 @@ function App() {
       newSelectedGroups[g] = groups.includes(g);
     });
     setSelectedGroups(newSelectedGroups);
+
+    // If new format, also restore algorithm and threshold
+    if (!Array.isArray(scenario)) {
+      if (scenario.algorithm) setGroupingAlgorithm(scenario.algorithm);
+      if (scenario.threshold) setZoneThreshold(scenario.threshold);
+    }
   };
 
   // Delete a template
-  const deleteTemplate = (templateName) => {
+  const deleteTemplate = async (templateName) => {
     if (window.confirm(`Delete template "${templateName}"?`)) {
-      setSavedTemplates(prev => {
-        const updated = { ...prev };
-        delete updated[templateName];
-        return updated;
-      });
+      try {
+        const response = await fetch(`http://127.0.0.1:8000/api/templates/${encodeURIComponent(templateName)}`, {
+          method: 'DELETE'
+        });
+        if (response.ok) {
+          const data = await response.json();
+          setSavedTemplates(data.templates || {});
+        } else {
+          alert('Failed to delete template');
+        }
+      } catch (error) {
+        console.error('Failed to delete template:', error);
+        alert('Failed to delete template: ' + error.message);
+      }
     }
   };
 
@@ -943,9 +991,9 @@ function App() {
 
 
 
-                    <option value="default" title="Only groups selected levels, no merging with unselected levels">Selected Only</option>
-
                     <option value="auto_merge" title="Merges ALL levels within threshold into one zone, even if not selected for analysis">Auto Merge</option>
+                    <option value="standard" title="Standard filtering with basic threshold-based grouping">Standard</option>
+                    <option value="default" title="Only groups selected levels, no merging with unselected levels">Selected Only</option>
 
                   </select>
 
@@ -955,9 +1003,11 @@ function App() {
 
 
 
-                    {groupingAlgorithm === 'default'
-                      ? 'Groups only the selected levels without merging with others'
-                      : 'Merges all nearby levels within threshold into combined zones'}
+                    {groupingAlgorithm === 'auto_merge'
+                      ? 'Merges all nearby levels within threshold into combined zones'
+                      : groupingAlgorithm === 'standard'
+                        ? 'Standard filtering with basic threshold-based grouping'
+                        : 'Groups only the selected levels without merging with others'}
 
 
 
@@ -1105,12 +1155,15 @@ function App() {
                     color: 'white',
                     cursor: 'pointer'
                   }}
-                  title={groupingAlgorithm === 'default'
-                    ? 'Groups only the selected levels'
-                    : 'Merges all nearby levels within threshold'}
+                  title={groupingAlgorithm === 'auto_merge'
+                    ? 'Merges all nearby levels within threshold'
+                    : groupingAlgorithm === 'standard'
+                      ? 'Standard filtering with basic grouping'
+                      : 'Groups only the selected levels'}
                 >
-                  <option value="default">Selected Only</option>
                   <option value="auto_merge">Auto Merge</option>
+                  <option value="standard">Standard</option>
+                  <option value="default">Selected Only</option>
                 </select>
 
                 <button

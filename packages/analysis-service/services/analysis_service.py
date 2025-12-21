@@ -171,6 +171,9 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
             
     elif grouping_algorithm == "tradingview":
         raw_zones = grouping_algorithm_tradingview(sorted_levels, zone_threshold)
+    elif grouping_algorithm == "standard":
+        # Standard algorithm: basic threshold grouping, same as default but separately named
+        raw_zones = grouping_algorithm_default(sorted_levels, zone_threshold)
     elif grouping_algorithm == "alternative":
         raw_zones = grouping_algorithm_alternative(sorted_levels, zone_threshold)
     else:  # default algorithm - selected only

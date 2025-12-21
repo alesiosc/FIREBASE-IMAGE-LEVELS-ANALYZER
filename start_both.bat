@@ -21,7 +21,7 @@ timeout /t 8 /nobreak >nul
 
 REM Start the frontend in a new command window
 echo Starting Frontend UI on port 3001...
-start "Frontend UI" cmd /k "cd /d %~dp0\ui-app && set PORT=3001 && npm start"
+start "Frontend UI" cmd /k "cd /d %~dp0\packages\ui-app && set PORT=3001 && npm start"
 
 echo.
 echo Services started! Check your browser:

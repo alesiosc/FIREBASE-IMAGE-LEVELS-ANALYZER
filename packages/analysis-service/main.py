@@ -1,4 +1,7 @@
 import logging
+import json
+import os
+from pathlib import Path
 from fastapi import FastAPI, File, UploadFile, Form, Body
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -147,6 +150,65 @@ def test_ocr():
     except Exception as e:
         logger.error(f"ERROR:    Failed to run test OCR: {e}")
         return {"error": f"Failed to run test OCR: {e}"}
+
+
+# Template storage file path (in project root)
+TEMPLATES_FILE = Path(__file__).parent.parent.parent / "search_scenario_templates.json"
+
+def load_templates_from_file() -> Dict[str, Any]:
+    """Load templates from JSON file"""
+    if TEMPLATES_FILE.exists():
+        try:
+            with open(TEMPLATES_FILE, 'r') as f:
+                return json.load(f)
+        except (json.JSONDecodeError, IOError) as e:
+            logger.error(f"Error loading templates: {e}")
+            return {}
+    return {}
+
+def save_templates_to_file(templates: Dict[str, Any]):
+    """Save templates to JSON file"""
+    try:
+        with open(TEMPLATES_FILE, 'w') as f:
+            json.dump(templates, f, indent=2)
+        logger.info(f"Templates saved to {TEMPLATES_FILE}")
+    except IOError as e:
+        logger.error(f"Error saving templates: {e}")
+        raise
+
+@app.get("/api/templates")
+def get_templates():
+    """Get all saved search scenario templates"""
+    templates = load_templates_from_file()
+    return {"templates": templates}
+
+@app.post("/api/templates")
+def save_template(body: Dict[str, Any] = Body(...)):
+    """Save a new search scenario template"""
+    name = body.get('name')
+    scenario = body.get('scenario')
+    
+    if not name or not scenario:
+        return {"error": "Name and scenario are required"}
+    
+    templates = load_templates_from_file()
+    templates[name] = scenario
+    save_templates_to_file(templates)
+    
+    return {"message": f"Template '{name}' saved successfully", "templates": templates}
+
+@app.delete("/api/templates/{name}")
+def delete_template(name: str):
+    """Delete a search scenario template"""
+    templates = load_templates_from_file()
+    
+    if name not in templates:
+        return {"error": f"Template '{name}' not found"}
+    
+    del templates[name]
+    save_templates_to_file(templates)
+    
+    return {"message": f"Template '{name}' deleted successfully", "templates": templates}
 
 
 if __name__ == "__main__":

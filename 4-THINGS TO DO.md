@@ -2,7 +2,7 @@
 
 ## Project Summary
 
-NEED TO: make results window 950 pixels.
+
 
 This project is a full-stack application consisting of:
 
@@ -18,6 +18,12 @@ This project is a full-stack application consisting of:
    - Advanced filtering component to exclude certain levels from analysis
    - Date selection for analyzing specific datasets
    - Enhanced visualization of analysis results
+
+## Current Focus (2026-01-17)
+- [x] Add '7' to threshold quick-select buttons
+- [x] Fix template loading: Threshold should NOT change when loading a template
+- [x] Make saved templates orderable (alphabetical sort in dropdown)
+- [x] Investigate and fix "OCR error" re-occurrence
 
 ## Completed Work
 

@@ -15,6 +15,142 @@ logger = logging.getLogger(__name__)
 # If you're on Windows, you might need to set the path to the Tesseract executable
 # pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
+# ==============================================================================
+# CONFIGURABLE VALIDATION SETTINGS
+# ==============================================================================
+# Adjust these values if market prices move outside current ranges
+# or if you need to fine-tune OCR garbage detection.
+# ==============================================================================
+
+# Valid value ranges for each ticker type
+# Values outside these ranges are rejected as OCR garbage
+# Format: 'TICKER': (min_value, max_value)
+VALID_RANGES = {
+    'NQ': (15000, 35000),   # NQ futures: 5-digit values (adjust if NQ moves outside this)
+    'ES': (4000, 10000),    # ES futures: 4-digit values (adjust if ES moves outside this)
+    'YM': (30000, 70000),   # YM futures: 5-digit values (adjust if YM moves outside this)
+}
+
+# Majority voting threshold for detecting image ticker type
+# If this percentage of values fall into one ticker's range,
+# treat the entire image as that ticker and reject outliers.
+# Set to 1.0 to disable majority voting (100% threshold = never triggered)
+MAJORITY_THRESHOLD = 0.80  # 80% - increase if too many values are being filtered
+
+
+def detect_ticker_from_filename(filename):
+    """Detect ticker type from filename."""
+    if not filename:
+        return None
+    filename_lower = filename.lower()
+    if 'nq' in filename_lower:
+        return 'NQ'
+    elif 'es' in filename_lower:
+        return 'ES'
+    elif 'ym' in filename_lower:
+        return 'YM'
+    return None
+
+
+def detect_ticker_from_value(value):
+    """Detect likely ticker from value's digit count and range."""
+    try:
+        val = float(value)
+        int_val = int(val)
+        digits = len(str(int_val))
+        
+        # 4-digit values are ES (4000-10000)
+        if digits == 4 and 4000 <= val <= 10000:
+            return 'ES'
+        # 5-digit values: check if NQ or YM range
+        elif digits == 5:
+            if 15000 <= val <= 35000:
+                return 'NQ'
+            elif 30000 <= val <= 70000:
+                return 'YM'
+        return None
+    except (ValueError, TypeError):
+        return None
+
+
+def is_valid_value(value, source_image=None):
+    """
+    Check if a value is within valid range for its ticker type.
+    Ticker is detected from filename or inferred from value.
+    
+    STRICT VALIDATION:
+    - If ticker is detected from filename, use that ticker's range
+    - If no ticker in filename, value must match one of the known ticker ranges
+    - Values that don't match ANY known range are REJECTED (no loose fallback)
+    """
+    try:
+        val = float(value)
+        
+        # Try to detect ticker from filename first
+        ticker = detect_ticker_from_filename(source_image)
+        
+        if ticker:
+            # Filename specifies ticker - use that range strictly
+            min_val, max_val = VALID_RANGES[ticker]
+            return min_val <= val <= max_val
+        else:
+            # No ticker in filename - value must match one of the known ranges
+            # This rejects garbage values that don't fit any ticker
+            for ticker_name, (min_val, max_val) in VALID_RANGES.items():
+                if min_val <= val <= max_val:
+                    return True
+            # Value doesn't match ANY valid ticker range - reject it
+            return False
+    except (ValueError, TypeError):
+        return False
+
+
+def detect_majority_ticker(levels):
+    """
+    Detect the dominant ticker type based on majority of values.
+    
+    If 80%+ of values fall into one ticker's range, that becomes the 
+    "detected ticker" for the entire batch, and outliers are flagged.
+    
+    Returns: (ticker_name, filtered_levels) or (None, levels) if no majority
+    """
+    if not levels:
+        return None, levels
+    
+    # Count values in each ticker range
+    ticker_counts = {'NQ': 0, 'ES': 0, 'YM': 0, 'UNKNOWN': 0}
+    
+    for level in levels:
+        val = level.get('value', 0)
+        ticker = detect_ticker_from_value(val)
+        if ticker:
+            ticker_counts[ticker] += 1
+        else:
+            ticker_counts['UNKNOWN'] += 1
+    
+    total = len(levels)
+    
+    # Check if any ticker has majority
+    for ticker, count in ticker_counts.items():
+        if ticker != 'UNKNOWN' and count / total >= MAJORITY_THRESHOLD:
+            # Found majority ticker - filter out values outside its range
+            min_val, max_val = VALID_RANGES[ticker]
+            filtered_levels = []
+            
+            for level in levels:
+                val = level.get('value', 0)
+                if min_val <= val <= max_val:
+                    filtered_levels.append(level)
+                else:
+                    logger.warning(f"MAJORITY FILTER: Rejected {val} - not in {ticker} range ({min_val}-{max_val})")
+            
+            logger.info(f"MAJORITY VOTING: Detected {ticker} ({count}/{total} = {count/total*100:.1f}%). Filtered {len(levels) - len(filtered_levels)} outliers.")
+            return ticker, filtered_levels
+    
+    # No majority found - return all levels unchanged
+    logger.debug(f"MAJORITY VOTING: No clear majority. Counts: {ticker_counts}")
+    return None, levels
+
 
 def extract_levels_from_image(image_bytes: bytes, source_image: str = None):
     """
@@ -37,6 +173,14 @@ def extract_levels_from_image(image_bytes: bytes, source_image: str = None):
     try:
         result = extract_levels_with_ocr(image_bytes, source_image)
         logger.info(f"INFO:     Successfully extracted {len(result)} levels from image")
+        
+        # Apply majority voting to filter outliers
+        # If 80%+ of values are in one ticker's range, filter out the rest
+        majority_ticker, filtered_result = detect_majority_ticker(result)
+        if majority_ticker and len(filtered_result) != len(result):
+            logger.info(f"INFO:     Majority voting filtered: {len(result)} -> {len(filtered_result)} levels (detected {majority_ticker})")
+            return filtered_result
+        
         return result
     except Exception as e:
         logger.error(f"ERROR:    Failed to extract levels from image: {e}")
@@ -278,33 +422,8 @@ def extract_levels_with_ocr(image_bytes: bytes, source_image: str = None):
                     
                     value = float(value_str)
 
-                    # SPECIAL CASE: Fix truncated level names like "Call Resistance OD" from "Call Resistance ODTE"
-                    if level_name.endswith(' OD'):
-                        level_name = level_name.replace(' OD', ' ODTE')
-                    elif level_name.endswith(' OD '):
-                        level_name = level_name.replace(' OD ', ' ODTE ')
-                    elif 'Call Resistance OD' in level_name and 'ODTE' not in level_name:
-                        level_name = level_name.replace('Call Resistance OD', 'Call Resistance ODTE')
-                    elif 'Put Support OD' in level_name and 'ODTE' not in level_name:
-                        level_name = level_name.replace('Put Support OD', 'Put Support ODTE')
-
-                    # SPECIAL CASE: Fix OCR artifact "BL /" to proper blind spot numbers
-                    if level_name == 'BL /':
-                        # This happens when OCR misreads a blind spot number like "BL 7" as "BL /" due to the digit being read as "/"
-                        # We need to determine what the actual blind spot number should be based on context
-
-                        # For now, we'll implement a simple fix that tries to determine the missing number
-                        # based on common OCR patterns where "/" represents digits like "1", "7", or "4"
-                        # Since we have 10 blind spots (BL 1 through BL 10), we'll look at the row position
-                        # in context with other levels to estimate what number this should be
-
-                        # More advanced approach: Look at the ticker section and try to determine which blind spot number
-                        # is missing from the sequence 1-10 for this ticker
-
-                        # For now, we'll use a placeholder that's more recognizable than "BL /" but still identifies
-                        # the issue for later processing. A better approach would be to analyze the row position
-                        # relative to other known blind spots to determine the missing number
-                        level_name = 'BL OCR_ERROR'  # This will be handled by grouping logic to determine actual number
+                    # Fix partial level names and OCR errors (handles ODTE truncation, BL digit mapping, etc.)
+                    level_name = fix_partial_level_names(level_name)
 
                     # Determine ticker for this level
                     # Calculate the vertical center of this row
@@ -358,6 +477,46 @@ def extract_levels_with_ocr(image_bytes: bytes, source_image: str = None):
                     if not level_ticker:
                         level_ticker = determine_ticker_by_format(value_str, source_image)
                         logger.info(f"INFO:     Row {i+1}: No ticker from position. Fallback returned: {level_ticker}")
+
+                    # VALIDATION: Check value against detected ticker's valid range.
+                    # If outside range, try to reconstruct a truncated leading digit
+                    # (common OCR issue: NQ 17491 → 7491, leading "1" dropped).
+                    if level_ticker and level_ticker in VALID_RANGES:
+                        min_val, max_val = VALID_RANGES[level_ticker]
+                        if not (min_val <= value <= max_val):
+                            # Try prepending "1" to reconstruct truncated NQ/YM values.
+                            # OCR commonly drops the leading "1" from 5-digit values,
+                            # turning 17491.08 into 7491.08 (4-digit ES-range value).
+                            corrected_value = None
+                            reconstructed_str = "1" + value_str
+                            try:
+                                candidate = float(reconstructed_str)
+                                if min_val <= candidate <= max_val:
+                                    corrected_value = candidate
+                            except ValueError:
+                                pass
+
+                            if corrected_value is not None:
+                                logger.info(
+                                    f"INFO:     Row {i+1}: Reconstructed truncated value: "
+                                    f"'{value_str}' → '{reconstructed_str}' "
+                                    f"({value} → {corrected_value})"
+                                )
+                                value_str = reconstructed_str
+                                value = corrected_value
+                            else:
+                                logger.warning(
+                                    f"WARNING:  Row {i+1}: REJECTED - Value {value} outside "
+                                    f"{level_ticker} range ({min_val}-{max_val}). "
+                                    f"Attempted reconstruction to {reconstructed_str} also failed. "
+                                    f"Level name: '{level_name}'"
+                                )
+                                continue
+                    elif not is_valid_value(value, source_image):
+                        ticker_hint = detect_ticker_from_filename(source_image) or detect_ticker_from_value(value) or 'UNKNOWN'
+                        expected_range = VALID_RANGES.get(ticker_hint, 'NO MATCH')
+                        logger.warning(f"WARNING:  Row {i+1}: REJECTED - Value {value} outside valid {ticker_hint} range {expected_range}")
+                        continue
 
                     levels.append({
                         'name': level_name,
@@ -581,11 +740,49 @@ def parse_ocr_data_for_levels(ocr_data: pd.DataFrame, source_image: str = None, 
         logger.info(f"FINAL ticker before level creation: {level_ticker}")
         logger.info(f"=== END TICKER DEBUG ===")
 
+        # VALIDATION: Check value against detected ticker's valid range.
+        # If outside range, try to reconstruct a truncated leading digit
+        # (common OCR issue: NQ 17491 → 7491, leading "1" dropped).
+        price_value = float(str(price_text))
+        if level_ticker and level_ticker in VALID_RANGES:
+            min_val, max_val = VALID_RANGES[level_ticker]
+            if not (min_val <= price_value <= max_val):
+                # Try prepending "1" to reconstruct truncated NQ/YM values.
+                corrected_value = None
+                reconstructed_str = "1" + str(price_text).strip()
+                try:
+                    candidate = float(reconstructed_str)
+                    if min_val <= candidate <= max_val:
+                        corrected_value = candidate
+                except ValueError:
+                    pass
+
+                if corrected_value is not None:
+                    logger.info(
+                        f"INFO:     Reconstructed truncated value: "
+                        f"'{price_text}' → '{reconstructed_str}' "
+                        f"({price_value} → {corrected_value})"
+                    )
+                    price_value = corrected_value
+                else:
+                    logger.warning(
+                        f"WARNING:  REJECTED - Value {price_value} outside "
+                        f"{level_ticker} range ({min_val}-{max_val}). "
+                        f"Attempted reconstruction to {reconstructed_str} also failed. "
+                        f"Level name: '{level_name}'"
+                    )
+                    continue
+        elif not is_valid_value(price_value, source_image):
+            ticker_hint = detect_ticker_from_filename(source_image) or detect_ticker_from_value(price_value) or 'UNKNOWN'
+            expected_range = VALID_RANGES.get(ticker_hint, 'NO MATCH')
+            logger.warning(f"WARNING:  REJECTED - Value {price_value} outside valid {ticker_hint} range {expected_range}")
+            continue
+
         level = {
             "name": level_name,
             "ticker": level_ticker,
             "group": "uncategorized",
-            "value": float(str(price_text))
+            "value": price_value
         }
         levels.append(level)
         logger.info(f"INFO:     Created level: {level['name']} @ {level['value']} ticker={level['ticker']}")
@@ -617,6 +814,13 @@ def parse_ocr_data_for_levels(ocr_data: pd.DataFrame, source_image: str = None, 
         else:
 
             logger.debug(f"DEBUG:    DUPLICATE REMOVED: {level['name']} @ {level['value']} (rounded: {rounded_value}) ticker={level['ticker']}")
+
+    # Apply majority voting to filter outliers
+    # If 80%+ of values are in one ticker's range, filter out the rest
+    majority_ticker, filtered_levels = detect_majority_ticker(deduplicated_levels)
+    if majority_ticker and len(filtered_levels) != len(deduplicated_levels):
+        logger.info(f"INFO:     Majority voting filtered: {len(deduplicated_levels)} -> {len(filtered_levels)} levels (detected {majority_ticker})")
+        return filtered_levels
 
     return deduplicated_levels
 
@@ -661,15 +865,31 @@ def fix_partial_level_names(level_name):
         # Common OCR misreadings of digits
         ocr_digit_fixes = {
             '/': '7',      # 7 often misread as /
+            '\\': '7',     # 7 often misread as \
             '|': '1',      # 1 often misread as |
+            '!': '1',      # 1 often misread as !
             'i': '1',      # 1 often misread as i
             'l': '1',      # 1 often misread as l
+            'j': '1',      # 1 often misread as j
             'o': '0',      # 0 often misread as o
+            'c': '0',      # 0 often misread as c
+            'd': '0',      # 0 often misread as d
             's': '5',      # 5 often misread as s
             'z': '2',      # 2 often misread as z
             'b': '8',      # 8 often misread as b
+            'e': '8',      # 8 often misread as e
             'g': '9',      # 9 often misread as g
             'q': '9',      # 9 often misread as q
+            'a': '4',      # 4 often misread as a
+            't': '7',      # 7 often misread as t
+            'f': '7',      # 7 often misread as f
+            'io': '10',    # 10 misread as io
+            'lo': '10',    # 10 misread as lo
+            'to': '10',    # 10 misread as to
+            'i0': '10',    # 10 misread as i0
+            'l0': '10',    # 10 misread as l0
+            'ocr_error': '7',  # BL / can become BL OCR_ERROR after earlier cleanup
+            'ocr error': '7',
         }
         
         if bl_suffix_lower in ocr_digit_fixes:
@@ -739,6 +959,16 @@ def fix_partial_level_names(level_name):
     if "odte" in level_name_lower and "0dte" not in level_name_lower:
         # Replace odte with 0dte
         level_name = level_name.replace("odte", "0dte")
+    
+    # Fix truncation " OD" -> " ODTE"
+    if level_name.endswith(' OD'):
+        level_name = level_name[:-3] + ' ODTE'
+    elif level_name.endswith(' OD '):
+        level_name = level_name.replace(' OD ', ' ODTE ')
+    elif 'Call Resistance OD' in level_name and 'ODTE' not in level_name:
+        level_name = level_name.replace('Call Resistance OD', 'Call Resistance ODTE')
+    elif 'Put Support OD' in level_name and 'ODTE' not in level_name:
+        level_name = level_name.replace('Put Support OD', 'Put Support ODTE')
 
     return level_name
 

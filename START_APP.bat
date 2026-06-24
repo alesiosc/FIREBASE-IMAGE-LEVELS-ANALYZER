@@ -7,7 +7,7 @@ echo.
 
 :: Start the Python backend in a new window
 echo Starting Python Backend (port 8000)...
-start "Backend - Analysis Service" cmd /k "cd /d %~dp0packages\analysis-service && ..\..\my_python_3_11_env\Scripts\python.exe run_server.py"
+start "Backend - Analysis Service" cmd /k "cd /d %~dp0packages\analysis-service && ..\..\venv\Scripts\python.exe run_server.py"
 
 :: Wait a moment for backend to initialize
 timeout /t 3 /nobreak > nul

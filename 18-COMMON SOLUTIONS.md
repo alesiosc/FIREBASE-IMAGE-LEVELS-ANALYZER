@@ -76,3 +76,62 @@ When OCR works in isolation but not in the full pipeline, check:
 1. **Image preprocessing differences** - threshold, inversion, scaling
 2. **Coordinate space differences** - scaled vs original coordinates
 3. **Color destruction** - colored text may be lost during binary thresholding
+
+---
+
+## Stale Database Cache: Wrong Values Returned (2026-01-14)
+
+### Problem Description
+Analysis was returning wrong/garbage values like `1009.97`, `1033.35`, `777131.00` instead of correct NQ-scale values (20000+).
+
+**Symptoms:**
+- Same incorrect values appeared on every upload
+- Values did not match what was visible in the uploaded images
+- Even after code changes, same wrong values persisted
+
+### Root Cause
+**Two issues combined:**
+
+1. **Stale Database Cache** - `analysis.db` contained old/corrupted level data. When uploading images with the same date, the system returned cached values instead of re-processing.
+
+2. **Uncommitted Code Changes** - `image_service.py` had 264 extra lines of uncommitted changes that introduced buggy validation logic (`is_garbage_value()`, `get_correct_ticker_for_value()`) which modified/rejected valid values.
+
+### The Fix
+1. **Delete the database cache:**
+   ```powershell
+   Remove-Item "packages/analysis-service/analysis.db" -Force
+   ```
+
+2. **Revert uncommitted image_service.py changes:**
+   ```bash
+   git checkout HEAD -- packages/analysis-service/services/image_service.py
+   ```
+
+3. **Restart the backend server** and re-upload images
+
+### How to Prevent Future Issues
+
+#### Before Each Analysis Session:
+1. **Clear old data** - Delete `analysis.db` if you suspect stale data
+2. **Check for uncommitted changes** - Run `git status` to see if critical files have been modified
+
+#### Quick Database Reset:
+```powershell
+# Stop backend first, then:
+Remove-Item "packages/analysis-service/analysis.db" -Force
+# Restart backend
+```
+
+#### Verify Data is Fresh:
+- Backend logs should show `"Starting OCR extraction..."` for each uploaded image
+- If you see instant results without processing logs, data is likely cached
+
+### Key Files
+- `packages/analysis-service/analysis.db` - SQLite database storing extracted levels
+- `packages/analysis-service/services/image_service.py` - OCR extraction logic
+
+### Lesson Learned
+When values appear wrong:
+1. **Check if values are cached** - Delete `analysis.db` and restart
+2. **Check for uncommitted code changes** - `git status` and `git diff`
+3. **Verify OCR is running** - Check backend console logs for processing messages

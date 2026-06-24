@@ -1,31 +1,86 @@
-# UPDATED - 2025-12-20 20:24:00
+# UPDATED - 2026-03-01 21:16:00
 
-## 🟢 Project Status: FULLY ENHANCED - OCR Fixes & Templates
+## 🟢 Project Status: ZONE FILTERING LOGIC - COMPLETE
 
-### Date: 2025-12-20 20:24:00
+### Date: 2026-03-01 21:16:00
+
+**Zone-Level Filtering Implementation:**
+- ✅ Backend does FULL calculation - creates all zones from all levels
+- ✅ Frontend filters zones when DISPLAYING - applies "00 level" rules
+- ✅ Added shouldDisplayZone function to filter zones based on rules
+- ✅ Fixed isNear00Level function bug (was dividing threshold by 100 incorrectly)
+- ✅ Applied filtering in 3 places: zone count, zones list, delete zone
+
+**Filtering Rules Applied on Display:**
+- Single/double zones (or triple for Blind Spots)
+- NOT within 2 points of "00" level (e.g., 48000, 48100)
+- Does NOT contain 1D Min/Max
+→ These zones are filtered out from DISPLAY only
+
+**Example:**
+- RTY Put Support zone at 48041.71 (single level zone, 41.71 pts from 48000)
+- This zone will now be FILTERED OUT from display
+
+**Files Modified:**
+- packages/ui-app/src/App.js (lines ~36-73, ~570, ~1425, ~1428)
+
+**Next Step:**
+- Run analysis to verify filtering works correctly
+
+### Date: 2026-03-01 20:42:00
+
+**Filtering Logic Updates:**
+- Fixed Blind Spots filtering to include triple zones (levelCount <= 3)
+- For Blind Spots: Filter single/double/triple level zones >2pts from "00" unless they contain 1D Min/Max
+- For GEX/0DTE: Filter single/double level zones >2pts from "00" unless they contain 1D Min/Max
+
+**Verified Settings:**
+- Zone threshold defaults to 10 (already in place)
+- GEX 3&4 excluded by default (ALL - Gex 3&4 filter - already in place)
+
+### Date: 2026-01-17 16:30:00
 
 ### TODAY'S SESSION CHANGES
-✅ **Fixed SPY/NQ ticker misclassification** - Ticker OCR uses grayscale image
-✅ **Fixed zone grouping algorithm** - Merges ALL levels within threshold
-✅ **Two grouping algorithms** - "Selected Only" and "Auto Merge"
-✅ **Zone deletion feature** - Click ✕ to remove zones, summary auto-regenerates
-✅ **Group selection templates** - Save/load group selections (localStorage)
-✅ **OCR misreading fixes** - Put, Support, BL digit corrections, HVL capitalization
-✅ **UI improvements** - Controls at top, 906px zones window, larger text, no logo
+✅ **Ticker-Aware Value Validation** - Strict range validation for NQ (15000-35000), ES (4000-10000), YM (30000-70000)
+✅ **Majority Voting Filter** - If 80%+ of values are in one range, outliers are rejected as OCR truncation errors
+✅ **Dual Database Cache Fix** - Found and cleared two analysis.db files causing stale data
+✅ **Configurable Settings** - Added clearly documented configuration section in image_service.py
+✅ **Updated Changelog** - Documented all fixes with root cause analysis
+✅ **UI Resize** - Increased results window and upload section height to 950px
+✅ **Threshold '7' Button** - Added '7' to quick keys
+✅ **Template Loading Fixed** - Loading template no longer overwrites user's threshold setting
+✅ **Template Sorting** - Templates now sorted alphabetically
+✅ **OCR Fixes** - Fixed "BL /" error and expanded OCR misread mappings
+✅ **Group Sorting** - Custom order: ALL-GEX 3&4 -> 1D -> 0DTE -> Blind Spots
 
 ### Current Working State:
-- **All 115 levels detected** with correct 23/23/23/23/23 distribution
-- **OCR corrections** properly fixing misread level names
-- **Templates** persist across browser sessions
-- **Zone deletion** with instant summary regeneration
+- **NQ images**: Values validated in 15000-35000 range ✓
+- **ES images**: Values validated in 4000-10000 range ✓
+- **YM images**: Values validated in 30000-70000 range with majority voting ✓
+- **OCR garbage values** like 1026, 777131, truncated values → REJECTED
+
+### Key Files Modified:
+- `packages/analysis-service/services/image_service.py` - Validation logic + configurable settings
+- `18-COMMON SOLUTIONS.md` - Documented database cache issue
+- `11-CHANGELOG.md` - Session documentation
+
+### Configurable Settings (in image_service.py):
+```python
+VALID_RANGES = {
+    'NQ': (15000, 35000),
+    'ES': (4000, 10000),
+    'YM': (30000, 70000),
+}
+MAJORITY_THRESHOLD = 0.80  # 80%
+```
 
 ### Next Steps:
-- **Production ready** - All major features complete
-- **Any remaining OCR issues** - Fix as discovered
+
+- **Monitor**: Adjust ranges if market prices move significantly
 
 ### Issue Tracking:
-- **Open Issues**: 0 (all OCR errors now have correction patterns)
-- **Recently Resolved**: OCR misreadings, templates, UI refinements
+- **Open Issues**: 0
+- **Recently Resolved**: OCR garbage values, database cache, validation ranges
 - **Overall Status**: Fully operational
 
 ---

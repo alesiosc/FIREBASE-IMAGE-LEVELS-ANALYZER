@@ -12,7 +12,11 @@ function App() {
 
   const [uploadedFiles, setUploadedFiles] = useState([]);
 
-  const [zoneThreshold, setZoneThreshold] = useState(10); // Default threshold for zone filtering (within 1-30 range)
+  const [zoneThreshold, setZoneThreshold] = useState(() => {
+    // Load saved threshold from localStorage, default to 10
+    const saved = localStorage.getItem('zoneThreshold');
+    return saved ? parseInt(saved, 10) : 10;
+  });
 
   const [groupingAlgorithm, setGroupingAlgorithm] = useState('auto_merge'); // Default algorithm selection
 
@@ -27,6 +31,66 @@ function App() {
   const [levelNameFilter, setLevelNameFilter] = useState('');
 
   const [selectedTicker, setSelectedTicker] = useState('ALL'); // Track selected ticker tab
+
+  // Helper function: Check if a level is within threshold points of a "00" level (e.g., 48000, 48100)
+  const isNear00Level = (levelValue, threshold = 2) => {
+    // Find the nearest "00" level (round to nearest 100)
+    const nearest00 = Math.round(levelValue / 100) * 100;
+    // Check if within threshold points of nearest "00" level
+    return Math.abs(levelValue - nearest00) <= threshold;
+  };
+
+  // Helper function: Check if a zone should be displayed based on "00 level" filtering
+  // Zones with single/double/triple levels not near "00" and without 1D Min/Max should be hidden
+  const shouldDisplayZone = (zone) => {
+    const levels = zone.levels || [];
+    if (levels.length === 0) return true;
+    
+    // Get the primary level value (zone center)
+    const levelValues = levels.map(l => l.value);
+    const zoneCenter = (Math.min(...levelValues) + Math.max(...levelValues)) / 2;
+    
+    // Determine if this is Blind Spots group
+    const isBlindSpots = levels.some(l => l.group && l.group.toLowerCase().startsWith('blind spot'));
+    const maxLevelCount = isBlindSpots ? 3 : 2;
+    
+    // Check if this is a small zone (single/double/triple levels)
+    if (levels.length <= maxLevelCount) {
+      // Check if near a "00" level
+      const near00 = isNear00Level(zoneCenter, 2);
+      
+      // Check if contains 1D Min/Max
+      const has1D = levels.some(l => 
+        (l.name && (l.name.toLowerCase().includes('1d max') || l.name.toLowerCase().includes('1d min'))) ||
+        (l.group && (l.group.toLowerCase().includes('1d max') || l.group.toLowerCase().includes('1d min')))
+      );
+      
+      // Filter out if not near "00" and doesn't have 1D
+      if (!near00 && !has1D) {
+        return false;
+      }
+    }
+    
+    return true;
+  };
+
+  // Helper function: Check if level is part of a multi-level zone (double/triple)
+  const getLevelCountAtValue = (levelValue, allLevels, groupFilter = null) => {
+    const tolerance = 0.5; // Consider levels within 0.5 points as same level
+    return allLevels.filter(l => {
+      if (groupFilter && !l.group.toLowerCase().includes(groupFilter.toLowerCase())) return false;
+      return Math.abs(l.value - levelValue) < tolerance;
+    }).length;
+  };
+
+  // Helper function: Check if any level at this value contains 1D Min/Max
+  const has1DMinMaxAtValue = (levelValue, allLevels) => {
+    const tolerance = 0.5;
+    return allLevels.some(l => {
+      if (Math.abs(l.value - levelValue) >= tolerance) return false;
+      return l.group.toLowerCase().includes('1d max') || l.group.toLowerCase().includes('1d min');
+    });
+  };
 
   // Search scenario template state - loaded from backend file
   // Templates save complete search scenarios: algorithm + threshold + groups
@@ -103,10 +167,10 @@ function App() {
     });
     setSelectedGroups(newSelectedGroups);
 
-    // If new format, also restore algorithm and threshold
+    // If new format, also restore algorithm (but NOT threshold as per user request)
     if (!Array.isArray(scenario)) {
       if (scenario.algorithm) setGroupingAlgorithm(scenario.algorithm);
-      if (scenario.threshold) setZoneThreshold(scenario.threshold);
+      // Threshold update removed to keep current user setting
     }
   };
 
@@ -239,10 +303,14 @@ function App() {
 
           return 'CALL/PUT RESISTANCE/SUPPORT';
 
+        } else if (group.toLowerCase().includes('gex 3') || group.toLowerCase().includes('gex 4')) {
+
+          // Keep GEX 3 and GEX 4 as separate but grouped together
+          return 'ALL-GEX 3&4';
+
         } else if (group.toLowerCase().startsWith('gex ')) {
 
           // Keep GEX numbered groups separate (GEX 1, GEX 2, etc.)
-
           return group.toUpperCase();
 
         }
@@ -255,7 +323,12 @@ function App() {
 
       const initialGroupSelections = {};
       uniqueGroups.forEach(group => {
-        initialGroupSelections[group] = true; // Selected by default
+        // Default: ALL - Gex 3&4 filter (exclude GEX 3&4 by default)
+        if (group === 'ALL-GEX 3&4') {
+          initialGroupSelections[group] = false; // Exclude GEX 3&4 by default
+        } else {
+          initialGroupSelections[group] = true; // All other groups selected by default
+        }
       });
       setSelectedGroups(initialGroupSelections);
 
@@ -279,7 +352,15 @@ function App() {
 
   // Handle zone threshold change
   const handleThresholdChange = (e) => {
-    setZoneThreshold(parseInt(e.target.value));
+    const newValue = parseInt(e.target.value);
+    setZoneThreshold(newValue);
+    localStorage.setItem('zoneThreshold', newValue.toString());
+  };
+
+  // Handle quick threshold button click
+  const handleThresholdButton = (value) => {
+    setZoneThreshold(value);
+    localStorage.setItem('zoneThreshold', value.toString());
   };
 
   // Toggle group selection
@@ -330,10 +411,13 @@ function App() {
 
         }
 
+      } else if (level.group.toLowerCase().includes('gex 3') || level.group.toLowerCase().includes('gex 4')) {
+
+        normalizedGroup = 'ALL-GEX 3&4';
+
       } else if (level.group.toLowerCase().startsWith('gex ')) {
 
         // Keep GEX numbered groups separate (GEX 1, GEX 2, etc.)
-
         normalizedGroup = level.group.toUpperCase();
 
       } else {
@@ -346,6 +430,26 @@ function App() {
 
         return false;
 
+      }
+
+      // Apply 00-level filtering for ALL groups (default: ALL - Gex 3&4 filter)
+      // Filter out single/double levels >2pts from "00" unless they contain 1D Min/Max
+      // This applies to ALL groups including GEX 1, GEX 2, 0DTE, Blind Spots, etc.
+      // Also exclude GEX 3&4 groups (ALL-GEX 3&4)
+      if (normalizedGroup === 'ALL-GEX 3&4') {
+        return false;
+      }
+      
+      // For Blind Spots: filter single/double/triple zones (>2pts from "00") unless they contain 1D Min/Max
+      // For other groups (GEX, 0DTE): filter single/double zones (>2pts from "00") unless they contain 1D Min/Max
+      const isBlindSpots = level.group.toLowerCase().startsWith('blind spot');
+      const maxLevelCount = isBlindSpots ? 3 : 2;
+      const levelCount = getLevelCountAtValue(level.value, extractedLevels);
+      
+      if (levelCount <= maxLevelCount) {
+        if (!isNear00Level(level.value, 2) && !has1DMinMaxAtValue(level.value, extractedLevels)) {
+          return false;
+        }
       }
 
       // Zone threshold is used during analysis to cap zone sizes, not for filtering levels here
@@ -394,6 +498,10 @@ function App() {
         } else if (normalizedGroup === '0DTE') {
 
           return ['call resistance 0dte', 'put support 0dte'];
+
+        } else if (normalizedGroup === 'ALL-GEX 3&4') {
+
+          return ['gex 3', 'gex 4'];
 
         } else if (normalizedGroup.startsWith('GEX ')) {
 
@@ -458,8 +566,8 @@ function App() {
   const removeZone = (zoneIndex) => {
     if (!analysisResults || !analysisResults.zones) return;
 
-    // Remove the zone at the specified index
-    const updatedZones = analysisResults.zones.filter((_, index) => index !== zoneIndex);
+    // Remove the zone at the specified index, then apply display filter
+    const updatedZones = analysisResults.zones.filter((_, index) => index !== zoneIndex).filter(shouldDisplayZone);
 
     // Regenerate summary string from remaining zones
     const summaryParts = updatedZones.map(zone => {
@@ -529,7 +637,7 @@ function App() {
     setAnalysisResults(null);
     setProcessingStage('idle');
     setError(null);
-    setZoneThreshold(15); // Reset to middle of 1-30 range
+    // Note: zoneThreshold is NOT reset - it persists as user preference
     setSelectedGroups({});
     setSelectedLevels({});
     setLevelNameFilter('');
@@ -566,17 +674,33 @@ function App() {
 
       return 'CALL/PUT RESISTANCE/SUPPORT';
 
+    } else if (level.group.toLowerCase().includes('gex 3') || level.group.toLowerCase().includes('gex 4')) {
+      return 'ALL-GEX 3&4';
     } else if (level.group.toLowerCase().startsWith('gex ')) {
 
       // Keep GEX numbered groups separate (GEX 1, GEX 2, etc.)
-
       return level.group.toUpperCase();
 
     }
 
     return level.group.toUpperCase();
 
-  }))].filter(group => group !== 'UNCATEGORIZED');
+  }))].filter(group => group !== 'UNCATEGORIZED').sort((a, b) => {
+    // Custom sort order: ALL-GEX 3&4, 1D MAX/MIN, 0DTE, BLIND SPOTS, then alphabetical
+    const order = {
+      'ALL-GEX 3&4': 0,
+      '1D MAX/MIN': 1,
+      '0DTE': 2,
+      'BLIND SPOTS': 3
+    };
+    const orderA = order[a] || 999;
+    const orderB = order[b] || 999;
+
+    if (orderA !== orderB) {
+      return orderA - orderB;
+    }
+    return a.localeCompare(b);
+  });
 
   // Filter levels based on current selections
   const filteredLevels = getFilteredLevels();
@@ -603,7 +727,7 @@ function App() {
 
             {/* File Upload Section */}
 
-            <div className="file-upload-section" style={{ maxHeight: '903px', overflowY: 'auto' }}>
+            <div className="file-upload-section" style={{ maxHeight: '950px', overflowY: 'auto' }}>
 
               <h2>Upload Trading Chart Images</h2>
 
@@ -785,6 +909,39 @@ function App() {
 
                 </div>
 
+                <div className="threshold-buttons">
+                  <button
+                    className={`threshold-btn ${zoneThreshold === 2 ? 'active' : ''}`}
+                    onClick={() => handleThresholdButton(2)}
+                  >
+                    2
+                  </button>
+                  <button
+                    className={`threshold-btn ${zoneThreshold === 5 ? 'active' : ''}`}
+                    onClick={() => handleThresholdButton(5)}
+                  >
+                    5
+                  </button>
+                  <button
+                    className={`threshold-btn ${zoneThreshold === 7 ? 'active' : ''}`}
+                    onClick={() => handleThresholdButton(7)}
+                  >
+                    7
+                  </button>
+                  <button
+                    className={`threshold-btn ${zoneThreshold === 10 ? 'active' : ''}`}
+                    onClick={() => handleThresholdButton(10)}
+                  >
+                    10
+                  </button>
+                  <button
+                    className={`threshold-btn ${zoneThreshold === 13 ? 'active' : ''}`}
+                    onClick={() => handleThresholdButton(13)}
+                  >
+                    13
+                  </button>
+                </div>
+
                 <p className="threshold-help">
 
                   Zones larger than this threshold will be capped. Smaller zones are OK.
@@ -805,7 +962,7 @@ function App() {
 
                 <h2>Select Groups to Include</h2>
 
-                <div className="group-selection-controls">
+                                <div className="group-selection-controls">
 
                   <p>Select which groups of levels to include in analysis:</p>
 
@@ -915,13 +1072,34 @@ function App() {
                           defaultValue=""
                         >
                           <option value="">Load template...</option>
-                          {Object.keys(savedTemplates).map(name => (
+                          {Object.keys(savedTemplates).sort((a, b) => {
+                            const priority = {
+                              'ALL - GEX 3 & 4': 1,
+                              '1D Min/Max': 2,
+                              '0DTE': 3,
+                              'Blind Spots': 4
+                            };
+
+                            const getPriority = (name) => {
+                              if (priority[name]) return priority[name];
+                              // Fallback for case-insensitive or partial matches if exact match missing
+                              const upper = name.toUpperCase();
+                              if (upper.includes('ALL') && upper.includes('GEX')) return 1;
+                              return 999;
+                            };
+
+                            const pA = getPriority(a);
+                            const pB = getPriority(b);
+
+                            if (pA !== pB) return pA - pB;
+                            return a.localeCompare(b);
+                          }).map(name => (
                             <option key={name} value={name}>{name}</option>
                           ))}
                         </select>
 
                         {/* Delete buttons */}
-                        {Object.keys(savedTemplates).map(name => (
+                        {Object.keys(savedTemplates).sort().map(name => (
                           <button
                             key={name}
                             onClick={() => deleteTemplate(name)}
@@ -1244,10 +1422,10 @@ function App() {
 
                       <div className="detailed-output">
 
-                        <h3>Zones ({analysisResults.zones?.length || 0})</h3>
+                        <h3>Zones ({analysisResults.zones?.filter(shouldDisplayZone).length || 0})</h3>
 
-                        <div style={{ maxHeight: '906px', minHeight: '906px', overflowY: 'auto' }}>
-                          {analysisResults.zones?.map((zone, zoneIndex) => {
+                        <div style={{ maxHeight: '950px', minHeight: '950px', overflowY: 'auto' }}>
+                          {analysisResults.zones?.filter(shouldDisplayZone).map((zone, zoneIndex) => {
                             const levels = zone.levels || [];
                             if (levels.length === 0) return null;
 

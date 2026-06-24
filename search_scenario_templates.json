@@ -1,1 +1,91 @@
-{}
+{
+  "1D Min/Max": {
+    "groups": [
+      "1D MAX/MIN"
+    ],
+    "algorithm": "auto_merge",
+    "threshold": 10
+  },
+  "ALL - Gex 3&4": {
+    "groups": [
+      "1D MAX/MIN",
+      "CALL/PUT RESISTANCE/SUPPORT",
+      "0DTE",
+      "DIA GEX 1",
+      "DIA GEX 2",
+      "DIA GAMMA WALL 0DTE",
+      "DIA HVL",
+      "DIA HVL 0DTE",
+      "RTY GEX 1",
+      "RTY GEX 2",
+      "RTY GAMMA WALL 0DTE",
+      "RTY HVL",
+      "RTY HVL 0DTE",
+      "NQ GEX 1",
+      "NQ GEX 2",
+      "NQ GAMMA WALL 0DTE",
+      "NQ HVL",
+      "NQ HVL 0DTE",
+      "ES GEX 1",
+      "ES GEX 2",
+      "ES GAMMA WALL 0DTE",
+      "ES HVL",
+      "ES HVL 0DTE",
+      "SPX GEX 1",
+      "SPX GEX 2",
+      "SPX GAMMA WALL 0DTE",
+      "SPX HVL",
+      "SPX HVL 0DTE",
+      "QQQ GEX 1",
+      "QQQ GEX 2",
+      "QQQ GAMMA WALL 0DTE",
+      "QQQ HVL",
+      "QQQ HVL 0DTE",
+      "SPY GEX 1",
+      "SPY GEX 2",
+      "SPY GAMMA WALL 0DTE",
+      "SPY HVL",
+      "SPY HVL 0DTE",
+      "DIA BLIND SPOTS",
+      "SPY BLIND SPOTS",
+      "RTY BLIND SPOTS",
+      "QQQ BLIND SPOTS",
+      "ES BLIND SPOTS",
+      "NQ BLIND SPOTS"
+    ],
+    "algorithm": "auto_merge",
+    "threshold": 7
+  },
+  "0DTE": {
+    "groups": [
+      "0DTE",
+      "DIA GAMMA WALL 0DTE",
+      "DIA HVL 0DTE",
+      "RTY GAMMA WALL 0DTE",
+      "RTY HVL 0DTE",
+      "NQ GAMMA WALL 0DTE",
+      "NQ HVL 0DTE",
+      "ES GAMMA WALL 0DTE",
+      "ES HVL 0DTE",
+      "SPX GAMMA WALL 0DTE",
+      "SPX HVL 0DTE",
+      "QQQ GAMMA WALL 0DTE",
+      "QQQ HVL 0DTE",
+      "SPY GAMMA WALL 0DTE",
+      "SPY HVL 0DTE"
+    ],
+    "algorithm": "auto_merge",
+    "threshold": 7
+  },
+  "BS": {
+    "groups": [
+      "ES BLIND SPOTS",
+      "NQ BLIND SPOTS",
+      "QQQ BLIND SPOTS",
+      "SPX BLIND SPOTS",
+      "SPY BLIND SPOTS"
+    ],
+    "algorithm": "auto_merge",
+    "threshold": 2
+  }
+}

@@ -1,39 +1,61 @@
 @echo off
+setlocal
+
 echo Starting both Backend and Frontend Services...
 echo.
 
+REM Kill any existing cmd windows from previous runs (by window title)
+echo Closing leftover service windows...
+taskkill /fi "WINDOWTITLE eq Backend Server*" /f 2>nul
+taskkill /fi "WINDOWTITLE eq Frontend UI*" /f 2>nul
+timeout /t 1 /nobreak >nul
+
 REM Kill any existing processes on port 8000 (backend) and port 3000/3001 (frontend)
 echo Stopping any existing processes on required ports...
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr :8000') do taskkill /f /pid %%a 2>nul
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr :3000') do taskkill /f /pid %%a 2>nul
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr :3001') do taskkill /f /pid %%a 2>nul
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr "LISTENING" ^| findstr ":8000 "') do taskkill /f /pid %%a 2>nul
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr "LISTENING" ^| findstr ":3000 "') do taskkill /f /pid %%a 2>nul
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr "LISTENING" ^| findstr ":3001 "') do taskkill /f /pid %%a 2>nul
 
-REM Wait for processes to be killed
 timeout /t 3 /nobreak >nul
 
-REM Start the backend server in a new command window
+REM Start the backend server with the known-good venv launcher.
 echo Starting Backend Server on port 8000...
-start "Backend Server" cmd /k "cd /d %~dp0\packages\analysis-service && call ..\..\my_python_3_11_env\Scripts\activate.bat && python run_server.py"
+start "Backend Server" cmd /k "cd /d %~dp0 && .\venv\Scripts\python.exe _start_backend.py"
 
-REM Wait for the backend to start
-echo Waiting for backend to start...
-timeout /t 8 /nobreak >nul
+REM Wait until the backend health endpoint responds before starting React.
+echo Waiting for backend health check...
+set BACKEND_READY=0
+for /l %%i in (1,1,60) do (
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $r = Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:8000/health' -TimeoutSec 2; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }"
+    if not errorlevel 1 (
+        set BACKEND_READY=1
+        goto backend_ready
+    )
+    timeout /t 2 /nobreak >nul
+)
+
+:backend_ready
+if "%BACKEND_READY%"=="0" (
+    echo.
+    echo ERROR: Backend did not become ready at http://127.0.0.1:8000/health
+    echo Check the Backend Server window for Python/import errors.
+    pause
+    exit /b 1
+)
+
+echo Backend is ready.
+echo.
 
 REM Start the frontend in a new command window
 echo Starting Frontend UI on port 3001...
-start "Frontend UI" cmd /k "cd /d %~dp0\packages\ui-app && set PORT=3001 && npm start"
+start "Frontend UI" cmd /k "cd /d %~dp0\packages\ui-app && set PORT=3001&& npm start"
 
 echo.
-echo Services started! Check your browser:
-echo - Backend: http://127.0.0.1:8000 (should show API documentation)
-echo - Frontend: http://localhost:3001 (should show the UI)
+echo Services started. Check your browser:
+echo - Backend health: http://127.0.0.1:8000/health
+echo - Frontend UI:     http://localhost:3001
 echo.
-echo If you still get 'Failed to fetch' errors, make sure:
-echo 1. The backend server is running (check the backend window for errors)
-echo 2. You have installed all dependencies with install_dependencies.bat
-echo 3. No other processes are using ports 8000 or 3001
+echo If you still get Failed to fetch errors, check the Backend Server window first.
 
-echo Both services started in separate windows.
-echo Backend should be available at http://127.0.0.1:8000
-echo Frontend should be available at http://localhost:3000 or http://localhost:3001
 pause
+endlocal

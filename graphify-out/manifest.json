@@ -1,0 +1,15 @@
+{
+  "project": "FIREBASE_IMAGE_LEVELS_ANALYZER - Copy (7)",
+  "generated": "2026-06-24T14:59:30",
+  "node_count": 1057,
+  "edge_count": 1152,
+  "file_count": 83,
+  "type_counts": {
+    "file": 83,
+    "heading": 741,
+    "import": 133,
+    "function": 78,
+    "class": 22
+  },
+  "type": "ast-only"
+}

@@ -3,10 +3,11 @@ echo Starting Backend Server...
 echo.
 
 REM Change to the analysis service directory
-cd /d "D:\MyPythonProjects_2\FIREBASE_IMAGE_LEVELS_ANALYZER\packages\analysis-service"
+cd /d "%~dp0"
+cd packages\analysis-service
 
 REM Activate the Python virtual environment
-call ..\..\my_python_3_11_env\Scripts\activate.bat
+call ..\..\venv\Scripts\activate.bat
 
 REM Check if the virtual environment was activated
 if errorlevel 1 (

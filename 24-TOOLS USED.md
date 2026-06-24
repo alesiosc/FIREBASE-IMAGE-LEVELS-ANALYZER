@@ -170,3 +170,52 @@ value = float(value_str)  # Now works!
 
 ### Result
 All rows that OCR detects should now parse successfully → 115/115 levels expected!
+
+---
+
+## TICKER-AWARE VALUE VALIDATION - Rejecting OCR Garbage (2026-01-15)
+
+### Problem Discovered
+OCR was returning garbage values like `1026.00`, `777131.00`, or truncated values like `6727` (from `46727`).
+
+### Root Cause
+- OCR sometimes drops leading digits from values
+- No range validation was rejecting obviously wrong values
+- Database cache was returning stale/incorrect data
+
+### Solution Implemented
+
+#### 1. Ticker-Specific Range Validation
+```python
+VALID_RANGES = {
+    'NQ': (15000, 35000),   # 5-digit values
+    'ES': (4000, 10000),    # 4-digit values
+    'YM': (30000, 70000),   # 5-digit values
+}
+```
+- Values outside their ticker's range are rejected
+- Strict validation with no loose fallback
+
+#### 2. Majority Voting for Outlier Detection
+```python
+MAJORITY_THRESHOLD = 0.80  # 80%
+
+def detect_majority_ticker(levels):
+    # Count values in each range
+    # If 80%+ are in one range, filter outliers
+```
+- If most values are YM (46000-50000), a value like `6727` is rejected as OCR truncation
+- Automatically detects ticker from value distribution
+
+#### 3. Dual Database Cache
+- Found TWO analysis.db files storing data:
+  - `analysis.db` (root folder)
+  - `packages/analysis-service/analysis.db`
+- Both must be cleared when resetting data
+
+### Result
+- NQ: Valid range 15000-35000 ✓
+- ES: Valid range 4000-10000 ✓
+- YM: Valid range 30000-70000 with majority voting ✓
+- Garbage values like 1026, 777131, truncated values → REJECTED
+

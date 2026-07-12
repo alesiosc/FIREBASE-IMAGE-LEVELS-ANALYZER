@@ -40,39 +40,9 @@ function App() {
     return Math.abs(levelValue - nearest00) <= threshold;
   };
 
-  // Helper function: Check if a zone should be displayed based on "00 level" filtering
-  // Zones with single/double/triple levels not near "00" and without 1D Min/Max should be hidden
-  const shouldDisplayZone = (zone) => {
-    const levels = zone.levels || [];
-    if (levels.length === 0) return true;
-    
-    // Get the primary level value (zone center)
-    const levelValues = levels.map(l => l.value);
-    const zoneCenter = (Math.min(...levelValues) + Math.max(...levelValues)) / 2;
-    
-    // Determine if this is Blind Spots group
-    const isBlindSpots = levels.some(l => l.group && l.group.toLowerCase().startsWith('blind spot'));
-    const maxLevelCount = isBlindSpots ? 3 : 2;
-    
-    // Check if this is a small zone (single/double/triple levels)
-    if (levels.length <= maxLevelCount) {
-      // Check if near a "00" level
-      const near00 = isNear00Level(zoneCenter, 2);
-      
-      // Check if contains 1D Min/Max
-      const has1D = levels.some(l => 
-        (l.name && (l.name.toLowerCase().includes('1d max') || l.name.toLowerCase().includes('1d min'))) ||
-        (l.group && (l.group.toLowerCase().includes('1d max') || l.group.toLowerCase().includes('1d min')))
-      );
-      
-      // Filter out if not near "00" and doesn't have 1D
-      if (!near00 && !has1D) {
-        return false;
-      }
-    }
-    
-    return true;
-  };
+  // The backend is the source of truth for zone validity. Do not silently hide
+  // calculated zones in the browser.
+  const shouldDisplayZone = () => true;
 
   // Helper function: Check if level is part of a multi-level zone (double/triple)
   const getLevelCountAtValue = (levelValue, allLevels, groupFilter = null) => {
@@ -273,6 +243,7 @@ function App() {
 
       const levels = await levelsResponse.json();
       setExtractedLevels(levels);
+      setSelectedTicker('ALL');
       setProcessingStage('complete');
 
       // Initialize group selections
@@ -432,27 +403,8 @@ function App() {
 
       }
 
-      // Apply 00-level filtering for ALL groups (default: ALL - Gex 3&4 filter)
-      // Filter out single/double levels >2pts from "00" unless they contain 1D Min/Max
-      // This applies to ALL groups including GEX 1, GEX 2, 0DTE, Blind Spots, etc.
-      // Also exclude GEX 3&4 groups (ALL-GEX 3&4)
-      if (normalizedGroup === 'ALL-GEX 3&4') {
-        return false;
-      }
-      
-      // For Blind Spots: filter single/double/triple zones (>2pts from "00") unless they contain 1D Min/Max
-      // For other groups (GEX, 0DTE): filter single/double zones (>2pts from "00") unless they contain 1D Min/Max
-      const isBlindSpots = level.group.toLowerCase().startsWith('blind spot');
-      const maxLevelCount = isBlindSpots ? 3 : 2;
-      const levelCount = getLevelCountAtValue(level.value, extractedLevels);
-      
-      if (levelCount <= maxLevelCount) {
-        if (!isNear00Level(level.value, 2) && !has1DMinMaxAtValue(level.value, extractedLevels)) {
-          return false;
-        }
-      }
-
-      // Zone threshold is used during analysis to cap zone sizes, not for filtering levels here
+      // Every selected level must reach the backend. Zone eligibility and
+      // threshold rules are applied by the analysis service, not hidden here.
       return true;
     });
   };
@@ -567,14 +519,14 @@ function App() {
     if (!analysisResults || !analysisResults.zones) return;
 
     // Remove the zone at the specified index, then apply display filter
-    const updatedZones = analysisResults.zones.filter((_, index) => index !== zoneIndex).filter(shouldDisplayZone);
+    const updatedZones = analysisResults.zones.filter((_, index) => index !== zoneIndex);
 
     // Regenerate summary string from remaining zones
     const summaryParts = updatedZones.map(zone => {
       const levels = zone.levels || [];
       if (levels.length === 0) return null;
 
-      const zoneMax = Math.max(...levels.map(l => l.value));
+      const zoneMax = zone.zone_max ?? Math.max(...levels.map(l => l.value));
       const tierCounts = { T1: 0, T2: 0, O1: 0, O2: 0 };
       levels.forEach(level => {
         const tier = level.tier;
@@ -598,8 +550,8 @@ function App() {
       const levels = zone.levels || [];
       if (levels.length === 0) return '';
 
-      const zoneMin = Math.min(...levels.map(l => l.value));
-      const zoneMax = Math.max(...levels.map(l => l.value));
+      const zoneMin = zone.zone_min ?? Math.min(...levels.map(l => l.value));
+      const zoneMax = zone.zone_max ?? Math.max(...levels.map(l => l.value));
       const tierCounts = { T1: 0, T2: 0, O1: 0, O2: 0 };
       levels.forEach(level => {
         const tier = level.tier;
@@ -613,7 +565,7 @@ function App() {
       const sortedLevels = [...levels].sort((a, b) => a.value - b.value);
       sortedLevels.forEach(level => {
         const source = level.source_image || 'Unknown';
-        const ticker = level.ticker || 'Unknown';
+        const ticker = level.source_ticker || level.ticker || 'Unknown';
         output += `\n  - ${ticker} ${level.name}: ${level.value.toFixed(2)} (${source})`;
       });
 
@@ -1429,8 +1381,8 @@ function App() {
                             const levels = zone.levels || [];
                             if (levels.length === 0) return null;
 
-                            const zoneMin = Math.min(...levels.map(l => l.value));
-                            const zoneMax = Math.max(...levels.map(l => l.value));
+                            const zoneMin = zone.zone_min ?? Math.min(...levels.map(l => l.value));
+                            const zoneMax = zone.zone_max ?? Math.max(...levels.map(l => l.value));
                             const tierCounts = { T1: 0, T2: 0, O1: 0, O2: 0 };
                             levels.forEach(level => {
                               if (level.tier in tierCounts) tierCounts[level.tier]++;
@@ -1472,7 +1424,7 @@ function App() {
                                 <ul style={{ margin: '5px 0 0 20px', fontSize: '16px', color: '#aaa' }}>
                                   {[...levels].sort((a, b) => a.value - b.value).map((level, levelIndex) => (
                                     <li key={levelIndex}>
-                                      {level.ticker} {level.name}: {level.value.toFixed(2)} ({level.source_image || 'Unknown'})
+                                      {level.source_ticker || level.ticker} {level.name}: {level.value.toFixed(2)} ({level.source_image || 'Unknown'})
                                     </li>
                                   ))}
                                 </ul>

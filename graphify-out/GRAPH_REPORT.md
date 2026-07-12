@@ -1,19 +1,19 @@
 # FIREBASE_IMAGE_LEVELS_ANALYZER - Copy (7) — Knowledge Graph (AST only)
 
-Generated: 2026-06-24T14:59:30
+Generated: 2026-07-12T12:03:10
 
 ## Summary
 
-- **Nodes:** 1057
-- **Edges:** 1152
-- **Files:** 83
+- **Nodes:** 1070
+- **Edges:** 1172
+- **Files:** 85
 - **Type:** AST extraction (no LLM)
 
 ## Entity Types
 
-- **heading:** 741
+- **heading:** 752
 - **import:** 133
-- **file:** 83
+- **file:** 85
 - **function:** 78
 - **class:** 22
 

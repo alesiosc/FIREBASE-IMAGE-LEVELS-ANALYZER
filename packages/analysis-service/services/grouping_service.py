@@ -118,8 +118,8 @@ def group_levels(levels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
     Applies a grouping algorithm to a list of levels based on their names AND tickers.
 
-    This function groups levels by BOTH ticker and level name to ensure that levels
-    from different tickers (NQ, ES, SPX, QQQ, SPY) are kept in separate groups.
+    The level ``ticker`` is the target analysis ticker (NQ/ES/YM).
+    ``source_ticker`` is metadata from the image header and is used in group names.
 
     Args:
         levels: A list of level dictionaries from the database.
@@ -137,8 +137,14 @@ def group_levels(levels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     seen = set()
     unique_levels = []
     for level in levels:
-        # Create a unique key based on ticker, name and value
-        key = (level.get("ticker", "UNKNOWN").upper(), level.get("name", "").lower(), level.get("value", 0))
+        # Only remove an exact duplicate from the same source image. Equal levels
+        # from different source tables are separate confirmations and must survive.
+        key = (
+            level.get("source_image", ""),
+            (level.get("source_ticker") or level.get("ticker", "UNKNOWN")).upper(),
+            level.get("name", "").lower(),
+            float(level.get("value", 0)),
+        )
         if key not in seen:
             seen.add(key)
             unique_levels.append(level)
@@ -153,8 +159,9 @@ def group_levels(levels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         level_name = level_name.lower()
         assigned_group = "uncategorized"
 
-        # Get ticker for this level (CRITICAL: ticker-aware grouping)
-        ticker = level.get("ticker", "UNKNOWN").upper()
+        # Group names retain the SOURCE ticker, while level.ticker remains the
+        # TARGET analysis ticker used by the ticker tabs and zone rules.
+        ticker = (level.get("source_ticker") or level.get("ticker", "UNKNOWN")).upper()
         ticker_prefix = ticker.lower()
 
         # Special handling for BL (Blind Spot) levels first
@@ -236,7 +243,7 @@ def group_levels(levels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         for level in levels:
             group = level.get("group", "")
             name = level.get("name", "")
-            ticker = level.get("ticker", "UNKNOWN").upper()
+            ticker = (level.get("source_ticker") or level.get("ticker", "UNKNOWN")).upper()
 
             if "blind spots" in group and name.startswith("BL"):
                 # Extract the blind spot number if it exists
@@ -250,7 +257,7 @@ def group_levels(levels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         # Now replace the placeholders with actual blind spot numbers
         for level in levels:
             if level.get("name") == "BL OCR_ERROR_PLACEHOLDER":
-                ticker = level.get("ticker", "UNKNOWN").upper()
+                ticker = (level.get("source_ticker") or level.get("ticker", "UNKNOWN")).upper()
                 if ticker in ticker_blind_spots:
                     # Find which blind spot number is missing from the expected range 1-10
                     existing_numbers = ticker_blind_spots[ticker]

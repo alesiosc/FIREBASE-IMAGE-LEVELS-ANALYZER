@@ -5708,6 +5708,110 @@
   },
   {
    "id": "n713",
+   "label": "27-HANDOFF PROMPT CREATION PROMPT",
+   "type": "file",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n714",
+   "label": "PROJECT CONTINUATION DOCUMENT",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n715",
+   "label": "Session [number] \u2014 [today's date]",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n716",
+   "label": "1. PROJECT IDENTITY",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n717",
+   "label": "2. WHAT EXISTS RIGHT NOW",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n718",
+   "label": "3. ARCHITECTURE & TECHNICAL MAP",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n719",
+   "label": "4. RECENT WORK \u2014 WHAT JUST HAPPENED (HIGH PRIORITY)",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n720",
+   "label": "5. WHAT COULD GO WRONG",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n721",
+   "label": "6. HOW TO THINK ABOUT THIS PROJECT",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n722",
+   "label": "7. DO NOT TOUCH LIST",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n723",
+   "label": "8. CONFIDENCE & FRESHNESS",
+   "type": "heading",
+   "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n724",
+   "label": "AI_Continuation_Document-09Jul2026-1211",
+   "type": "file",
+   "path": "AI_Continuation_Document-09Jul2026-1211.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n725",
+   "label": "Session 1 \u2014 09 July 2026",
+   "type": "heading",
+   "path": "AI_Continuation_Document-09Jul2026-1211.md",
+   "group": 1,
+   "size": 1
+  },
+  {
+   "id": "n726",
    "label": "README",
    "type": "file",
    "path": "Mistral-OCR-App\\README.md",
@@ -5715,7 +5819,7 @@
    "size": 1
   },
   {
-   "id": "n714",
+   "id": "n727",
    "label": "Getting Started with Create React App",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5723,7 +5827,7 @@
    "size": 1
   },
   {
-   "id": "n715",
+   "id": "n728",
    "label": "Available Scripts",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5731,7 +5835,7 @@
    "size": 1
   },
   {
-   "id": "n716",
+   "id": "n729",
    "label": "`npm start`",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5739,7 +5843,7 @@
    "size": 1
   },
   {
-   "id": "n717",
+   "id": "n730",
    "label": "`npm test`",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5747,7 +5851,7 @@
    "size": 1
   },
   {
-   "id": "n718",
+   "id": "n731",
    "label": "`npm run build`",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5755,7 +5859,7 @@
    "size": 1
   },
   {
-   "id": "n719",
+   "id": "n732",
    "label": "`npm run eject`",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5763,7 +5867,7 @@
    "size": 1
   },
   {
-   "id": "n720",
+   "id": "n733",
    "label": "Learn More",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5771,7 +5875,7 @@
    "size": 1
   },
   {
-   "id": "n721",
+   "id": "n734",
    "label": "Code Splitting",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5779,7 +5883,7 @@
    "size": 1
   },
   {
-   "id": "n722",
+   "id": "n735",
    "label": "Analyzing the Bundle Size",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5787,7 +5891,7 @@
    "size": 1
   },
   {
-   "id": "n723",
+   "id": "n736",
    "label": "Making a Progressive Web App",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5795,7 +5899,7 @@
    "size": 1
   },
   {
-   "id": "n724",
+   "id": "n737",
    "label": "Advanced Configuration",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5803,7 +5907,7 @@
    "size": 1
   },
   {
-   "id": "n725",
+   "id": "n738",
    "label": "Deployment",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5811,7 +5915,7 @@
    "size": 1
   },
   {
-   "id": "n726",
+   "id": "n739",
    "label": "`npm run build` fails to minify",
    "type": "heading",
    "path": "ui-app\\README.md",
@@ -5819,7 +5923,7 @@
    "size": 1
   },
   {
-   "id": "n727",
+   "id": "n740",
    "label": "App",
    "type": "file",
    "path": "ui-app\\src\\App.js",
@@ -5827,7 +5931,7 @@
    "size": 1
   },
   {
-   "id": "n728",
+   "id": "n741",
    "label": "React",
    "type": "import",
    "path": "ui-app\\src\\App.js",
@@ -5835,7 +5939,7 @@
    "size": 1
   },
   {
-   "id": "n729",
+   "id": "n742",
    "label": "logo",
    "type": "import",
    "path": "ui-app\\src\\App.js",
@@ -5843,7 +5947,7 @@
    "size": 1
   },
   {
-   "id": "n730",
+   "id": "n743",
    "label": "App.test",
    "type": "file",
    "path": "ui-app\\src\\App.test.js",
@@ -5851,7 +5955,7 @@
    "size": 1
   },
   {
-   "id": "n731",
+   "id": "n744",
    "label": "index",
    "type": "file",
    "path": "ui-app\\src\\index.js",
@@ -5859,7 +5963,7 @@
    "size": 1
   },
   {
-   "id": "n732",
+   "id": "n745",
    "label": "ReactDOM",
    "type": "import",
    "path": "ui-app\\src\\index.js",
@@ -5867,7 +5971,7 @@
    "size": 1
   },
   {
-   "id": "n733",
+   "id": "n746",
    "label": "reportWebVitals",
    "type": "import",
    "path": "ui-app\\src\\index.js",
@@ -5875,7 +5979,7 @@
    "size": 1
   },
   {
-   "id": "n734",
+   "id": "n747",
    "label": "AdvancedLevelFilter",
    "type": "file",
    "path": "ui-app\\src\\components\\AdvancedLevelFilter.js",
@@ -5883,7 +5987,7 @@
    "size": 1
   },
   {
-   "id": "n735",
+   "id": "n748",
    "label": "ImageUpload",
    "type": "file",
    "path": "ui-app\\src\\components\\ImageUpload.js",
@@ -5891,7 +5995,7 @@
    "size": 1
   },
   {
-   "id": "n736",
+   "id": "n749",
    "label": "robots",
    "type": "file",
    "path": "ui-app\\public\\robots.txt",
@@ -5899,7 +6003,7 @@
    "size": 1
   },
   {
-   "id": "n737",
+   "id": "n750",
    "label": "https://www.robotstxt.org/robotstxt.html",
    "type": "heading",
    "path": "ui-app\\public\\robots.txt",
@@ -5907,7 +6011,7 @@
    "size": 1
   },
   {
-   "id": "n738",
+   "id": "n751",
    "label": "electron",
    "type": "file",
    "path": "ui-app\\public\\electron.js",
@@ -5915,7 +6019,7 @@
    "size": 1
   },
   {
-   "id": "n739",
+   "id": "n752",
    "label": "createWindow",
    "type": "function",
    "path": "ui-app\\public\\electron.js",
@@ -5923,7 +6027,7 @@
    "size": 1
   },
   {
-   "id": "n740",
+   "id": "n753",
    "label": "prd",
    "type": "file",
    "path": "docs_new\\prd.md",
@@ -5931,7 +6035,7 @@
    "size": 1
   },
   {
-   "id": "n741",
+   "id": "n754",
    "label": "Product Requirements Document (PRD)",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5939,7 +6043,7 @@
    "size": 1
   },
   {
-   "id": "n742",
+   "id": "n755",
    "label": "Goals and Background Context",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5947,7 +6051,7 @@
    "size": 1
   },
   {
-   "id": "n743",
+   "id": "n756",
    "label": "Goals",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5955,7 +6059,7 @@
    "size": 1
   },
   {
-   "id": "n744",
+   "id": "n757",
    "label": "Background Context (Revised)",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5963,7 +6067,7 @@
    "size": 1
   },
   {
-   "id": "n745",
+   "id": "n758",
    "label": "Requirements",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5971,7 +6075,7 @@
    "size": 1
   },
   {
-   "id": "n746",
+   "id": "n759",
    "label": "Functional",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5979,7 +6083,7 @@
    "size": 1
   },
   {
-   "id": "n747",
+   "id": "n760",
    "label": "Non-Functional",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5987,7 +6091,7 @@
    "size": 1
   },
   {
-   "id": "n748",
+   "id": "n761",
    "label": "User Interface Design Goals",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -5995,7 +6099,7 @@
    "size": 1
   },
   {
-   "id": "n749",
+   "id": "n762",
    "label": "Overall UX Vision",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6003,7 +6107,7 @@
    "size": 1
   },
   {
-   "id": "n750",
+   "id": "n763",
    "label": "Key Interaction Paradigms",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6011,7 +6115,7 @@
    "size": 1
   },
   {
-   "id": "n751",
+   "id": "n764",
    "label": "Core Screens and Views",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6019,7 +6123,7 @@
    "size": 1
   },
   {
-   "id": "n752",
+   "id": "n765",
    "label": "Accessibility",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6027,7 +6131,7 @@
    "size": 1
   },
   {
-   "id": "n753",
+   "id": "n766",
    "label": "Branding",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6035,7 +6139,7 @@
    "size": 1
   },
   {
-   "id": "n754",
+   "id": "n767",
    "label": "Target Device and Platforms",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6043,7 +6147,7 @@
    "size": 1
   },
   {
-   "id": "n755",
+   "id": "n768",
    "label": "Technical Assumptions",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6051,7 +6155,7 @@
    "size": 1
   },
   {
-   "id": "n756",
+   "id": "n769",
    "label": "Epic List",
    "type": "heading",
    "path": "docs_new\\prd.md",
@@ -6059,7 +6163,7 @@
    "size": 1
   },
   {
-   "id": "n757",
+   "id": "n770",
    "label": "architecture",
    "type": "file",
    "path": "docs_new\\architecture.md",
@@ -6067,7 +6171,7 @@
    "size": 1
   },
   {
-   "id": "n758",
+   "id": "n771",
    "label": "Daily Levels Analyzer Fullstack Architecture Document",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6075,7 +6179,7 @@
    "size": 1
   },
   {
-   "id": "n759",
+   "id": "n772",
    "label": "Introduction",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6083,7 +6187,7 @@
    "size": 1
   },
   {
-   "id": "n760",
+   "id": "n773",
    "label": "Starter Template or Existing Project",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6091,7 +6195,7 @@
    "size": 1
   },
   {
-   "id": "n761",
+   "id": "n774",
    "label": "High Level Architecture",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6099,7 +6203,7 @@
    "size": 1
   },
   {
-   "id": "n762",
+   "id": "n775",
    "label": "Technical Summary",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6107,7 +6211,7 @@
    "size": 1
   },
   {
-   "id": "n763",
+   "id": "n776",
    "label": "Platform and Infrastructure Choice",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6115,7 +6219,7 @@
    "size": 1
   },
   {
-   "id": "n764",
+   "id": "n777",
    "label": "Repository Structure",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6123,7 +6227,7 @@
    "size": 1
   },
   {
-   "id": "n765",
+   "id": "n778",
    "label": "High Level Architecture Diagram",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6131,7 +6235,7 @@
    "size": 1
   },
   {
-   "id": "n766",
+   "id": "n779",
    "label": "Architectural and Design Patterns",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6139,7 +6243,7 @@
    "size": 1
   },
   {
-   "id": "n767",
+   "id": "n780",
    "label": "Tech Stack",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6147,7 +6251,7 @@
    "size": 1
   },
   {
-   "id": "n768",
+   "id": "n781",
    "label": "Data Models",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6155,7 +6259,7 @@
    "size": 1
   },
   {
-   "id": "n769",
+   "id": "n782",
    "label": "Level",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6163,7 +6267,7 @@
    "size": 1
   },
   {
-   "id": "n770",
+   "id": "n783",
    "label": "API Specification",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6171,7 +6275,7 @@
    "size": 1
   },
   {
-   "id": "n771",
+   "id": "n784",
    "label": "1. Upload Image Data",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6179,7 +6283,7 @@
    "size": 1
   },
   {
-   "id": "n772",
+   "id": "n785",
    "label": "2. Get Levels for a Date",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6187,7 +6291,7 @@
    "size": 1
   },
   {
-   "id": "n773",
+   "id": "n786",
    "label": "3. Run Filtered Analysis",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6195,7 +6299,7 @@
    "size": 1
   },
   {
-   "id": "n774",
+   "id": "n787",
    "label": "Database Schema",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6203,7 +6307,7 @@
    "size": 1
   },
   {
-   "id": "n775",
+   "id": "n788",
    "label": "Table:\u00a0levels",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6211,7 +6315,7 @@
    "size": 1
   },
   {
-   "id": "n776",
+   "id": "n789",
    "label": "Unified Project Structure",
    "type": "heading",
    "path": "docs_new\\architecture.md",
@@ -6219,7 +6323,7 @@
    "size": 1
   },
   {
-   "id": "n777",
+   "id": "n790",
    "label": "front-end-spec",
    "type": "file",
    "path": "docs_new\\front-end-spec.md",
@@ -6227,7 +6331,7 @@
    "size": 1
   },
   {
-   "id": "n778",
+   "id": "n791",
    "label": "Daily Levels Analyzer UI/UX Specification",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6235,7 +6339,7 @@
    "size": 1
   },
   {
-   "id": "n779",
+   "id": "n792",
    "label": "Overall UX Goals & Principles",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6243,7 +6347,7 @@
    "size": 1
   },
   {
-   "id": "n780",
+   "id": "n793",
    "label": "Target User Personas",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6251,7 +6355,7 @@
    "size": 1
   },
   {
-   "id": "n781",
+   "id": "n794",
    "label": "Usability Goals",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6259,7 +6363,7 @@
    "size": 1
   },
   {
-   "id": "n782",
+   "id": "n795",
    "label": "Design Principles",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6267,7 +6371,7 @@
    "size": 1
   },
   {
-   "id": "n783",
+   "id": "n796",
    "label": "Information Architecture (IA)",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6275,7 +6379,7 @@
    "size": 1
   },
   {
-   "id": "n784",
+   "id": "n797",
    "label": "Site Map / Screen Inventory",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6283,7 +6387,7 @@
    "size": 1
   },
   {
-   "id": "n785",
+   "id": "n798",
    "label": "User Flows",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6291,7 +6395,7 @@
    "size": 1
   },
   {
-   "id": "n786",
+   "id": "n799",
    "label": "Flow: Daily Analysis Workflow",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6299,7 +6403,7 @@
    "size": 1
   },
   {
-   "id": "n787",
+   "id": "n800",
    "label": "Wireframes & Mockups",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6307,7 +6411,7 @@
    "size": 1
   },
   {
-   "id": "n788",
+   "id": "n801",
    "label": "Primary Design Files",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6315,7 +6419,7 @@
    "size": 1
   },
   {
-   "id": "n789",
+   "id": "n802",
    "label": "Key Screen Layout: Analysis Dashboard",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6323,7 +6427,7 @@
    "size": 1
   },
   {
-   "id": "n790",
+   "id": "n803",
    "label": "Component Library / Design System",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6331,7 +6435,7 @@
    "size": 1
   },
   {
-   "id": "n791",
+   "id": "n804",
    "label": "Design System Approach",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6339,7 +6443,7 @@
    "size": 1
   },
   {
-   "id": "n792",
+   "id": "n805",
    "label": "Core Components",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6347,7 +6451,7 @@
    "size": 1
   },
   {
-   "id": "n793",
+   "id": "n806",
    "label": "Branding & Style Guide",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6355,7 +6459,7 @@
    "size": 1
   },
   {
-   "id": "n794",
+   "id": "n807",
    "label": "Visual Identity",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6363,7 +6467,7 @@
    "size": 1
   },
   {
-   "id": "n795",
+   "id": "n808",
    "label": "Color Palette",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6371,7 +6475,7 @@
    "size": 1
   },
   {
-   "id": "n796",
+   "id": "n809",
    "label": "Typography",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6379,7 +6483,7 @@
    "size": 1
   },
   {
-   "id": "n797",
+   "id": "n810",
    "label": "Spacing & Layout",
    "type": "heading",
    "path": "docs_new\\front-end-spec.md",
@@ -6387,7 +6491,7 @@
    "size": 1
   },
   {
-   "id": "n798",
+   "id": "n811",
    "label": "Release",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6395,7 +6499,7 @@
    "size": 1
   },
   {
-   "id": "n799",
+   "id": "n812",
    "label": "Contents",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6403,7 +6507,7 @@
    "size": 1
   },
   {
-   "id": "n800",
+   "id": "n813",
    "label": "Install",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6411,7 +6515,7 @@
    "size": 1
   },
   {
-   "id": "n801",
+   "id": "n814",
    "label": "vLLM-Inference",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6419,7 +6523,7 @@
    "size": 1
   },
   {
-   "id": "n802",
+   "id": "n815",
    "label": "Until v0.11.1 release, you need to install vLLM from nightly build",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6427,7 +6531,7 @@
    "size": 1
   },
   {
-   "id": "n803",
+   "id": "n816",
    "label": "Create model instance",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6435,7 +6539,7 @@
    "size": 1
   },
   {
-   "id": "n804",
+   "id": "n817",
    "label": "Prepare batched input with your image file",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6443,7 +6547,7 @@
    "size": 1
   },
   {
-   "id": "n805",
+   "id": "n818",
    "label": "Generate output",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6451,7 +6555,7 @@
    "size": 1
   },
   {
-   "id": "n806",
+   "id": "n819",
    "label": "Print output",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6459,7 +6563,7 @@
    "size": 1
   },
   {
-   "id": "n807",
+   "id": "n820",
    "label": "Transformers-Inference",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6467,7 +6571,7 @@
    "size": 1
   },
   {
-   "id": "n808",
+   "id": "n821",
    "label": "prompt = \"<image>\\nFree OCR. \"",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6475,7 +6579,7 @@
    "size": 1
   },
   {
-   "id": "n809",
+   "id": "n822",
    "label": "Support-Modes",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6483,7 +6587,7 @@
    "size": 1
   },
   {
-   "id": "n810",
+   "id": "n823",
    "label": "Prompts examples",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6491,7 +6595,7 @@
    "size": 1
   },
   {
-   "id": "n811",
+   "id": "n824",
    "label": "document: <image>\\n<|grounding|>Convert the document to markdown",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6499,7 +6603,7 @@
    "size": 1
   },
   {
-   "id": "n812",
+   "id": "n825",
    "label": "other image: <image>\\n<|grounding|>OCR this image",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6507,7 +6611,7 @@
    "size": 1
   },
   {
-   "id": "n813",
+   "id": "n826",
    "label": "without layouts: <image>\\nFree OCR",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6515,7 +6619,7 @@
    "size": 1
   },
   {
-   "id": "n814",
+   "id": "n827",
    "label": "figures in document: <image>\\nParse the figure",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6523,7 +6627,7 @@
    "size": 1
   },
   {
-   "id": "n815",
+   "id": "n828",
    "label": "general: <image>\\nDescribe this image in detail",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6531,7 +6635,7 @@
    "size": 1
   },
   {
-   "id": "n816",
+   "id": "n829",
    "label": "rec: <image>\\nLocate <|ref|>xxxx<|/ref|> in the image",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6539,7 +6643,7 @@
    "size": 1
   },
   {
-   "id": "n817",
+   "id": "n830",
    "label": "'\u5148\u5929\u4e0b\u4e4b\u5fe7\u800c\u5fe7'",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6547,7 +6651,7 @@
    "size": 1
   },
   {
-   "id": "n818",
+   "id": "n831",
    "label": "Visualizations",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6555,7 +6659,7 @@
    "size": 1
   },
   {
-   "id": "n819",
+   "id": "n832",
    "label": "Acknowledgement",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6563,7 +6667,7 @@
    "size": 1
   },
   {
-   "id": "n820",
+   "id": "n833",
    "label": "Citation",
    "type": "heading",
    "path": "DeepSeek-OCR\\README.md",
@@ -6571,7 +6675,7 @@
    "size": 1
   },
   {
-   "id": "n821",
+   "id": "n834",
    "label": "run_dpsk_ocr",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-hf\\run_dpsk_ocr.py",
@@ -6579,7 +6683,7 @@
    "size": 1
   },
   {
-   "id": "n822",
+   "id": "n835",
    "label": "transformers.AutoModel",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-hf\\run_dpsk_ocr.py",
@@ -6587,7 +6691,7 @@
    "size": 1
   },
   {
-   "id": "n823",
+   "id": "n836",
    "label": "transformers.AutoTokenizer",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-hf\\run_dpsk_ocr.py",
@@ -6595,7 +6699,7 @@
    "size": 1
   },
   {
-   "id": "n824",
+   "id": "n837",
    "label": "torch",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-hf\\run_dpsk_ocr.py",
@@ -6603,7 +6707,7 @@
    "size": 1
   },
   {
-   "id": "n825",
+   "id": "n838",
    "label": "config",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\config.py",
@@ -6611,7 +6715,7 @@
    "size": 1
   },
   {
-   "id": "n826",
+   "id": "n839",
    "label": "deepseek_ocr",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6619,7 +6723,7 @@
    "size": 1
   },
   {
-   "id": "n827",
+   "id": "n840",
    "label": "math",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6627,7 +6731,7 @@
    "size": 1
   },
   {
-   "id": "n828",
+   "id": "n841",
    "label": "collections.abc.Iterable",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6635,7 +6739,7 @@
    "size": 1
   },
   {
-   "id": "n829",
+   "id": "n842",
    "label": "collections.abc.Mapping",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6643,7 +6747,7 @@
    "size": 1
   },
   {
-   "id": "n830",
+   "id": "n843",
    "label": "collections.abc.Sequence",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6651,7 +6755,7 @@
    "size": 1
   },
   {
-   "id": "n831",
+   "id": "n844",
    "label": "typing.List",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6659,7 +6763,7 @@
    "size": 1
   },
   {
-   "id": "n832",
+   "id": "n845",
    "label": "typing.Literal",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6667,7 +6771,7 @@
    "size": 1
   },
   {
-   "id": "n833",
+   "id": "n846",
    "label": "typing.Optional",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6675,7 +6779,7 @@
    "size": 1
   },
   {
-   "id": "n834",
+   "id": "n847",
    "label": "typing.Set",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6683,7 +6787,7 @@
    "size": 1
   },
   {
-   "id": "n835",
+   "id": "n848",
    "label": "typing.Tuple",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6691,7 +6795,7 @@
    "size": 1
   },
   {
-   "id": "n836",
+   "id": "n849",
    "label": "typing.TypedDict",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6699,7 +6803,7 @@
    "size": 1
   },
   {
-   "id": "n837",
+   "id": "n850",
    "label": "typing.Union",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6707,7 +6811,7 @@
    "size": 1
   },
   {
-   "id": "n838",
+   "id": "n851",
    "label": "torch.nn",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6715,7 +6819,7 @@
    "size": 1
   },
   {
-   "id": "n839",
+   "id": "n852",
    "label": "torch.nn.functional",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6723,7 +6827,7 @@
    "size": 1
   },
   {
-   "id": "n840",
+   "id": "n853",
    "label": "einops.rearrange",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6731,7 +6835,7 @@
    "size": 1
   },
   {
-   "id": "n841",
+   "id": "n854",
    "label": "einops.repeat",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6739,7 +6843,7 @@
    "size": 1
   },
   {
-   "id": "n842",
+   "id": "n855",
    "label": "transformers.BatchFeature",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6747,7 +6851,7 @@
    "size": 1
   },
   {
-   "id": "n843",
+   "id": "n856",
    "label": "vllm.config.VllmConfig",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6755,7 +6859,7 @@
    "size": 1
   },
   {
-   "id": "n844",
+   "id": "n857",
    "label": "vllm.model_executor.SamplingMetadata",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6763,7 +6867,7 @@
    "size": 1
   },
   {
-   "id": "n845",
+   "id": "n858",
    "label": "vllm.model_executor.layers.quantization.QuantizationConfig",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6771,7 +6875,7 @@
    "size": 1
   },
   {
-   "id": "n846",
+   "id": "n859",
    "label": "vllm.model_executor.model_loader.utils.set_default_torch_dtype",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6779,7 +6883,7 @@
    "size": 1
   },
   {
-   "id": "n847",
+   "id": "n860",
    "label": "vllm.multimodal.MULTIMODAL_REGISTRY",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6787,7 +6891,7 @@
    "size": 1
   },
   {
-   "id": "n848",
+   "id": "n861",
    "label": "vllm.multimodal.inputs.MultiModalDataDict",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6795,7 +6899,7 @@
    "size": 1
   },
   {
-   "id": "n849",
+   "id": "n862",
    "label": "vllm.multimodal.inputs.MultiModalFieldConfig",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6803,7 +6907,7 @@
    "size": 1
   },
   {
-   "id": "n850",
+   "id": "n863",
    "label": "vllm.multimodal.inputs.MultiModalKwargs",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6811,7 +6915,7 @@
    "size": 1
   },
   {
-   "id": "n851",
+   "id": "n864",
    "label": "vllm.multimodal.inputs.NestedTensors",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6819,7 +6923,7 @@
    "size": 1
   },
   {
-   "id": "n852",
+   "id": "n865",
    "label": "vllm.multimodal.parse.ImageEmbeddingItems",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6827,7 +6931,7 @@
    "size": 1
   },
   {
-   "id": "n853",
+   "id": "n866",
    "label": "vllm.multimodal.parse.ImageProcessorItems",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6835,7 +6939,7 @@
    "size": 1
   },
   {
-   "id": "n854",
+   "id": "n867",
    "label": "vllm.multimodal.parse.ImageSize",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6843,7 +6947,7 @@
    "size": 1
   },
   {
-   "id": "n855",
+   "id": "n868",
    "label": "vllm.multimodal.parse.MultiModalDataItems",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6851,7 +6955,7 @@
    "size": 1
   },
   {
-   "id": "n856",
+   "id": "n869",
    "label": "vllm.multimodal.processing.BaseMultiModalProcessor",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6859,7 +6963,7 @@
    "size": 1
   },
   {
-   "id": "n857",
+   "id": "n870",
    "label": "vllm.multimodal.processing.BaseProcessingInfo",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6867,7 +6971,7 @@
    "size": 1
   },
   {
-   "id": "n858",
+   "id": "n871",
    "label": "vllm.multimodal.processing.PromptReplacement",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6875,7 +6979,7 @@
    "size": 1
   },
   {
-   "id": "n859",
+   "id": "n872",
    "label": "vllm.multimodal.processing.PromptUpdate",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6883,7 +6987,7 @@
    "size": 1
   },
   {
-   "id": "n860",
+   "id": "n873",
    "label": "vllm.multimodal.profiling.BaseDummyInputsBuilder",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6891,7 +6995,7 @@
    "size": 1
   },
   {
-   "id": "n861",
+   "id": "n874",
    "label": "vllm.sequence.IntermediateTensors",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6899,7 +7003,7 @@
    "size": 1
   },
   {
-   "id": "n862",
+   "id": "n875",
    "label": "vllm.transformers_utils.configs.deepseek_vl2.DeepseekVLV2Config",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6907,7 +7011,7 @@
    "size": 1
   },
   {
-   "id": "n863",
+   "id": "n876",
    "label": "vllm.transformers_utils.configs.deepseek_vl2.MlpProjectorConfig",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6915,7 +7019,7 @@
    "size": 1
   },
   {
-   "id": "n864",
+   "id": "n877",
    "label": "vllm.transformers_utils.configs.deepseek_vl2.VisionEncoderConfig",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6923,7 +7027,7 @@
    "size": 1
   },
   {
-   "id": "n865",
+   "id": "n878",
    "label": "process.image_process.DeepseekOCRProcessor",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6931,7 +7035,7 @@
    "size": 1
   },
   {
-   "id": "n866",
+   "id": "n879",
    "label": "process.image_process.count_tiles",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6939,7 +7043,7 @@
    "size": 1
   },
   {
-   "id": "n867",
+   "id": "n880",
    "label": "vllm.transformers_utils.tokenizer.cached_tokenizer_from_config",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6947,7 +7051,7 @@
    "size": 1
   },
   {
-   "id": "n868",
+   "id": "n881",
    "label": "vllm.model_executor.models.interfaces.MultiModalEmbeddings",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6955,7 +7059,7 @@
    "size": 1
   },
   {
-   "id": "n869",
+   "id": "n882",
    "label": "vllm.model_executor.models.interfaces.SupportsMultiModal",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6963,7 +7067,7 @@
    "size": 1
   },
   {
-   "id": "n870",
+   "id": "n883",
    "label": "vllm.model_executor.models.interfaces.SupportsPP",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6971,7 +7075,7 @@
    "size": 1
   },
   {
-   "id": "n871",
+   "id": "n884",
    "label": "vllm.model_executor.models.utils.AutoWeightsLoader",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6979,7 +7083,7 @@
    "size": 1
   },
   {
-   "id": "n872",
+   "id": "n885",
    "label": "vllm.model_executor.models.utils.WeightsMapper",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6987,7 +7091,7 @@
    "size": 1
   },
   {
-   "id": "n873",
+   "id": "n886",
    "label": "vllm.model_executor.models.utils.flatten_bn",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -6995,7 +7099,7 @@
    "size": 1
   },
   {
-   "id": "n874",
+   "id": "n887",
    "label": "vllm.model_executor.models.utils.init_vllm_registered_model",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7003,7 +7107,7 @@
    "size": 1
   },
   {
-   "id": "n875",
+   "id": "n888",
    "label": "vllm.model_executor.models.utils.maybe_prefix",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7011,7 +7115,7 @@
    "size": 1
   },
   {
-   "id": "n876",
+   "id": "n889",
    "label": "vllm.model_executor.models.utils.merge_multimodal_embeddings",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7019,7 +7123,7 @@
    "size": 1
   },
   {
-   "id": "n877",
+   "id": "n890",
    "label": "deepencoder.sam_vary_sdpa.build_sam_vit_b",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7027,7 +7131,7 @@
    "size": 1
   },
   {
-   "id": "n878",
+   "id": "n891",
    "label": "deepencoder.clip_sdpa.build_clip_l",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7035,7 +7139,7 @@
    "size": 1
   },
   {
-   "id": "n879",
+   "id": "n892",
    "label": "deepencoder.build_linear.MlpProjector",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7043,7 +7147,7 @@
    "size": 1
   },
   {
-   "id": "n880",
+   "id": "n893",
    "label": "addict.Dict",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7051,7 +7155,7 @@
    "size": 1
   },
   {
-   "id": "n881",
+   "id": "n894",
    "label": "config.IMAGE_SIZE",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7059,7 +7163,7 @@
    "size": 1
   },
   {
-   "id": "n882",
+   "id": "n895",
    "label": "config.BASE_SIZE",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7067,7 +7171,7 @@
    "size": 1
   },
   {
-   "id": "n883",
+   "id": "n896",
    "label": "config.CROP_MODE",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7075,7 +7179,7 @@
    "size": 1
   },
   {
-   "id": "n884",
+   "id": "n897",
    "label": "config.PRINT_NUM_VIS_TOKENS",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7083,7 +7187,7 @@
    "size": 1
   },
   {
-   "id": "n885",
+   "id": "n898",
    "label": "config.PROMPT",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7091,7 +7195,7 @@
    "size": 1
   },
   {
-   "id": "n886",
+   "id": "n899",
    "label": "DeepseekOCRProcessingInfo",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7099,7 +7203,7 @@
    "size": 1
   },
   {
-   "id": "n887",
+   "id": "n900",
    "label": "DeepseekOCRDummyInputsBuilder",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7107,7 +7211,7 @@
    "size": 1
   },
   {
-   "id": "n888",
+   "id": "n901",
    "label": "DeepseekOCRMultiModalProcessor",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7115,7 +7219,7 @@
    "size": 1
   },
   {
-   "id": "n889",
+   "id": "n902",
    "label": "DeepseekOCRForCausalLM",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7123,7 +7227,7 @@
    "size": 1
   },
   {
-   "id": "n890",
+   "id": "n903",
    "label": "get_hf_config",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7131,7 +7235,7 @@
    "size": 1
   },
   {
-   "id": "n891",
+   "id": "n904",
    "label": "get_hf_processor",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7139,7 +7243,7 @@
    "size": 1
   },
   {
-   "id": "n892",
+   "id": "n905",
    "label": "get_supported_mm_limits",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7147,7 +7251,7 @@
    "size": 1
   },
   {
-   "id": "n893",
+   "id": "n906",
    "label": "get_num_image_tokens",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7155,7 +7259,7 @@
    "size": 1
   },
   {
-   "id": "n894",
+   "id": "n907",
    "label": "get_image_size_with_most_features",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7163,7 +7267,7 @@
    "size": 1
   },
   {
-   "id": "n895",
+   "id": "n908",
    "label": "get_dummy_text",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7171,7 +7275,7 @@
    "size": 1
   },
   {
-   "id": "n896",
+   "id": "n909",
    "label": "get_dummy_mm_data",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7179,7 +7283,7 @@
    "size": 1
   },
   {
-   "id": "n897",
+   "id": "n910",
    "label": "_call_hf_processor",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7187,7 +7291,7 @@
    "size": 1
   },
   {
-   "id": "n898",
+   "id": "n911",
    "label": "_get_mm_fields_config",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7195,7 +7299,7 @@
    "size": 1
   },
   {
-   "id": "n899",
+   "id": "n912",
    "label": "_get_prompt_updates",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7203,7 +7307,7 @@
    "size": 1
   },
   {
-   "id": "n900",
+   "id": "n913",
    "label": "_cached_apply_hf_processor",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7211,7 +7315,7 @@
    "size": 1
   },
   {
-   "id": "n901",
+   "id": "n914",
    "label": "__init__",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7219,7 +7323,7 @@
    "size": 1
   },
   {
-   "id": "n902",
+   "id": "n915",
    "label": "_parse_and_validate_image_input",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7227,7 +7331,7 @@
    "size": 1
   },
   {
-   "id": "n903",
+   "id": "n916",
    "label": "_pixel_values_to_embedding",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7235,7 +7339,7 @@
    "size": 1
   },
   {
-   "id": "n904",
+   "id": "n917",
    "label": "_process_image_input",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7243,7 +7347,7 @@
    "size": 1
   },
   {
-   "id": "n905",
+   "id": "n918",
    "label": "get_language_model",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7251,7 +7355,7 @@
    "size": 1
   },
   {
-   "id": "n906",
+   "id": "n919",
    "label": "get_multimodal_embeddings",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7259,7 +7363,7 @@
    "size": 1
   },
   {
-   "id": "n907",
+   "id": "n920",
    "label": "get_input_embeddings",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7267,7 +7371,7 @@
    "size": 1
   },
   {
-   "id": "n908",
+   "id": "n921",
    "label": "forward",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7275,7 +7379,7 @@
    "size": 1
   },
   {
-   "id": "n909",
+   "id": "n922",
    "label": "compute_logits",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7283,7 +7387,7 @@
    "size": 1
   },
   {
-   "id": "n910",
+   "id": "n923",
    "label": "load_weights",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7291,7 +7395,7 @@
    "size": 1
   },
   {
-   "id": "n911",
+   "id": "n924",
    "label": "get_replacement_deepseek_vl2",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepseek_ocr.py",
@@ -7299,7 +7403,7 @@
    "size": 1
   },
   {
-   "id": "n912",
+   "id": "n925",
    "label": "run_dpsk_ocr_eval_batch",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7307,7 +7411,7 @@
    "size": 1
   },
   {
-   "id": "n913",
+   "id": "n926",
    "label": "tqdm.tqdm",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7315,7 +7419,7 @@
    "size": 1
   },
   {
-   "id": "n914",
+   "id": "n927",
    "label": "config.MODEL_PATH",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7323,7 +7427,7 @@
    "size": 1
   },
   {
-   "id": "n915",
+   "id": "n928",
    "label": "config.INPUT_PATH",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7331,7 +7435,7 @@
    "size": 1
   },
   {
-   "id": "n916",
+   "id": "n929",
    "label": "config.OUTPUT_PATH",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7339,7 +7443,7 @@
    "size": 1
   },
   {
-   "id": "n917",
+   "id": "n930",
    "label": "config.MAX_CONCURRENCY",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7347,7 +7451,7 @@
    "size": 1
   },
   {
-   "id": "n918",
+   "id": "n931",
    "label": "config.NUM_WORKERS",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7355,7 +7459,7 @@
    "size": 1
   },
   {
-   "id": "n919",
+   "id": "n932",
    "label": "concurrent.futures.ThreadPoolExecutor",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7363,7 +7467,7 @@
    "size": 1
   },
   {
-   "id": "n920",
+   "id": "n933",
    "label": "glob",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7371,7 +7475,7 @@
    "size": 1
   },
   {
-   "id": "n921",
+   "id": "n934",
    "label": "deepseek_ocr.DeepseekOCRForCausalLM",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7379,7 +7483,7 @@
    "size": 1
   },
   {
-   "id": "n922",
+   "id": "n935",
    "label": "vllm.model_executor.models.registry.ModelRegistry",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7387,7 +7491,7 @@
    "size": 1
   },
   {
-   "id": "n923",
+   "id": "n936",
    "label": "vllm.LLM",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7395,7 +7499,7 @@
    "size": 1
   },
   {
-   "id": "n924",
+   "id": "n937",
    "label": "vllm.SamplingParams",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7403,7 +7507,7 @@
    "size": 1
   },
   {
-   "id": "n925",
+   "id": "n938",
    "label": "process.ngram_norepeat.NoRepeatNGramLogitsProcessor",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7411,7 +7515,7 @@
    "size": 1
   },
   {
-   "id": "n926",
+   "id": "n939",
    "label": "Colors",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7419,7 +7523,7 @@
    "size": 1
   },
   {
-   "id": "n927",
+   "id": "n940",
    "label": "clean_formula",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7427,7 +7531,7 @@
    "size": 1
   },
   {
-   "id": "n928",
+   "id": "n941",
    "label": "re_match",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7435,7 +7539,7 @@
    "size": 1
   },
   {
-   "id": "n929",
+   "id": "n942",
    "label": "process_single_image",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7443,7 +7547,7 @@
    "size": 1
   },
   {
-   "id": "n930",
+   "id": "n943",
    "label": "process_formula",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_eval_batch.py",
@@ -7451,7 +7555,7 @@
    "size": 1
   },
   {
-   "id": "n931",
+   "id": "n944",
    "label": "run_dpsk_ocr_image",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7459,7 +7563,7 @@
    "size": 1
   },
   {
-   "id": "n932",
+   "id": "n945",
    "label": "asyncio",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7467,7 +7571,7 @@
    "size": 1
   },
   {
-   "id": "n933",
+   "id": "n946",
    "label": "vllm.AsyncLLMEngine",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7475,7 +7579,7 @@
    "size": 1
   },
   {
-   "id": "n934",
+   "id": "n947",
    "label": "vllm.engine.arg_utils.AsyncEngineArgs",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7483,7 +7587,7 @@
    "size": 1
   },
   {
-   "id": "n935",
+   "id": "n948",
    "label": "time",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7491,7 +7595,7 @@
    "size": 1
   },
   {
-   "id": "n936",
+   "id": "n949",
    "label": "PIL.ImageDraw",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7499,7 +7603,7 @@
    "size": 1
   },
   {
-   "id": "n937",
+   "id": "n950",
    "label": "PIL.ImageFont",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7507,7 +7611,7 @@
    "size": 1
   },
   {
-   "id": "n938",
+   "id": "n951",
    "label": "PIL.ImageOps",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7515,7 +7619,7 @@
    "size": 1
   },
   {
-   "id": "n939",
+   "id": "n952",
    "label": "load_image",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7523,7 +7627,7 @@
    "size": 1
   },
   {
-   "id": "n940",
+   "id": "n953",
    "label": "extract_coordinates_and_label",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7531,7 +7635,7 @@
    "size": 1
   },
   {
-   "id": "n941",
+   "id": "n954",
    "label": "draw_bounding_boxes",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7539,7 +7643,7 @@
    "size": 1
   },
   {
-   "id": "n942",
+   "id": "n955",
    "label": "process_image_with_refs",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7547,7 +7651,7 @@
    "size": 1
   },
   {
-   "id": "n943",
+   "id": "n956",
    "label": "stream_generate",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7555,7 +7659,7 @@
    "size": 1
   },
   {
-   "id": "n944",
+   "id": "n957",
    "label": "matplotlib.pyplot",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7563,7 +7667,7 @@
    "size": 1
   },
   {
-   "id": "n945",
+   "id": "n958",
    "label": "matplotlib.patches.Circle",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_image.py",
@@ -7571,7 +7675,7 @@
    "size": 1
   },
   {
-   "id": "n946",
+   "id": "n959",
    "label": "run_dpsk_ocr_pdf",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7579,7 +7683,7 @@
    "size": 1
   },
   {
-   "id": "n947",
+   "id": "n960",
    "label": "fitz",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7587,7 +7691,7 @@
    "size": 1
   },
   {
-   "id": "n948",
+   "id": "n961",
    "label": "img2pdf",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7595,7 +7699,7 @@
    "size": 1
   },
   {
-   "id": "n949",
+   "id": "n962",
    "label": "io",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7603,7 +7707,7 @@
    "size": 1
   },
   {
-   "id": "n950",
+   "id": "n963",
    "label": "config.SKIP_REPEAT",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7611,7 +7715,7 @@
    "size": 1
   },
   {
-   "id": "n951",
+   "id": "n964",
    "label": "pdf_to_images_high_quality",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7619,7 +7723,7 @@
    "size": 1
   },
   {
-   "id": "n952",
+   "id": "n965",
    "label": "pil_to_pdf_img2pdf",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\run_dpsk_ocr_pdf.py",
@@ -7627,7 +7731,7 @@
    "size": 1
   },
   {
-   "id": "n953",
+   "id": "n966",
    "label": "build_linear",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\build_linear.py",
@@ -7635,7 +7739,7 @@
    "size": 1
   },
   {
-   "id": "n954",
+   "id": "n967",
    "label": "copy",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\build_linear.py",
@@ -7643,7 +7747,7 @@
    "size": 1
   },
   {
-   "id": "n955",
+   "id": "n968",
    "label": "MlpProjector",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\build_linear.py",
@@ -7651,7 +7755,7 @@
    "size": 1
   },
   {
-   "id": "n956",
+   "id": "n969",
    "label": "get_flops_per_sample",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\build_linear.py",
@@ -7659,7 +7763,7 @@
    "size": 1
   },
   {
-   "id": "n957",
+   "id": "n970",
    "label": "clip_sdpa",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7667,7 +7771,7 @@
    "size": 1
   },
   {
-   "id": "n958",
+   "id": "n971",
    "label": "contextlib.nullcontext",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7675,7 +7779,7 @@
    "size": 1
   },
   {
-   "id": "n959",
+   "id": "n972",
    "label": "easydict.EasyDict",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7683,7 +7787,7 @@
    "size": 1
   },
   {
-   "id": "n960",
+   "id": "n973",
    "label": "flash_attn.flash_attn_qkvpacked_func",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7691,7 +7795,7 @@
    "size": 1
   },
   {
-   "id": "n961",
+   "id": "n974",
    "label": "flash_attn.flash_attn_func",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7699,7 +7803,7 @@
    "size": 1
   },
   {
-   "id": "n962",
+   "id": "n975",
    "label": "LayerNormfp32",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7707,7 +7811,7 @@
    "size": 1
   },
   {
-   "id": "n963",
+   "id": "n976",
    "label": "get_abs_pos",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7715,7 +7819,7 @@
    "size": 1
   },
   {
-   "id": "n964",
+   "id": "n977",
    "label": "quick_gelu",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7723,7 +7827,7 @@
    "size": 1
   },
   {
-   "id": "n965",
+   "id": "n978",
    "label": "CLIPVisionEmbeddings",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7731,7 +7835,7 @@
    "size": 1
   },
   {
-   "id": "n966",
+   "id": "n979",
    "label": "NoTPFeedForward",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7739,7 +7843,7 @@
    "size": 1
   },
   {
-   "id": "n967",
+   "id": "n980",
    "label": "NoTPAttention",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7747,7 +7851,7 @@
    "size": 1
   },
   {
-   "id": "n968",
+   "id": "n981",
    "label": "NoTPTransformerBlock",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7755,7 +7859,7 @@
    "size": 1
   },
   {
-   "id": "n969",
+   "id": "n982",
    "label": "NoTPTransformer",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7763,7 +7867,7 @@
    "size": 1
   },
   {
-   "id": "n970",
+   "id": "n983",
    "label": "VitModel",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7771,7 +7875,7 @@
    "size": 1
   },
   {
-   "id": "n971",
+   "id": "n984",
    "label": "build_clip_l",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7779,7 +7883,7 @@
    "size": 1
   },
   {
-   "id": "n972",
+   "id": "n985",
    "label": "set_input_tensor",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7787,7 +7891,7 @@
    "size": 1
   },
   {
-   "id": "n973",
+   "id": "n986",
    "label": "__str__",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7795,7 +7899,7 @@
    "size": 1
   },
   {
-   "id": "n974",
+   "id": "n987",
    "label": "mmgpt.model.vision_encoder.sam_b.build_sam_vit_b",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\clip_sdpa.py",
@@ -7803,7 +7907,7 @@
    "size": 1
   },
   {
-   "id": "n975",
+   "id": "n988",
    "label": "sam_vary_sdpa",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7811,7 +7915,7 @@
    "size": 1
   },
   {
-   "id": "n976",
+   "id": "n989",
    "label": "typing.Type",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7819,7 +7923,7 @@
    "size": 1
   },
   {
-   "id": "n977",
+   "id": "n990",
    "label": "functools.partial",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7827,7 +7931,7 @@
    "size": 1
   },
   {
-   "id": "n978",
+   "id": "n991",
    "label": "MLPBlock",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7835,7 +7939,7 @@
    "size": 1
   },
   {
-   "id": "n979",
+   "id": "n992",
    "label": "LayerNorm2d",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7843,7 +7947,7 @@
    "size": 1
   },
   {
-   "id": "n980",
+   "id": "n993",
    "label": "ImageEncoderViT",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7851,7 +7955,7 @@
    "size": 1
   },
   {
-   "id": "n981",
+   "id": "n994",
    "label": "Block",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7859,7 +7963,7 @@
    "size": 1
   },
   {
-   "id": "n982",
+   "id": "n995",
    "label": "Attention",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7867,7 +7971,7 @@
    "size": 1
   },
   {
-   "id": "n983",
+   "id": "n996",
    "label": "window_partition",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7875,7 +7979,7 @@
    "size": 1
   },
   {
-   "id": "n984",
+   "id": "n997",
    "label": "window_unpartition",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7883,7 +7987,7 @@
    "size": 1
   },
   {
-   "id": "n985",
+   "id": "n998",
    "label": "get_rel_pos",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7891,7 +7995,7 @@
    "size": 1
   },
   {
-   "id": "n986",
+   "id": "n999",
    "label": "add_decomposed_rel_pos",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7899,7 +8003,7 @@
    "size": 1
   },
   {
-   "id": "n987",
+   "id": "n1000",
    "label": "PatchEmbed",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7907,7 +8011,7 @@
    "size": 1
   },
   {
-   "id": "n988",
+   "id": "n1001",
    "label": "build_sam_vit_b",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7915,7 +8019,7 @@
    "size": 1
   },
   {
-   "id": "n989",
+   "id": "n1002",
    "label": "_build_sam",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\deepencoder\\sam_vary_sdpa.py",
@@ -7923,7 +8027,7 @@
    "size": 1
   },
   {
-   "id": "n990",
+   "id": "n1003",
    "label": "image_process",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7931,7 +8035,7 @@
    "size": 1
   },
   {
-   "id": "n991",
+   "id": "n1004",
    "label": "torchvision.transforms",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7939,7 +8043,7 @@
    "size": 1
   },
   {
-   "id": "n992",
+   "id": "n1005",
    "label": "transformers.AutoProcessor",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7947,7 +8051,7 @@
    "size": 1
   },
   {
-   "id": "n993",
+   "id": "n1006",
    "label": "transformers.LlamaTokenizerFast",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7955,7 +8059,7 @@
    "size": 1
   },
   {
-   "id": "n994",
+   "id": "n1007",
    "label": "transformers.processing_utils.ProcessorMixin",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7963,7 +8067,7 @@
    "size": 1
   },
   {
-   "id": "n995",
+   "id": "n1008",
    "label": "config.MIN_CROPS",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7971,7 +8075,7 @@
    "size": 1
   },
   {
-   "id": "n996",
+   "id": "n1009",
    "label": "config.MAX_CROPS",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7979,7 +8083,7 @@
    "size": 1
   },
   {
-   "id": "n997",
+   "id": "n1010",
    "label": "config.TOKENIZER",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7987,7 +8091,7 @@
    "size": 1
   },
   {
-   "id": "n998",
+   "id": "n1011",
    "label": "find_closest_aspect_ratio",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -7995,7 +8099,7 @@
    "size": 1
   },
   {
-   "id": "n999",
+   "id": "n1012",
    "label": "count_tiles",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8003,7 +8107,7 @@
    "size": 1
   },
   {
-   "id": "n1000",
+   "id": "n1013",
    "label": "dynamic_preprocess",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8011,7 +8115,7 @@
    "size": 1
   },
   {
-   "id": "n1001",
+   "id": "n1014",
    "label": "ImageTransform",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8019,7 +8123,7 @@
    "size": 1
   },
   {
-   "id": "n1002",
+   "id": "n1015",
    "label": "DeepseekOCRProcessor",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8027,7 +8131,7 @@
    "size": 1
   },
   {
-   "id": "n1003",
+   "id": "n1016",
    "label": "__call__",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8035,7 +8139,7 @@
    "size": 1
   },
   {
-   "id": "n1004",
+   "id": "n1017",
    "label": "bos_id",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8043,7 +8147,7 @@
    "size": 1
   },
   {
-   "id": "n1005",
+   "id": "n1018",
    "label": "eos_id",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8051,7 +8155,7 @@
    "size": 1
   },
   {
-   "id": "n1006",
+   "id": "n1019",
    "label": "pad_id",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8059,7 +8163,7 @@
    "size": 1
   },
   {
-   "id": "n1007",
+   "id": "n1020",
    "label": "encode",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8067,7 +8171,7 @@
    "size": 1
   },
   {
-   "id": "n1008",
+   "id": "n1021",
    "label": "decode",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8075,7 +8179,7 @@
    "size": 1
   },
   {
-   "id": "n1009",
+   "id": "n1022",
    "label": "process_one",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8083,7 +8187,7 @@
    "size": 1
   },
   {
-   "id": "n1010",
+   "id": "n1023",
    "label": "tokenize_with_images",
    "type": "function",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\image_process.py",
@@ -8091,7 +8195,7 @@
    "size": 1
   },
   {
-   "id": "n1011",
+   "id": "n1024",
    "label": "ngram_norepeat",
    "type": "file",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\ngram_norepeat.py",
@@ -8099,7 +8203,7 @@
    "size": 1
   },
   {
-   "id": "n1012",
+   "id": "n1025",
    "label": "transformers.LogitsProcessor",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\ngram_norepeat.py",
@@ -8107,7 +8211,7 @@
    "size": 1
   },
   {
-   "id": "n1013",
+   "id": "n1026",
    "label": "transformers.generation.logits_process._calc_banned_ngram_tokens",
    "type": "import",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\ngram_norepeat.py",
@@ -8115,7 +8219,7 @@
    "size": 1
   },
   {
-   "id": "n1014",
+   "id": "n1027",
    "label": "NoRepeatNGramLogitsProcessor",
    "type": "class",
    "path": "DeepSeek-OCR\\DeepSeek-OCR-master\\DeepSeek-OCR-vllm\\process\\ngram_norepeat.py",
@@ -8123,7 +8227,7 @@
    "size": 1
   },
   {
-   "id": "n1015",
+   "id": "n1028",
    "label": "Mistral OCR App",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8131,7 +8235,7 @@
    "size": 1
   },
   {
-   "id": "n1016",
+   "id": "n1029",
    "label": "\ud83d\ude80 Try the Mistral OCR App Live!",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8139,7 +8243,7 @@
    "size": 1
   },
   {
-   "id": "n1017",
+   "id": "n1030",
    "label": "Features",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8147,7 +8251,7 @@
    "size": 1
   },
   {
-   "id": "n1018",
+   "id": "n1031",
    "label": "Installation",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8155,7 +8259,7 @@
    "size": 1
   },
   {
-   "id": "n1019",
+   "id": "n1032",
    "label": "Steps",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8163,7 +8267,7 @@
    "size": 1
   },
   {
-   "id": "n1020",
+   "id": "n1033",
    "label": "Usage",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8171,7 +8275,7 @@
    "size": 1
   },
   {
-   "id": "n1021",
+   "id": "n1034",
    "label": "Code Overview",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8179,7 +8283,7 @@
    "size": 1
   },
   {
-   "id": "n1022",
+   "id": "n1035",
    "label": "Contributing",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8187,7 +8291,7 @@
    "size": 1
   },
   {
-   "id": "n1023",
+   "id": "n1036",
    "label": "License",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8195,7 +8299,7 @@
    "size": 1
   },
   {
-   "id": "n1024",
+   "id": "n1037",
    "label": "Acknowledgements",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8203,7 +8307,7 @@
    "size": 1
   },
   {
-   "id": "n1025",
+   "id": "n1038",
    "label": "Contact",
    "type": "heading",
    "path": "Mistral-OCR-App\\README.md",
@@ -8211,7 +8315,7 @@
    "size": 1
   },
   {
-   "id": "n1026",
+   "id": "n1039",
    "label": "streamlit",
    "type": "import",
    "path": "Mistral-OCR-App\\main.py",
@@ -8219,7 +8323,7 @@
    "size": 1
   },
   {
-   "id": "n1027",
+   "id": "n1040",
    "label": "base64",
    "type": "import",
    "path": "Mistral-OCR-App\\main.py",
@@ -8227,7 +8331,7 @@
    "size": 1
   },
   {
-   "id": "n1028",
+   "id": "n1041",
    "label": "mistralai.Mistral",
    "type": "import",
    "path": "Mistral-OCR-App\\main.py",
@@ -8235,7 +8339,7 @@
    "size": 1
   },
   {
-   "id": "n1029",
+   "id": "n1042",
    "label": "create_download_link",
    "type": "function",
    "path": "Mistral-OCR-App\\main.py",
@@ -8243,7 +8347,7 @@
    "size": 1
   },
   {
-   "id": "n1030",
+   "id": "n1043",
    "label": "ocr_result",
    "type": "file",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8251,7 +8355,7 @@
    "size": 1
   },
   {
-   "id": "n1031",
+   "id": "n1044",
    "label": "LEVERAGING UNLABELED DATA TO PREDICT OUT-OF-DISTRIBUTION PERFORMANCE",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8259,7 +8363,7 @@
    "size": 1
   },
   {
-   "id": "n1032",
+   "id": "n1045",
    "label": "Behnam Neyshabur",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8267,7 +8371,7 @@
    "size": 1
   },
   {
-   "id": "n1033",
+   "id": "n1046",
    "label": "1 INTRODUCTION",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8275,7 +8379,7 @@
    "size": 1
   },
   {
-   "id": "n1034",
+   "id": "n1047",
    "label": "2 PRIOR WORK",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8283,7 +8387,7 @@
    "size": 1
   },
   {
-   "id": "n1035",
+   "id": "n1048",
    "label": "3 Problem Setup",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8291,7 +8395,7 @@
    "size": 1
   },
   {
-   "id": "n1036",
+   "id": "n1049",
    "label": "3.1 Accuracy Estimation: Possibility and Impossibility Results",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8299,7 +8403,7 @@
    "size": 1
   },
   {
-   "id": "n1037",
+   "id": "n1050",
    "label": "4 Predicting accuracy with Average Thresholded CONFIDENCE",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8307,7 +8411,7 @@
    "size": 1
   },
   {
-   "id": "n1038",
+   "id": "n1051",
    "label": "5 EXPERIMENTS",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8315,7 +8419,7 @@
    "size": 1
   },
   {
-   "id": "n1039",
+   "id": "n1052",
    "label": "5.1 RESULTS",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8323,7 +8427,7 @@
    "size": 1
   },
   {
-   "id": "n1040",
+   "id": "n1053",
    "label": "6 InVEStigating ATC on Toy Model",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8331,7 +8435,7 @@
    "size": 1
   },
   {
-   "id": "n1041",
+   "id": "n1054",
    "label": "7 CONCLUSION AND FUTURE WORK",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8339,7 +8443,7 @@
    "size": 1
   },
   {
-   "id": "n1042",
+   "id": "n1055",
    "label": "REFERENCES",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8347,7 +8451,7 @@
    "size": 1
   },
   {
-   "id": "n1043",
+   "id": "n1056",
    "label": "APPENDIX",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8355,7 +8459,7 @@
    "size": 1
   },
   {
-   "id": "n1044",
+   "id": "n1057",
    "label": "A Proofs from Sec. 3",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8363,7 +8467,7 @@
    "size": 1
   },
   {
-   "id": "n1045",
+   "id": "n1058",
    "label": "B ESTIMATING ACCURACY IN COVARIATE SHIFT OR LABEL SHIFT",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8371,7 +8475,7 @@
    "size": 1
   },
   {
-   "id": "n1046",
+   "id": "n1059",
    "label": "C Alternate interpretation of ATC",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8379,7 +8483,7 @@
    "size": 1
   },
   {
-   "id": "n1047",
+   "id": "n1060",
    "label": "D Details on the Toy Model",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8387,7 +8491,7 @@
    "size": 1
   },
   {
-   "id": "n1048",
+   "id": "n1061",
    "label": "D. 1 A More General Result",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8395,7 +8499,7 @@
    "size": 1
   },
   {
-   "id": "n1049",
+   "id": "n1062",
    "label": "D. 2 ATC PRODUCES CONSISTENT ESTIMATE ON SOURCE DISTRIBUTION",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8403,7 +8507,7 @@
    "size": 1
   },
   {
-   "id": "n1050",
+   "id": "n1063",
    "label": "E BASLINE METHODS",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8411,7 +8515,7 @@
    "size": 1
   },
   {
-   "id": "n1051",
+   "id": "n1064",
    "label": "F DETAILS ON THE DATASET SETUP",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8419,7 +8523,7 @@
    "size": 1
   },
   {
-   "id": "n1052",
+   "id": "n1065",
    "label": "G Details on the Experimental Setup",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8427,7 +8531,7 @@
    "size": 1
   },
   {
-   "id": "n1053",
+   "id": "n1066",
    "label": "G. 1 DETAILS ON FIG. 1 (RIGHT) SETUP",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8435,7 +8539,7 @@
    "size": 1
   },
   {
-   "id": "n1054",
+   "id": "n1067",
    "label": "H Supplementary Results",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8443,7 +8547,7 @@
    "size": 1
   },
   {
-   "id": "n1055",
+   "id": "n1068",
    "label": "H. 1 CIFAR PRETRAINING ABLATION",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -8451,7 +8555,7 @@
    "size": 1
   },
   {
-   "id": "n1056",
+   "id": "n1069",
    "label": "H. 2 BREEDS RESULTS WITH REGRESSION MODEL",
    "type": "heading",
    "path": "Mistral-OCR-App\\ocr_result.txt",
@@ -12136,72 +12240,117 @@
    "relation": "contains"
   },
   {
-   "source": "n713",
-   "target": "n724",
+   "source": "n724",
+   "target": "n714",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n724",
    "target": "n725",
    "relation": "contains"
   },
   {
-   "source": "n713",
-   "target": "n726",
+   "source": "n724",
+   "target": "n716",
    "relation": "contains"
   },
   {
-   "source": "n727",
+   "source": "n724",
+   "target": "n717",
+   "relation": "contains"
+  },
+  {
+   "source": "n724",
+   "target": "n718",
+   "relation": "contains"
+  },
+  {
+   "source": "n724",
+   "target": "n719",
+   "relation": "contains"
+  },
+  {
+   "source": "n724",
+   "target": "n720",
+   "relation": "contains"
+  },
+  {
+   "source": "n724",
+   "target": "n721",
+   "relation": "contains"
+  },
+  {
+   "source": "n724",
+   "target": "n722",
+   "relation": "contains"
+  },
+  {
+   "source": "n724",
+   "target": "n723",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n727",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
    "target": "n728",
    "relation": "contains"
   },
   {
-   "source": "n727",
+   "source": "n726",
    "target": "n729",
    "relation": "contains"
   },
   {
-   "source": "n730",
-   "target": "n727",
+   "source": "n726",
+   "target": "n730",
    "relation": "contains"
   },
   {
-   "source": "n731",
-   "target": "n728",
+   "source": "n726",
+   "target": "n731",
    "relation": "contains"
   },
   {
-   "source": "n731",
+   "source": "n726",
    "target": "n732",
    "relation": "contains"
   },
   {
-   "source": "n731",
-   "target": "n727",
-   "relation": "contains"
-  },
-  {
-   "source": "n731",
+   "source": "n726",
    "target": "n733",
    "relation": "contains"
   },
   {
-   "source": "n734",
-   "target": "n728",
+   "source": "n726",
+   "target": "n734",
    "relation": "contains"
   },
   {
-   "source": "n735",
-   "target": "n728",
+   "source": "n726",
+   "target": "n735",
    "relation": "contains"
   },
   {
-   "source": "n736",
+   "source": "n726",
+   "target": "n736",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
    "target": "n737",
    "relation": "contains"
   },
   {
-   "source": "n738",
+   "source": "n726",
+   "target": "n738",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
    "target": "n739",
    "relation": "contains"
   },
@@ -12216,1843 +12365,1898 @@
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n743",
+   "source": "n743",
+   "target": "n740",
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n744",
+   "source": "n744",
+   "target": "n741",
    "relation": "contains"
   },
   {
-   "source": "n740",
+   "source": "n744",
    "target": "n745",
    "relation": "contains"
   },
   {
-   "source": "n740",
+   "source": "n744",
+   "target": "n740",
+   "relation": "contains"
+  },
+  {
+   "source": "n744",
    "target": "n746",
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n747",
+   "source": "n747",
+   "target": "n741",
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n748",
+   "source": "n748",
+   "target": "n741",
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n749",
-   "relation": "contains"
-  },
-  {
-   "source": "n740",
+   "source": "n749",
    "target": "n750",
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n751",
-   "relation": "contains"
-  },
-  {
-   "source": "n740",
+   "source": "n751",
    "target": "n752",
    "relation": "contains"
   },
   {
-   "source": "n740",
-   "target": "n753",
-   "relation": "contains"
-  },
-  {
-   "source": "n740",
+   "source": "n753",
    "target": "n754",
    "relation": "contains"
   },
   {
-   "source": "n740",
+   "source": "n753",
    "target": "n755",
    "relation": "contains"
   },
   {
-   "source": "n740",
+   "source": "n753",
    "target": "n756",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
+   "target": "n757",
+   "relation": "contains"
+  },
+  {
+   "source": "n753",
    "target": "n758",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n759",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n760",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n761",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n762",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n763",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n764",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n765",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n766",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n767",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n768",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n753",
    "target": "n769",
    "relation": "contains"
   },
   {
-   "source": "n757",
-   "target": "n770",
-   "relation": "contains"
-  },
-  {
-   "source": "n757",
+   "source": "n770",
    "target": "n771",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n770",
    "target": "n772",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n770",
    "target": "n773",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n770",
    "target": "n774",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n770",
    "target": "n775",
    "relation": "contains"
   },
   {
-   "source": "n757",
+   "source": "n770",
    "target": "n776",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
+   "target": "n777",
+   "relation": "contains"
+  },
+  {
+   "source": "n770",
    "target": "n778",
    "relation": "contains"
   },
   {
-   "source": "n777",
-   "target": "n759",
-   "relation": "contains"
-  },
-  {
-   "source": "n777",
+   "source": "n770",
    "target": "n779",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n780",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n781",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n782",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n783",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n784",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n785",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n786",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n787",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n788",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n770",
    "target": "n789",
    "relation": "contains"
   },
   {
-   "source": "n777",
-   "target": "n790",
-   "relation": "contains"
-  },
-  {
-   "source": "n777",
+   "source": "n790",
    "target": "n791",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n790",
+   "target": "n772",
+   "relation": "contains"
+  },
+  {
+   "source": "n790",
    "target": "n792",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n790",
    "target": "n793",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n790",
    "target": "n794",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n790",
    "target": "n795",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n790",
    "target": "n796",
    "relation": "contains"
   },
   {
-   "source": "n777",
+   "source": "n790",
    "target": "n797",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n798",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n799",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n800",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n801",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n802",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n803",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n804",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n805",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n806",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n807",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n808",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n809",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n790",
    "target": "n810",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n811",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n812",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n813",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n814",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n815",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n816",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n817",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n818",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n819",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n726",
    "target": "n820",
    "relation": "contains"
   },
   {
-   "source": "n821",
+   "source": "n726",
+   "target": "n821",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
    "target": "n822",
    "relation": "contains"
   },
   {
-   "source": "n821",
+   "source": "n726",
    "target": "n823",
    "relation": "contains"
   },
   {
-   "source": "n821",
+   "source": "n726",
    "target": "n824",
    "relation": "contains"
   },
   {
-   "source": "n821",
-   "target": "n13",
+   "source": "n726",
+   "target": "n825",
    "relation": "contains"
   },
   {
-   "source": "n825",
-   "target": "n823",
+   "source": "n726",
+   "target": "n826",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n827",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n828",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n829",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n830",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n831",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n832",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n726",
    "target": "n833",
    "relation": "contains"
   },
   {
-   "source": "n826",
-   "target": "n834",
-   "relation": "contains"
-  },
-  {
-   "source": "n826",
+   "source": "n834",
    "target": "n835",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n834",
    "target": "n836",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n834",
    "target": "n837",
    "relation": "contains"
   },
   {
-   "source": "n826",
-   "target": "n824",
+   "source": "n834",
+   "target": "n13",
    "relation": "contains"
   },
   {
-   "source": "n826",
-   "target": "n838",
+   "source": "n838",
+   "target": "n836",
    "relation": "contains"
   },
   {
-   "source": "n826",
-   "target": "n839",
-   "relation": "contains"
-  },
-  {
-   "source": "n826",
+   "source": "n839",
    "target": "n840",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n841",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n842",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n843",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n844",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n845",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n846",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n847",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n848",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n849",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n850",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n839",
    "target": "n851",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n852",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n853",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n854",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n855",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n856",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n857",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n858",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n859",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n860",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n861",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n862",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n863",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n864",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n865",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n866",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n867",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n868",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n869",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n870",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n871",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n872",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n873",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n874",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n875",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n876",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n877",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n878",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n879",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n880",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n881",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n882",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n883",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n884",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n885",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n886",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n887",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n888",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n889",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n890",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n891",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n892",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n893",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n894",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n895",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n896",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n897",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n898",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n899",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n900",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n901",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n902",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n903",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n904",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n905",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n906",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n907",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n908",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n909",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n910",
    "relation": "contains"
   },
   {
-   "source": "n826",
+   "source": "n839",
    "target": "n911",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n13",
+   "source": "n839",
+   "target": "n912",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n642",
-   "relation": "contains"
-  },
-  {
-   "source": "n912",
+   "source": "n839",
    "target": "n913",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n824",
-   "relation": "contains"
-  },
-  {
-   "source": "n912",
+   "source": "n839",
    "target": "n914",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n915",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n916",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n885",
-   "relation": "contains"
-  },
-  {
-   "source": "n912",
+   "source": "n839",
    "target": "n917",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n883",
-   "relation": "contains"
-  },
-  {
-   "source": "n912",
+   "source": "n839",
    "target": "n918",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n919",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n920",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n396",
-   "relation": "contains"
-  },
-  {
-   "source": "n912",
+   "source": "n839",
    "target": "n921",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n922",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n923",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n839",
    "target": "n924",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n925",
+   "source": "n925",
+   "target": "n13",
    "relation": "contains"
   },
   {
-   "source": "n912",
-   "target": "n865",
+   "source": "n925",
+   "target": "n642",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n925",
    "target": "n926",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n925",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n925",
    "target": "n927",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n925",
    "target": "n928",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n925",
    "target": "n929",
    "relation": "contains"
   },
   {
-   "source": "n912",
+   "source": "n925",
+   "target": "n898",
+   "relation": "contains"
+  },
+  {
+   "source": "n925",
    "target": "n930",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
+   "target": "n896",
+   "relation": "contains"
+  },
+  {
+   "source": "n925",
+   "target": "n931",
+   "relation": "contains"
+  },
+  {
+   "source": "n925",
    "target": "n932",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n642",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n13",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n824",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
+   "source": "n925",
    "target": "n933",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n924",
+   "source": "n925",
+   "target": "n396",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
    "target": "n934",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n922",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
+   "source": "n925",
    "target": "n935",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n921",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n396",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
+   "source": "n925",
    "target": "n936",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
    "target": "n937",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
    "target": "n938",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n355",
+   "source": "n925",
+   "target": "n878",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n913",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n925",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n865",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n914",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n915",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n916",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n885",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
-   "target": "n883",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
+   "source": "n925",
    "target": "n939",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n928",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
+   "source": "n925",
    "target": "n940",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
    "target": "n941",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
    "target": "n942",
    "relation": "contains"
   },
   {
-   "source": "n931",
+   "source": "n925",
    "target": "n943",
    "relation": "contains"
   },
   {
-   "source": "n931",
-   "target": "n944",
-   "relation": "contains"
-  },
-  {
-   "source": "n931",
+   "source": "n944",
    "target": "n945",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n13",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n947",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n948",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n949",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
+   "source": "n944",
    "target": "n642",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n913",
+   "source": "n944",
+   "target": "n13",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n824",
+   "source": "n944",
+   "target": "n837",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n919",
+   "source": "n944",
+   "target": "n946",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n914",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n915",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n916",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n885",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n950",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n917",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n918",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n883",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n396",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n936",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
+   "source": "n944",
    "target": "n937",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n355",
+   "source": "n944",
+   "target": "n947",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n921",
+   "source": "n944",
+   "target": "n935",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n922",
+   "source": "n944",
+   "target": "n948",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n923",
+   "source": "n944",
+   "target": "n934",
    "relation": "contains"
   },
   {
-   "source": "n946",
-   "target": "n924",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n925",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n865",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n926",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n951",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n952",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n928",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n940",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n941",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n942",
-   "relation": "contains"
-  },
-  {
-   "source": "n946",
-   "target": "n929",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n838",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n824",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n839",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n954",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n955",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n901",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n908",
-   "relation": "contains"
-  },
-  {
-   "source": "n953",
-   "target": "n956",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n958",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n827",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n833",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n835",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n959",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n824",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n839",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n838",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n960",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n961",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n962",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n963",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n964",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n965",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n966",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n967",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n968",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n969",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n970",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n971",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n908",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n901",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n972",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n973",
-   "relation": "contains"
-  },
-  {
-   "source": "n957",
-   "target": "n974",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n824",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n838",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n839",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n833",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n835",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n976",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n977",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n960",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n963",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n978",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n979",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n980",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n981",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n982",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n983",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n984",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n985",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n986",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n987",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n988",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n989",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n901",
-   "relation": "contains"
-  },
-  {
-   "source": "n975",
-   "target": "n908",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n827",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n831",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n835",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n824",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n991",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
+   "source": "n944",
    "target": "n396",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n944",
+   "target": "n949",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n950",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n951",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n355",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n926",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
    "target": "n938",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n944",
+   "target": "n878",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n927",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n928",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n929",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n898",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n896",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n952",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n941",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n953",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n954",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n955",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n956",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n957",
+   "relation": "contains"
+  },
+  {
+   "source": "n944",
+   "target": "n958",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n13",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n960",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n961",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n962",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n642",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n926",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n932",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n927",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n928",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n929",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n898",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n963",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n930",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n931",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n896",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n396",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n949",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n950",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n355",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n934",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n935",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n936",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n937",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n938",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n878",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n939",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n964",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n965",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n941",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n953",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n954",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n955",
+   "relation": "contains"
+  },
+  {
+   "source": "n959",
+   "target": "n942",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n851",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n852",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n967",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n968",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n914",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n921",
+   "relation": "contains"
+  },
+  {
+   "source": "n966",
+   "target": "n969",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n971",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n840",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n846",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n848",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n972",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n852",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n851",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n973",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n974",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n975",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n976",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n977",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n978",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n979",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n980",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n981",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n982",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n983",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n984",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n921",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n914",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n985",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n986",
+   "relation": "contains"
+  },
+  {
+   "source": "n970",
+   "target": "n987",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n851",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n852",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n846",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n848",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n989",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n990",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n973",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n976",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
+   "target": "n991",
+   "relation": "contains"
+  },
+  {
+   "source": "n988",
    "target": "n992",
    "relation": "contains"
   },
   {
-   "source": "n990",
-   "target": "n842",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
+   "source": "n988",
    "target": "n993",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n994",
    "relation": "contains"
   },
   {
-   "source": "n990",
-   "target": "n881",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n882",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
-   "target": "n883",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
+   "source": "n988",
    "target": "n995",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n996",
    "relation": "contains"
   },
   {
-   "source": "n990",
-   "target": "n885",
-   "relation": "contains"
-  },
-  {
-   "source": "n990",
+   "source": "n988",
    "target": "n997",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n998",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n999",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n1000",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n1001",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n988",
    "target": "n1002",
    "relation": "contains"
   },
   {
-   "source": "n990",
-   "target": "n901",
+   "source": "n988",
+   "target": "n914",
    "relation": "contains"
   },
   {
-   "source": "n990",
-   "target": "n1003",
+   "source": "n988",
+   "target": "n921",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
+   "target": "n840",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
+   "target": "n844",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
+   "target": "n848",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
+   "target": "n837",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
    "target": "n1004",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
+   "target": "n396",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
+   "target": "n951",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
    "target": "n1005",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
+   "target": "n855",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
    "target": "n1006",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
    "target": "n1007",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
+   "target": "n894",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
+   "target": "n895",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
+   "target": "n896",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
    "target": "n1008",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
    "target": "n1009",
    "relation": "contains"
   },
   {
-   "source": "n990",
+   "source": "n1003",
+   "target": "n898",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
    "target": "n1010",
    "relation": "contains"
   },
   {
-   "source": "n1011",
-   "target": "n824",
+   "source": "n1003",
+   "target": "n1011",
    "relation": "contains"
   },
   {
-   "source": "n1011",
+   "source": "n1003",
    "target": "n1012",
    "relation": "contains"
   },
   {
-   "source": "n1011",
+   "source": "n1003",
    "target": "n1013",
    "relation": "contains"
   },
   {
-   "source": "n1011",
-   "target": "n831",
-   "relation": "contains"
-  },
-  {
-   "source": "n1011",
-   "target": "n834",
-   "relation": "contains"
-  },
-  {
-   "source": "n1011",
+   "source": "n1003",
    "target": "n1014",
    "relation": "contains"
   },
   {
-   "source": "n1011",
-   "target": "n901",
-   "relation": "contains"
-  },
-  {
-   "source": "n1011",
-   "target": "n1003",
-   "relation": "contains"
-  },
-  {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1015",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1003",
+   "target": "n914",
+   "relation": "contains"
+  },
+  {
+   "source": "n1003",
    "target": "n1016",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1017",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1018",
    "relation": "contains"
   },
   {
-   "source": "n713",
-   "target": "n18",
-   "relation": "contains"
-  },
-  {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1019",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1020",
    "relation": "contains"
   },
   {
-   "source": "n713",
-   "target": "n634",
-   "relation": "contains"
-  },
-  {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1021",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1022",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1003",
    "target": "n1023",
    "relation": "contains"
   },
   {
-   "source": "n713",
-   "target": "n1024",
+   "source": "n1024",
+   "target": "n837",
    "relation": "contains"
   },
   {
-   "source": "n713",
+   "source": "n1024",
    "target": "n1025",
    "relation": "contains"
   },
   {
-   "source": "n648",
+   "source": "n1024",
    "target": "n1026",
+   "relation": "contains"
+  },
+  {
+   "source": "n1024",
+   "target": "n844",
+   "relation": "contains"
+  },
+  {
+   "source": "n1024",
+   "target": "n847",
+   "relation": "contains"
+  },
+  {
+   "source": "n1024",
+   "target": "n1027",
+   "relation": "contains"
+  },
+  {
+   "source": "n1024",
+   "target": "n914",
+   "relation": "contains"
+  },
+  {
+   "source": "n1024",
+   "target": "n1016",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1028",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1029",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1030",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1031",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n18",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1032",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1033",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n634",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1034",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1035",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1036",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1037",
+   "relation": "contains"
+  },
+  {
+   "source": "n726",
+   "target": "n1038",
+   "relation": "contains"
+  },
+  {
+   "source": "n648",
+   "target": "n1039",
    "relation": "contains"
   },
   {
@@ -14062,7 +14266,7 @@
   },
   {
    "source": "n648",
-   "target": "n1027",
+   "target": "n1040",
    "relation": "contains"
   },
   {
@@ -14072,159 +14276,159 @@
   },
   {
    "source": "n648",
-   "target": "n935",
+   "target": "n948",
    "relation": "contains"
   },
   {
    "source": "n648",
-   "target": "n1028",
-   "relation": "contains"
-  },
-  {
-   "source": "n648",
-   "target": "n1029",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1031",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1032",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1033",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1034",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1035",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1036",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1037",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1038",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1039",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
-   "target": "n1040",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
    "target": "n1041",
    "relation": "contains"
   },
   {
-   "source": "n1030",
-   "target": "n819",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
+   "source": "n648",
    "target": "n1042",
    "relation": "contains"
   },
   {
-   "source": "n1030",
-   "target": "n1043",
-   "relation": "contains"
-  },
-  {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1044",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1045",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1046",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1047",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1048",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1049",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1050",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1051",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1052",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1053",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1054",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
+   "target": "n832",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
    "target": "n1055",
    "relation": "contains"
   },
   {
-   "source": "n1030",
+   "source": "n1043",
    "target": "n1056",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1057",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1058",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1059",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1060",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1061",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1062",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1063",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1064",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1065",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1066",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1067",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1068",
+   "relation": "contains"
+  },
+  {
+   "source": "n1043",
+   "target": "n1069",
    "relation": "contains"
   }
  ],
  "metadata": {
-  "generated": "2026-06-24T14:59:30",
+  "generated": "2026-07-12T12:03:10",
   "type": "ast-only (no LLM)",
-  "node_count": 1057,
-  "edge_count": 1152
+  "node_count": 1070,
+  "edge_count": 1172
  }
 }

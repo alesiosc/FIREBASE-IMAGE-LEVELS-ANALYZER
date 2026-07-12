@@ -2,13 +2,13 @@ import logging
 import json
 import os
 from pathlib import Path
-from fastapi import FastAPI, File, UploadFile, Form, Body
+from fastapi import FastAPI, File, UploadFile, Form, Body, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from typing import List, Dict, Any
 
-from services.database_service import init_db, save_levels, get_levels_by_date, update_levels_groups, clear_levels_by_date
-from services.image_service import extract_levels_from_image, fix_partial_level_names
+from services.database_service import init_db, get_levels_by_date, update_levels_groups, replace_levels_for_date
+from services.image_service import extract_levels_from_image, fix_partial_level_names, validate_complete_batch
 from services.grouping_service import group_levels
 from services.analysis_service import analyze_levels
 
@@ -49,44 +49,58 @@ def health_check():
 
 @app.post("/api/upload")
 async def upload_images(date: str = Form(...), files: List[UploadFile] = File(...)):
-    total_levels_extracted = 0
-    logger.info(f"INFO:     Starting upload of {len(files)} files for date {date}")
-    
-    # Clear any existing levels for this date to prevent accumulation
-    clear_levels_by_date(date)
-    logger.info(f"INFO:     Cleared existing levels for date {date} before processing new files")
-    
-    for file in files:
-        logger.info(f"INFO:     Processing file: {file.filename}")
-        image_bytes = await file.read()
-        logger.debug(f"DEBUG:    File size: {len(image_bytes)} bytes")
-        
-        extracted_levels = extract_levels_from_image(image_bytes, file.filename)
-        logger.info(f"INFO:     Extracted {len(extracted_levels)} levels from {file.filename}")
-        logger.debug(f"DEBUG:    Extracted levels: {extracted_levels}")
-        
-        if extracted_levels:
-            # Ensure each level has the required fields
-            validated_levels = []
-            for i, level in enumerate(extracted_levels):
-                # Apply fix_partial_level_names to ensure proper naming
-                fixed_name = fix_partial_level_names(level.get("name", ""))
-                
-                validated_level = {
-                    "name": fixed_name,
-                    "ticker": level.get("ticker", "SPY"),
-                    "group": level.get("group", level.get("group", "uncategorized")),
-                    "value": level.get("value", 0.0)
-                }
-                validated_levels.append(validated_level)
-                logger.debug(f"DEBUG:    Validated level: {validated_level}")
-            
-            save_levels(date, file.filename, validated_levels)
-            total_levels_extracted += len(validated_levels)
-            logger.info(f"INFO:     Saved {len(validated_levels)} levels from {file.filename}")
+    """Process one complete analysis set and replace the date atomically.
 
-    logger.info(f"INFO:     Upload complete. Processed {len(files)} files, extracted {total_levels_extracted} levels")
-    return {"message": f"{len(files)} files processed successfully.", "levels_extracted": total_levels_extracted}
+    NQ/ES: 10 images = 5 blind + 5 gamma = 115 levels.
+    YM:    14 images = 7 blind + 7 gamma = 161 levels.
+    """
+    logger.info("Starting complete-set upload: date=%s files=%s", date, len(files))
+    extracted_by_image = []
+
+    try:
+        for file in files:
+            image_bytes = await file.read()
+            levels = extract_levels_from_image(image_bytes, file.filename)
+            extracted_by_image.append((file.filename, levels))
+
+        validated = validate_complete_batch(extracted_by_image)
+        target_ticker = validated["target_ticker"]
+
+        # Build the final rows after target/source separation. This happens only
+        # after the whole batch passes validation.
+        final_by_image = []
+        for filename, levels in extracted_by_image:
+            final_levels = []
+            for level in levels:
+                final_levels.append({
+                    "name": fix_partial_level_names(level.get("name", "")),
+                    "ticker": target_ticker,
+                    "source_ticker": level.get("source_ticker") or target_ticker,
+                    "group": "uncategorized",
+                    "value": float(level["value"]),
+                })
+            final_by_image.append((filename, final_levels))
+
+        replace_levels_for_date(date, final_by_image)
+
+        logger.info(
+            "Complete set saved: target=%s images=%s levels=%s sources=%s",
+            target_ticker, len(files), len(validated["levels"]), validated["source_counts"]
+        )
+        return {
+            "message": f"{len(files)} files processed successfully.",
+            "levels_extracted": len(validated["levels"]),
+            "target_ticker": target_ticker,
+            "blind_images": validated["blind_images"],
+            "gamma_images": validated["gamma_images"],
+            "source_counts": validated["source_counts"],
+        }
+    except ValueError as exc:
+        logger.error("Upload rejected without changing the existing database: %s", exc)
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.exception("Upload failed without changing the existing database")
+        raise HTTPException(status_code=500, detail=str(exc))
 
 @app.post("/api/grouping/{date}")
 def trigger_grouping(date: str):

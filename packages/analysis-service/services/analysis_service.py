@@ -32,7 +32,12 @@ def analyze_levels(levels: List[Dict[str, Any]], excluded_groups: List[str] = No
 
     # Filter out excluded groups if excluded_groups list is provided
     if excluded_groups:
-        levels = [level for level in levels if level.get('group') not in excluded_groups]
+        excluded_lower = [str(group).lower() for group in excluded_groups]
+        levels = [
+            level for level in levels
+            if not any(excluded == level.get('group', '').lower() or excluded in level.get('group', '').lower()
+                       for excluded in excluded_lower)
+        ]
         logger.info(f"INFO:     Filtering out excluded groups. {len(levels)} levels remaining.")
 
     # Filter by included groups if included_groups list is provided
@@ -155,19 +160,56 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
 
     # Select grouping algorithm based on parameter
     if grouping_algorithm == "auto_merge":
+        # First create the ordinary threshold zones from the COMPLETE dataset.
+        # Selected groups are anchors; all nearby groups remain available as context.
         raw_zones = grouping_algorithm_auto_merge(sorted_levels, zone_threshold)
-        
-        # For auto_merge: filter zones to only include those containing at least one selected level
-        if selected_levels:
-            selected_level_ids = set(id(l) for l in selected_levels)
-            filtered_zones = []
-            for zone_data in raw_zones:
-                # Check if any level in this zone is from the selected groups
-                zone_has_selected = any(id(l) in selected_level_ids for l in zone_data['levels'])
-                if zone_has_selected:
-                    filtered_zones.append(zone_data)
-            raw_zones = filtered_zones
-            logger.debug(f"DEBUG: Auto-merge filtered to {len(raw_zones)} zones containing selected levels")
+
+        selected_level_ids = set(id(l) for l in (selected_levels or sorted_levels))
+        filtered_zones = []
+        for zone_data in raw_zones:
+            zone = zone_data['levels']
+            selected_in_zone = [l for l in zone if id(l) in selected_level_ids]
+            if not selected_in_zone:
+                continue
+
+            zone_min = min(l['value'] for l in zone)
+            zone_max = max(l['value'] for l in zone)
+            used_special_bounds = False
+
+            # Every selected 1D Min/Max has at least a 2-point zone (+/-1).
+            # If nearby levels are already in the threshold zone, extend to include them.
+            selected_one_d = [
+                l for l in selected_in_zone
+                if '1d' in l.get('name', '').lower() or '1d' in l.get('group', '').lower()
+            ]
+            if selected_one_d:
+                zone_min = min(zone_min, min(l['value'] - 1.0 for l in selected_one_d))
+                zone_max = max(zone_max, max(l['value'] + 1.0 for l in selected_one_d))
+                zone_data['is_one_d_zone'] = True
+                used_special_bounds = True
+
+            # Two or more selected resistance/support/gamma-wall levels at the exact
+            # same price also receive a fixed +/-1 point zone, extended by context.
+            special_by_value = {}
+            for level in selected_in_zone:
+                text = f"{level.get('name', '')} {level.get('group', '')}".lower()
+                if any(key in text for key in ('call resistance', 'put support', 'gamma wall')):
+                    special_by_value.setdefault(round(float(level['value']), 8), []).append(level)
+            duplicate_centers = [value for value, matches in special_by_value.items() if len(matches) >= 2]
+            if duplicate_centers:
+                zone_min = min(zone_min, min(value - 1.0 for value in duplicate_centers))
+                zone_max = max(zone_max, max(value + 1.0 for value in duplicate_centers))
+                zone_data['is_special_proximity_zone'] = True
+                used_special_bounds = True
+
+            zone_data['zone_min'] = zone_min
+            zone_data['zone_max'] = zone_max
+            if used_special_bounds:
+                zone_data['use_stored_bounds'] = True
+            filtered_zones.append(zone_data)
+
+        raw_zones = filtered_zones
+        logger.debug(f"DEBUG: Auto-merge filtered to {len(raw_zones)} anchor zones")
             
     elif grouping_algorithm == "tradingview":
         raw_zones = grouping_algorithm_tradingview(sorted_levels, zone_threshold)
@@ -296,7 +338,7 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
             continue
 
         # Use stored zone boundaries for 1D zones and special T1 zones, otherwise calculate from levels
-        if zone_data.get('is_one_d_zone') or zone_data.get('is_special_t1_zone'):
+        if zone_data.get('use_stored_bounds') or zone_data.get('is_one_d_zone') or zone_data.get('is_special_t1_zone'):
             zone_min = zone_data['zone_min']
             zone_max = zone_data['zone_max']
         else:
@@ -329,7 +371,7 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
             continue
 
         # Use stored zone boundaries for 1D zones and special T1 zones, otherwise calculate from levels
-        if zone_data.get('is_one_d_zone') or zone_data.get('is_special_t1_zone'):
+        if zone_data.get('use_stored_bounds') or zone_data.get('is_one_d_zone') or zone_data.get('is_special_t1_zone'):
             zone_min = zone_data['zone_min']
             zone_max = zone_data['zone_max']
         else:
@@ -365,7 +407,7 @@ def perform_zone_analysis(levels: List[Dict[str, Any]], zone_threshold: float = 
         # Add levels in this zone
         for level in sorted(zone, key=lambda x: x['value']):
             source = level.get('source_image', 'Unknown')
-            ticker = level.get('ticker', 'Unknown')
+            ticker = level.get('source_ticker') or level.get('ticker', 'Unknown')
             # Format the level name with proper capitalization
             name = level['name']
             # Special formatting for common level types

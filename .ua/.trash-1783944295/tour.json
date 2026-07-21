@@ -1,0 +1,112 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Start here to understand the project's purpose: a tool for analyzing trading chart images to extract and manage price levels. These documents explain the overall architecture, product requirements, and current session status.",
+    "nodeIds": [
+      "document:0-READ - DO_NOT_CHANGE.md",
+      "document:CURRENT_SESSION_STATUS.md",
+      "document:docs/project_brief.md",
+      "document:docs_new/prd.md",
+      "document:docs_new/architecture.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Backend API Entry Point",
+    "description": "The FastAPI backend server. Main entry point that initializes the application, configures routes, and coordinates the analysis pipeline. The server exposes REST endpoints for image upload, OCR processing, and level data retrieval.",
+    "nodeIds": [
+      "file:backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/main.py",
+      "file:packages/analysis-service/run_server.py"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Backend Service Modules",
+    "description": "Core service layer implementing the domain logic. image_service.py handles OCR extraction of price levels from chart images, database_service.py manages SQLite persistence, grouping_service.py organizes levels into logical groups, and analysis_service.py orchestrates the full analysis pipeline.",
+    "nodeIds": [
+      "file:backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/database_service.py",
+      "file:backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/image_service.py",
+      "file:packages/analysis-service/services/grouping_service.py",
+      "file:backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/analysis_service.py"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "Frontend Application Entry Point",
+    "description": "React-based user interface. index.js bootstraps the application, App.js sets up main layout and routing, and App.css provides styling. The UI allows users to upload chart images, view extracted levels, and filter/group results.",
+    "nodeIds": [
+      "file:packages/ui-app/src/index.js",
+      "file:packages/ui-app/src/App.js",
+      "file:packages/ui-app/src/App.css"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Frontend UI Components",
+    "description": "Reusable React components powering the user interface. AdvancedLevelFilter provides detailed filtering of price levels, GroupFilter organizes levels by logical groups, and ImageUpload handles chart image upload to the backend.",
+    "nodeIds": [
+      "file:packages/ui-app/src/components/AdvancedLevelFilter.js",
+      "file:packages/ui-app/src/components/GroupFilter.js",
+      "file:ui-app/src/components/ImageUpload.js"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Test Suite",
+    "description": "Comprehensive test coverage for both backend (Python pytest) and frontend (React Testing Library). Tests validate OCR processing, database operations, level grouping logic, API endpoints, and UI component behavior.",
+    "nodeIds": [
+      "file:packages/analysis-service/tests/test_main.py",
+      "file:packages/analysis-service/tests/test_image_service.py",
+      "file:packages/analysis-service/tests/test_database_service.py",
+      "file:packages/analysis-service/tests/test_grouping_service.py",
+      "file:packages/ui-app/src/App.test.js"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Configuration & Startup Scripts",
+    "description": "Project configuration and run scripts. package.json defines the project metadata, requirements.txt lists Python dependencies, and .bat/.ps1 scripts simplify starting the backend server, frontend UI, or both together.",
+    "nodeIds": [
+      "config:package.json",
+      "document:requirements.txt",
+      "file:start_server.bat",
+      "file:start_ui.bat",
+      "file:start_both.bat.bak.1783508115"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Utility & Automation Scripts",
+    "description": "Supporting Python scripts for batch processing images, running test suites, and starting backend services for development and debugging workflows.",
+    "nodeIds": [
+      "file:_start_backend.py",
+      "file:process_all_images.py",
+      "file:run_tests.py"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Documentation & References",
+    "description": "Project documentation covering architecture decisions, product requirements, frontend specifications, changelogs, and testing guides. These provide context for understanding design choices and system behavior.",
+    "nodeIds": [
+      "document:docs_new/prd.md",
+      "document:docs_new/architecture.md",
+      "document:docs_new/front-end-spec.md",
+      "document:11-CHANGELOG.md",
+      "document:REAL_WORLD_TESTING_GUIDE.md"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "BMAD AI Development Framework",
+    "description": "The BMAD (Bootstrap My AI Development) methodology framework integrated into this project. Includes AI agent definitions (architect, developer, PM, QA), workflow templates, checklists, and task specifications that guide AI-assisted development.",
+    "nodeIds": [
+      "document:.bmad-core/agents/architect.md",
+      "document:.bmad-core/agents/dev.md",
+      "document:.bmad-core/agents/bmad-master.md",
+      "config:.bmad-core/core-config.yaml",
+      "document:.bmad-core/user-guide.md"
+    ]
+  }
+]

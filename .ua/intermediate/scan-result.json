@@ -1,0 +1,2280 @@
+{
+  "scriptCompleted": true,
+  "name": "firebase-image-levels-analyzer",
+  "rawDescription": "A tool to analyze trading chart images and extract price levels",
+  "description": "A tool to analyze trading chart images and extract price levels",
+  "languages": [
+    "python",
+    "javascript",
+    "markdown",
+    "yaml",
+    "css",
+    "html",
+    "batch",
+    "powershell",
+    "json"
+  ],
+  "frameworks": [
+    "fastapi",
+    "react"
+  ],
+  "readmeHead": "No README.md found in project root",
+  "files": [
+    {
+      "path": "_start_backend.py",
+      "language": "python",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".bmad-core/agent-teams/team-all.yaml",
+      "language": "yaml",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/agent-teams/team-fullstack.yaml",
+      "language": "yaml",
+      "sizeLines": 19,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/agent-teams/team-ide-minimal.yaml",
+      "language": "yaml",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/agent-teams/team-no-ui.yaml",
+      "language": "yaml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/agents/analyst.md",
+      "language": "markdown",
+      "sizeLines": 84,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/architect.md",
+      "language": "markdown",
+      "sizeLines": 85,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/bmad-master.md",
+      "language": "markdown",
+      "sizeLines": 110,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/bmad-orchestrator.md",
+      "language": "markdown",
+      "sizeLines": 147,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/dev.md",
+      "language": "markdown",
+      "sizeLines": 81,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/pm.md",
+      "language": "markdown",
+      "sizeLines": 84,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/po.md",
+      "language": "markdown",
+      "sizeLines": 79,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/qa.md",
+      "language": "markdown",
+      "sizeLines": 87,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/sm.md",
+      "language": "markdown",
+      "sizeLines": 65,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/agents/ux-expert.md",
+      "language": "markdown",
+      "sizeLines": 69,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/checklists/architect-checklist.md",
+      "language": "markdown",
+      "sizeLines": 440,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/checklists/change-checklist.md",
+      "language": "markdown",
+      "sizeLines": 184,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/checklists/pm-checklist.md",
+      "language": "markdown",
+      "sizeLines": 372,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/checklists/po-master-checklist.md",
+      "language": "markdown",
+      "sizeLines": 434,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/checklists/story-dod-checklist.md",
+      "language": "markdown",
+      "sizeLines": 96,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/checklists/story-draft-checklist.md",
+      "language": "markdown",
+      "sizeLines": 155,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/core-config.yaml",
+      "language": "yaml",
+      "sizeLines": 23,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/data/bmad-kb.md",
+      "language": "markdown",
+      "sizeLines": 809,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/data/brainstorming-techniques.md",
+      "language": "markdown",
+      "sizeLines": 38,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/data/elicitation-methods.md",
+      "language": "markdown",
+      "sizeLines": 156,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/data/technical-preferences.md",
+      "language": "markdown",
+      "sizeLines": 5,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/data/test-levels-framework.md",
+      "language": "markdown",
+      "sizeLines": 148,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/data/test-priorities-matrix.md",
+      "language": "markdown",
+      "sizeLines": 174,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/enhanced-ide-development-workflow.md",
+      "language": "markdown",
+      "sizeLines": 248,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/install-manifest.yaml",
+      "language": "yaml",
+      "sizeLines": 236,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/tasks/advanced-elicitation.md",
+      "language": "markdown",
+      "sizeLines": 119,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/apply-qa-fixes.md",
+      "language": "markdown",
+      "sizeLines": 150,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/brownfield-create-epic.md",
+      "language": "markdown",
+      "sizeLines": 162,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/brownfield-create-story.md",
+      "language": "markdown",
+      "sizeLines": 149,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/correct-course.md",
+      "language": "markdown",
+      "sizeLines": 72,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/create-brownfield-story.md",
+      "language": "markdown",
+      "sizeLines": 314,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/create-deep-research-prompt.md",
+      "language": "markdown",
+      "sizeLines": 280,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/create-doc.md",
+      "language": "markdown",
+      "sizeLines": 103,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/create-next-story.md",
+      "language": "markdown",
+      "sizeLines": 114,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/document-project.md",
+      "language": "markdown",
+      "sizeLines": 345,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/execute-checklist.md",
+      "language": "markdown",
+      "sizeLines": 88,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/facilitate-brainstorming-session.md",
+      "language": "markdown",
+      "sizeLines": 138,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/generate-ai-frontend-prompt.md",
+      "language": "markdown",
+      "sizeLines": 53,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/index-docs.md",
+      "language": "markdown",
+      "sizeLines": 175,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/kb-mode-interaction.md",
+      "language": "markdown",
+      "sizeLines": 77,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/nfr-assess.md",
+      "language": "markdown",
+      "sizeLines": 345,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/qa-gate.md",
+      "language": "markdown",
+      "sizeLines": 163,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/review-story.md",
+      "language": "markdown",
+      "sizeLines": 316,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/risk-profile.md",
+      "language": "markdown",
+      "sizeLines": 355,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/shard-doc.md",
+      "language": "markdown",
+      "sizeLines": 187,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/test-design.md",
+      "language": "markdown",
+      "sizeLines": 176,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/trace-requirements.md",
+      "language": "markdown",
+      "sizeLines": 266,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/tasks/validate-next-story.md",
+      "language": "markdown",
+      "sizeLines": 136,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/templates/architecture-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 651,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/brainstorming-output-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 156,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/brownfield-architecture-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 477,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/brownfield-prd-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 281,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/competitor-analysis-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 307,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/front-end-architecture-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 219,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/front-end-spec-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 350,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/fullstack-architecture-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 824,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/market-research-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 253,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/prd-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 203,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/project-brief-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 222,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/qa-gate-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 103,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/templates/story-tmpl.yaml",
+      "language": "yaml",
+      "sizeLines": 138,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/user-guide.md",
+      "language": "markdown",
+      "sizeLines": 577,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/utils/bmad-doc-template.md",
+      "language": "markdown",
+      "sizeLines": 327,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/utils/workflow-management.md",
+      "language": "markdown",
+      "sizeLines": 71,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".bmad-core/workflows/brownfield-fullstack.yaml",
+      "language": "yaml",
+      "sizeLines": 298,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/workflows/brownfield-service.yaml",
+      "language": "yaml",
+      "sizeLines": 188,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/workflows/brownfield-ui.yaml",
+      "language": "yaml",
+      "sizeLines": 198,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/workflows/greenfield-fullstack.yaml",
+      "language": "yaml",
+      "sizeLines": 241,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/workflows/greenfield-service.yaml",
+      "language": "yaml",
+      "sizeLines": 207,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/workflows/greenfield-ui.yaml",
+      "language": "yaml",
+      "sizeLines": 236,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".bmad-core/working-in-the-brownfield.md",
+      "language": "markdown",
+      "sizeLines": 606,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/analyst.md",
+      "language": "markdown",
+      "sizeLines": 88,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/architect.md",
+      "language": "markdown",
+      "sizeLines": 89,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/bmad-master.md",
+      "language": "markdown",
+      "sizeLines": 114,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/bmad-orchestrator.md",
+      "language": "markdown",
+      "sizeLines": 151,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/dev.md",
+      "language": "markdown",
+      "sizeLines": 85,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/pm.md",
+      "language": "markdown",
+      "sizeLines": 88,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/po.md",
+      "language": "markdown",
+      "sizeLines": 83,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/qa.md",
+      "language": "markdown",
+      "sizeLines": 91,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/sm.md",
+      "language": "markdown",
+      "sizeLines": 69,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/agents/ux-expert.md",
+      "language": "markdown",
+      "sizeLines": 73,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/advanced-elicitation.md",
+      "language": "markdown",
+      "sizeLines": 123,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/apply-qa-fixes.md",
+      "language": "markdown",
+      "sizeLines": 154,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/brownfield-create-epic.md",
+      "language": "markdown",
+      "sizeLines": 166,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/brownfield-create-story.md",
+      "language": "markdown",
+      "sizeLines": 153,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/correct-course.md",
+      "language": "markdown",
+      "sizeLines": 76,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/create-brownfield-story.md",
+      "language": "markdown",
+      "sizeLines": 318,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/create-deep-research-prompt.md",
+      "language": "markdown",
+      "sizeLines": 284,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/create-doc.md",
+      "language": "markdown",
+      "sizeLines": 107,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/create-next-story.md",
+      "language": "markdown",
+      "sizeLines": 118,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/document-project.md",
+      "language": "markdown",
+      "sizeLines": 349,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/execute-checklist.md",
+      "language": "markdown",
+      "sizeLines": 92,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/facilitate-brainstorming-session.md",
+      "language": "markdown",
+      "sizeLines": 142,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/generate-ai-frontend-prompt.md",
+      "language": "markdown",
+      "sizeLines": 57,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/index-docs.md",
+      "language": "markdown",
+      "sizeLines": 179,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/kb-mode-interaction.md",
+      "language": "markdown",
+      "sizeLines": 81,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/nfr-assess.md",
+      "language": "markdown",
+      "sizeLines": 349,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/qa-gate.md",
+      "language": "markdown",
+      "sizeLines": 167,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/review-story.md",
+      "language": "markdown",
+      "sizeLines": 320,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/risk-profile.md",
+      "language": "markdown",
+      "sizeLines": 359,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/shard-doc.md",
+      "language": "markdown",
+      "sizeLines": 191,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/test-design.md",
+      "language": "markdown",
+      "sizeLines": 180,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/trace-requirements.md",
+      "language": "markdown",
+      "sizeLines": 270,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".iflow/commands/BMad/tasks/validate-next-story.md",
+      "language": "markdown",
+      "sizeLines": 140,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".ua/.understandignore",
+      "language": "unknown",
+      "sizeLines": 172,
+      "fileCategory": "code"
+    },
+    {
+      "path": "0-READ - DO_NOT_CHANGE.md",
+      "language": "markdown",
+      "sizeLines": 48,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "1-UPDATE - DO_NOT_CHANGE.md",
+      "language": "markdown",
+      "sizeLines": 44,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "11-CHANGELOG.md",
+      "language": "markdown",
+      "sizeLines": 321,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "12-CONTEXT.md",
+      "language": "markdown",
+      "sizeLines": 2992,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "13-CONTEXT.md",
+      "language": "markdown",
+      "sizeLines": 23,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "14-POTENTIAL THINGS TODO.md",
+      "language": "markdown",
+      "sizeLines": 25,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "15-CONTEXT.md",
+      "language": "markdown",
+      "sizeLines": 19,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "16-API KEYS FREE USEAGE.md",
+      "language": "markdown",
+      "sizeLines": 68,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "17-iFLOW KEYBOARD SHORTCUTS.md",
+      "language": "markdown",
+      "sizeLines": 119,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "18-COMMON SOLUTIONS.md",
+      "language": "markdown",
+      "sizeLines": 137,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "2-WHERE AM I UPTO.md",
+      "language": "markdown",
+      "sizeLines": 156,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "20-LAST CONVO.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "21-GITHUB COMMIT.md",
+      "language": "markdown",
+      "sizeLines": 111,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "22-SELF-CONTAINED MODULES.md",
+      "language": "markdown",
+      "sizeLines": 740,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "24-TOOLS USED.md",
+      "language": "markdown",
+      "sizeLines": 221,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "27-HANDOFF PROMPT CREATION PROMPT.md",
+      "language": "markdown",
+      "sizeLines": 122,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "29-LINUX ACCESS.md",
+      "language": "markdown",
+      "sizeLines": 0,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "3-HOW_TO_RUN_2025_08_22.md",
+      "language": "markdown",
+      "sizeLines": 179,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "3-HOW_TO_RUN_2025_12_11.md",
+      "language": "markdown",
+      "sizeLines": 274,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "30-MY PROJECT INSTRUCTIONS.md",
+      "language": "markdown",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "31-NEW LEVELS GROUPING LOGIC - 8 DEC 2025.md",
+      "language": "markdown",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "33-RUNNING AI LOCALLY.md",
+      "language": "markdown",
+      "sizeLines": 49,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "4-THINGS TO DO.md",
+      "language": "markdown",
+      "sizeLines": 92,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "5-README ERRORS.md",
+      "language": "markdown",
+      "sizeLines": 19,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "acli.exe",
+      "language": "exe",
+      "sizeLines": 83414,
+      "fileCategory": "code"
+    },
+    {
+      "path": "AI_Continuation_Document-09Jul2026-1211.md",
+      "language": "markdown",
+      "sizeLines": 191,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/main.py",
+      "language": "python",
+      "sizeLines": 215,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/analysis_service.py",
+      "language": "python",
+      "sizeLines": 934,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/database_service.py",
+      "language": "python",
+      "sizeLines": 144,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/grouping_service.py",
+      "language": "python",
+      "sizeLines": 308,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/image_service.py",
+      "language": "python",
+      "sizeLines": 1337,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200127/packages/ui-app/src/App.js",
+      "language": "javascript",
+      "sizeLines": 1509,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/main.py",
+      "language": "python",
+      "sizeLines": 229,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/analysis_service.py",
+      "language": "python",
+      "sizeLines": 976,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/database_service.py",
+      "language": "python",
+      "sizeLines": 128,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/grouping_service.py",
+      "language": "python",
+      "sizeLines": 315,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/image_service.py",
+      "language": "python",
+      "sizeLines": 310,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/VERIFY_AFTER_UPLOAD.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200451/packages/ui-app/src/App.js",
+      "language": "javascript",
+      "sizeLines": 1461,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/main.py",
+      "language": "python",
+      "sizeLines": 229,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/analysis_service.py",
+      "language": "python",
+      "sizeLines": 976,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/database_service.py",
+      "language": "python",
+      "sizeLines": 128,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/grouping_service.py",
+      "language": "python",
+      "sizeLines": 315,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/image_service.py",
+      "language": "python",
+      "sizeLines": 310,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/VERIFY_AFTER_UPLOAD.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backup_before_complete_levels_fix_20260711_200823/packages/ui-app/src/App.js",
+      "language": "javascript",
+      "sizeLines": 1461,
+      "fileCategory": "code"
+    },
+    {
+      "path": "CLARIFICATION_NEEDED.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "convert_to_ico.py",
+      "language": "python",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "CORRECTED_COMMANDS.md",
+      "language": "markdown",
+      "sizeLines": 41,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "corrected_test.py",
+      "language": "python",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "CORRECTED_UNDERSTANDING.md",
+      "language": "markdown",
+      "sizeLines": 51,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CURRENT_SESSION_STATUS.md",
+      "language": "markdown",
+      "sizeLines": 138,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "desktop.ini",
+      "language": "config",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "direct_test.py",
+      "language": "python",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs_new/architecture.md",
+      "language": "markdown",
+      "sizeLines": 192,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs_new/front-end-spec.md",
+      "language": "markdown",
+      "sizeLines": 168,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs_new/New Epics 1 and 2.txt",
+      "language": "txt",
+      "sizeLines": 152,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs_new/prd.md",
+      "language": "markdown",
+      "sizeLines": 93,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/Architecture_Document",
+      "language": "unknown",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/PRD",
+      "language": "unknown",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/project_brief.md",
+      "language": "markdown",
+      "sizeLines": 0,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/Source_Tree",
+      "language": "unknown",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ENHANCED_UI_FEATURES.md",
+      "language": "markdown",
+      "sizeLines": 161,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ENHANCED_UI_README.md",
+      "language": "markdown",
+      "sizeLines": 85,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ENHANCED_UI_SUMMARY.md",
+      "language": "markdown",
+      "sizeLines": 109,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "EXPLANATION_BACK_TO_USER.md",
+      "language": "markdown",
+      "sizeLines": 77,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "FINAL_REALITY_CHECK.md",
+      "language": "markdown",
+      "sizeLines": 142,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "FINAL_SESSION_SUMMARY.md",
+      "language": "markdown",
+      "sizeLines": 223,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "FIREBASE_IMAGE_LEVELS_ANALYZER - Copy (7).code-workspace",
+      "language": "code-workspace",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "FIREBASE_IMAGE_LEVELS_ANALYZER.code-workspace",
+      "language": "code-workspace",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "fix_layout.py",
+      "language": "python",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "FIX_NOTES.md",
+      "language": "markdown",
+      "sizeLines": 55,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "graphify-out/GRAPH_REPORT.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "graphify-out/GRAPH_TREE.html",
+      "language": "html",
+      "sizeLines": 363,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "graphify-out/graph.json",
+      "language": "json",
+      "sizeLines": 14433,
+      "fileCategory": "config"
+    },
+    {
+      "path": "graphify-out/manifest.json",
+      "language": "json",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "image_diff.txt",
+      "language": "txt",
+      "sizeLines": 333,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "IMAGE_STRUCTURE_UNDERSTANDING.md",
+      "language": "markdown",
+      "sizeLines": 127,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "install_dependencies.bat",
+      "language": "batch",
+      "sizeLines": 23,
+      "fileCategory": "script"
+    },
+    {
+      "path": "NEED_ACTUAL_IMAGES.md",
+      "language": "markdown",
+      "sizeLines": 49,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "OCR_REQUIREMENTS_FOR_OUR_PURPOSE.md",
+      "language": "markdown",
+      "sizeLines": 223,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/analysis-service.rar",
+      "language": "rar",
+      "sizeLines": 3389,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/debug_ocr.py",
+      "language": "python",
+      "sizeLines": 134,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/debug_ticker_extraction.py",
+      "language": "python",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/direct_app_test.py",
+      "language": "python",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/main.py",
+      "language": "python",
+      "sizeLines": 229,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/minimal_test.py",
+      "language": "python",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/run_ocr_test.bat",
+      "language": "batch",
+      "sizeLines": 12,
+      "fileCategory": "script"
+    },
+    {
+      "path": "packages/analysis-service/run_server.py",
+      "language": "python",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/services/database_service.py",
+      "language": "python",
+      "sizeLines": 128,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/services/grouping_service.py",
+      "language": "python",
+      "sizeLines": 315,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/services/image_service_simple.py",
+      "language": "python",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/services/image_service_tesseract_backup.py",
+      "language": "python",
+      "sizeLines": 483,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/services/image_service.py",
+      "language": "python",
+      "sizeLines": 310,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/simple_ocr_debug.py",
+      "language": "python",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/simple_ocr_test.py",
+      "language": "python",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/simple_test_server.py",
+      "language": "python",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/temp_original.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tests/test_analysis_service.py",
+      "language": "python",
+      "sizeLines": 117,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tests/test_api_endpoints.py",
+      "language": "python",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tests/test_database_service.py",
+      "language": "python",
+      "sizeLines": 154,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tests/test_grouping_service.py",
+      "language": "python",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tests/test_image_service.py",
+      "language": "python",
+      "sizeLines": 104,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tests/test_main.py",
+      "language": "python",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tmp_rovodev_check2.py",
+      "language": "python",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tmp_rovodev_detailed_check.py",
+      "language": "python",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/tmp_rovodev_test_logic.py",
+      "language": "python",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/upload_endpoint_fix.py",
+      "language": "python",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/analysis-service/VERIFY_AFTER_UPLOAD.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/package.json",
+      "language": "json",
+      "sizeLines": 50,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/ui-app/public/electron.js",
+      "language": "javascript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/public/index.html",
+      "language": "html",
+      "sizeLines": 43,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "packages/ui-app/public/manifest.json",
+      "language": "json",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/ui-app/public/robots.txt",
+      "language": "txt",
+      "sizeLines": 3,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "packages/ui-app/README.md",
+      "language": "markdown",
+      "sizeLines": 70,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "packages/ui-app/src.rar",
+      "language": "rar",
+      "sizeLines": 130,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/analysisResults.test.js",
+      "language": "javascript",
+      "sizeLines": 149,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/App_enhanced.css",
+      "language": "css",
+      "sizeLines": 689,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "packages/ui-app/src/App_enhanced.js",
+      "language": "javascript",
+      "sizeLines": 496,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/App_simple_enhanced.js",
+      "language": "javascript",
+      "sizeLines": 431,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/App.css",
+      "language": "css",
+      "sizeLines": 1173,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "packages/ui-app/src/App.js",
+      "language": "javascript",
+      "sizeLines": 1461,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/App.test.js",
+      "language": "javascript",
+      "sizeLines": 166,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/components/AdvancedLevelFilter.js",
+      "language": "javascript",
+      "sizeLines": 281,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/components/AdvancedLevelFilter.test.js",
+      "language": "javascript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/components/GroupFilter.js",
+      "language": "javascript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/index.css",
+      "language": "css",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "packages/ui-app/src/index.js",
+      "language": "javascript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/reportWebVitals.js",
+      "language": "javascript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/setupTests.js",
+      "language": "javascript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui-app/src/styling.test.js",
+      "language": "javascript",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "process_all_images.py",
+      "language": "python",
+      "sizeLines": 328,
+      "fileCategory": "code"
+    },
+    {
+      "path": "process_images.ps1",
+      "language": "powershell",
+      "sizeLines": 29,
+      "fileCategory": "script"
+    },
+    {
+      "path": "Project_Summary",
+      "language": "unknown",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "READ_ME_FIRST.md",
+      "language": "markdown",
+      "sizeLines": 184,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "REAL_WORLD_TESTING_GUIDE.md",
+      "language": "markdown",
+      "sizeLines": 171,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "remove_duplicate.py",
+      "language": "python",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "requirements.txt",
+      "language": "txt",
+      "sizeLines": 10,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "run_complete_workflow.bat",
+      "language": "batch",
+      "sizeLines": 15,
+      "fileCategory": "script"
+    },
+    {
+      "path": "run_tests.py",
+      "language": "python",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "search_scenario_templates.json",
+      "language": "json",
+      "sizeLines": 90,
+      "fileCategory": "config"
+    },
+    {
+      "path": "simple_conversion_test.py",
+      "language": "python",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "simple_server_test.py",
+      "language": "python",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "SIMPLE_SOLUTION.md",
+      "language": "markdown",
+      "sizeLines": 150,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "simple_test.py",
+      "language": "python",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "START_APP.bat",
+      "language": "batch",
+      "sizeLines": 33,
+      "fileCategory": "script"
+    },
+    {
+      "path": "START_BACKEND_COMPLETE.bat",
+      "language": "batch",
+      "sizeLines": 27,
+      "fileCategory": "script"
+    },
+    {
+      "path": "START_BACKEND.bat",
+      "language": "batch",
+      "sizeLines": 23,
+      "fileCategory": "script"
+    },
+    {
+      "path": "start_both_2.bat",
+      "language": "batch",
+      "sizeLines": 106,
+      "fileCategory": "script"
+    },
+    {
+      "path": "start_both.bat",
+      "language": "batch",
+      "sizeLines": 62,
+      "fileCategory": "script"
+    },
+    {
+      "path": "start_both.bat.bak.1783508115",
+      "language": "1783508115",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "START_FRESH_COMMANDS.md",
+      "language": "markdown",
+      "sizeLines": 129,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "start_server.bat",
+      "language": "batch",
+      "sizeLines": 9,
+      "fileCategory": "script"
+    },
+    {
+      "path": "start_server.ps1",
+      "language": "powershell",
+      "sizeLines": 16,
+      "fileCategory": "script"
+    },
+    {
+      "path": "start_ui.bat",
+      "language": "batch",
+      "sizeLines": 12,
+      "fileCategory": "script"
+    },
+    {
+      "path": "SYSTEM_STATUS_SUMMARY.md",
+      "language": "markdown",
+      "sizeLines": 139,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "TESSERACT_OPTIMIZATION_PLAN.md",
+      "language": "markdown",
+      "sizeLines": 290,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "test_2column_table_ocr.py",
+      "language": "python",
+      "sizeLines": 222,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_api_connectivity_fixed.py",
+      "language": "python",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_api_connectivity.py",
+      "language": "python",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_api.ps1",
+      "language": "powershell",
+      "sizeLines": 25,
+      "fileCategory": "script"
+    },
+    {
+      "path": "test_api.py",
+      "language": "python",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_backend_dependencies.py",
+      "language": "python",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_backend_setup.bat",
+      "language": "batch",
+      "sizeLines": 28,
+      "fileCategory": "script"
+    },
+    {
+      "path": "test_conversion_logic.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_detect_ticker_sections.py",
+      "language": "python",
+      "sizeLines": 220,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_doctr.py",
+      "language": "python",
+      "sizeLines": 105,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_es_nq_detection.py",
+      "language": "python",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_fixes.py",
+      "language": "python",
+      "sizeLines": 153,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_full_flow.py",
+      "language": "python",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_ocr_parsing.py",
+      "language": "python",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_ocr.py",
+      "language": "python",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_paddle.py",
+      "language": "python",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_slider_range.js",
+      "language": "javascript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_specific_case.py",
+      "language": "python",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_tesseract_table_sectioning.py",
+      "language": "python",
+      "sizeLines": 222,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_ticker_api.py",
+      "language": "python",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_visual_analysis.py",
+      "language": "python",
+      "sizeLines": 141,
+      "fileCategory": "code"
+    },
+    {
+      "path": "TICKER_DETECTION_FIX.md",
+      "language": "markdown",
+      "sizeLines": 125,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tmp_rovodev_FINAL_STATUS.md",
+      "language": "markdown",
+      "sizeLines": 324,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ui-app/package.json",
+      "language": "json",
+      "sizeLines": 50,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ui-app/public/electron.js",
+      "language": "javascript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/public/index.html",
+      "language": "html",
+      "sizeLines": 43,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "ui-app/public/manifest.json",
+      "language": "json",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ui-app/public/robots.txt",
+      "language": "txt",
+      "sizeLines": 3,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ui-app/README.md",
+      "language": "markdown",
+      "sizeLines": 70,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ui-app/src/App.css",
+      "language": "css",
+      "sizeLines": 954,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "ui-app/src/App.js",
+      "language": "javascript",
+      "sizeLines": 861,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/src/App.test.js",
+      "language": "javascript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/src/components/AdvancedLevelFilter.js",
+      "language": "javascript",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/src/components/ImageUpload.js",
+      "language": "javascript",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/src/index.css",
+      "language": "css",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "ui-app/src/index.js",
+      "language": "javascript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/src/reportWebVitals.js",
+      "language": "javascript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ui-app/src/setupTests.js",
+      "language": "javascript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "UPDATE_CONFIRMATION.md",
+      "language": "markdown",
+      "sizeLines": 57,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "update_function.py",
+      "language": "python",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 308,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "large",
+  "stats": {
+    "filesScanned": 308,
+    "byCategory": {
+      "code": 109,
+      "config": 34,
+      "docs": 143,
+      "markup": 8,
+      "script": 14
+    },
+    "byLanguage": {
+      "1783508115": 1,
+      "python": 73,
+      "yaml": 25,
+      "markdown": 138,
+      "unknown": 5,
+      "exe": 1,
+      "javascript": 25,
+      "config": 1,
+      "txt": 5,
+      "code-workspace": 2,
+      "html": 3,
+      "json": 8,
+      "batch": 11,
+      "rar": 2,
+      "css": 5,
+      "powershell": 3
+    }
+  },
+  "importMap": {
+    "_start_backend.py": [],
+    ".bmad-core/agent-teams/team-all.yaml": [],
+    ".bmad-core/agent-teams/team-fullstack.yaml": [],
+    ".bmad-core/agent-teams/team-ide-minimal.yaml": [],
+    ".bmad-core/agent-teams/team-no-ui.yaml": [],
+    ".bmad-core/agents/analyst.md": [],
+    ".bmad-core/agents/architect.md": [],
+    ".bmad-core/agents/bmad-master.md": [],
+    ".bmad-core/agents/bmad-orchestrator.md": [],
+    ".bmad-core/agents/dev.md": [],
+    ".bmad-core/agents/pm.md": [],
+    ".bmad-core/agents/po.md": [],
+    ".bmad-core/agents/qa.md": [],
+    ".bmad-core/agents/sm.md": [],
+    ".bmad-core/agents/ux-expert.md": [],
+    ".bmad-core/checklists/architect-checklist.md": [],
+    ".bmad-core/checklists/change-checklist.md": [],
+    ".bmad-core/checklists/pm-checklist.md": [],
+    ".bmad-core/checklists/po-master-checklist.md": [],
+    ".bmad-core/checklists/story-dod-checklist.md": [],
+    ".bmad-core/checklists/story-draft-checklist.md": [],
+    ".bmad-core/core-config.yaml": [],
+    ".bmad-core/data/bmad-kb.md": [],
+    ".bmad-core/data/brainstorming-techniques.md": [],
+    ".bmad-core/data/elicitation-methods.md": [],
+    ".bmad-core/data/technical-preferences.md": [],
+    ".bmad-core/data/test-levels-framework.md": [],
+    ".bmad-core/data/test-priorities-matrix.md": [],
+    ".bmad-core/enhanced-ide-development-workflow.md": [],
+    ".bmad-core/install-manifest.yaml": [],
+    ".bmad-core/tasks/advanced-elicitation.md": [],
+    ".bmad-core/tasks/apply-qa-fixes.md": [],
+    ".bmad-core/tasks/brownfield-create-epic.md": [],
+    ".bmad-core/tasks/brownfield-create-story.md": [],
+    ".bmad-core/tasks/correct-course.md": [],
+    ".bmad-core/tasks/create-brownfield-story.md": [],
+    ".bmad-core/tasks/create-deep-research-prompt.md": [],
+    ".bmad-core/tasks/create-doc.md": [],
+    ".bmad-core/tasks/create-next-story.md": [],
+    ".bmad-core/tasks/document-project.md": [],
+    ".bmad-core/tasks/execute-checklist.md": [],
+    ".bmad-core/tasks/facilitate-brainstorming-session.md": [],
+    ".bmad-core/tasks/generate-ai-frontend-prompt.md": [],
+    ".bmad-core/tasks/index-docs.md": [],
+    ".bmad-core/tasks/kb-mode-interaction.md": [],
+    ".bmad-core/tasks/nfr-assess.md": [],
+    ".bmad-core/tasks/qa-gate.md": [],
+    ".bmad-core/tasks/review-story.md": [],
+    ".bmad-core/tasks/risk-profile.md": [],
+    ".bmad-core/tasks/shard-doc.md": [],
+    ".bmad-core/tasks/test-design.md": [],
+    ".bmad-core/tasks/trace-requirements.md": [],
+    ".bmad-core/tasks/validate-next-story.md": [],
+    ".bmad-core/templates/architecture-tmpl.yaml": [],
+    ".bmad-core/templates/brainstorming-output-tmpl.yaml": [],
+    ".bmad-core/templates/brownfield-architecture-tmpl.yaml": [],
+    ".bmad-core/templates/brownfield-prd-tmpl.yaml": [],
+    ".bmad-core/templates/competitor-analysis-tmpl.yaml": [],
+    ".bmad-core/templates/front-end-architecture-tmpl.yaml": [],
+    ".bmad-core/templates/front-end-spec-tmpl.yaml": [],
+    ".bmad-core/templates/fullstack-architecture-tmpl.yaml": [],
+    ".bmad-core/templates/market-research-tmpl.yaml": [],
+    ".bmad-core/templates/prd-tmpl.yaml": [],
+    ".bmad-core/templates/project-brief-tmpl.yaml": [],
+    ".bmad-core/templates/qa-gate-tmpl.yaml": [],
+    ".bmad-core/templates/story-tmpl.yaml": [],
+    ".bmad-core/user-guide.md": [],
+    ".bmad-core/utils/bmad-doc-template.md": [],
+    ".bmad-core/utils/workflow-management.md": [],
+    ".bmad-core/workflows/brownfield-fullstack.yaml": [],
+    ".bmad-core/workflows/brownfield-service.yaml": [],
+    ".bmad-core/workflows/brownfield-ui.yaml": [],
+    ".bmad-core/workflows/greenfield-fullstack.yaml": [],
+    ".bmad-core/workflows/greenfield-service.yaml": [],
+    ".bmad-core/workflows/greenfield-ui.yaml": [],
+    ".bmad-core/working-in-the-brownfield.md": [],
+    ".iflow/commands/BMad/agents/analyst.md": [],
+    ".iflow/commands/BMad/agents/architect.md": [],
+    ".iflow/commands/BMad/agents/bmad-master.md": [],
+    ".iflow/commands/BMad/agents/bmad-orchestrator.md": [],
+    ".iflow/commands/BMad/agents/dev.md": [],
+    ".iflow/commands/BMad/agents/pm.md": [],
+    ".iflow/commands/BMad/agents/po.md": [],
+    ".iflow/commands/BMad/agents/qa.md": [],
+    ".iflow/commands/BMad/agents/sm.md": [],
+    ".iflow/commands/BMad/agents/ux-expert.md": [],
+    ".iflow/commands/BMad/tasks/advanced-elicitation.md": [],
+    ".iflow/commands/BMad/tasks/apply-qa-fixes.md": [],
+    ".iflow/commands/BMad/tasks/brownfield-create-epic.md": [],
+    ".iflow/commands/BMad/tasks/brownfield-create-story.md": [],
+    ".iflow/commands/BMad/tasks/correct-course.md": [],
+    ".iflow/commands/BMad/tasks/create-brownfield-story.md": [],
+    ".iflow/commands/BMad/tasks/create-deep-research-prompt.md": [],
+    ".iflow/commands/BMad/tasks/create-doc.md": [],
+    ".iflow/commands/BMad/tasks/create-next-story.md": [],
+    ".iflow/commands/BMad/tasks/document-project.md": [],
+    ".iflow/commands/BMad/tasks/execute-checklist.md": [],
+    ".iflow/commands/BMad/tasks/facilitate-brainstorming-session.md": [],
+    ".iflow/commands/BMad/tasks/generate-ai-frontend-prompt.md": [],
+    ".iflow/commands/BMad/tasks/index-docs.md": [],
+    ".iflow/commands/BMad/tasks/kb-mode-interaction.md": [],
+    ".iflow/commands/BMad/tasks/nfr-assess.md": [],
+    ".iflow/commands/BMad/tasks/qa-gate.md": [],
+    ".iflow/commands/BMad/tasks/review-story.md": [],
+    ".iflow/commands/BMad/tasks/risk-profile.md": [],
+    ".iflow/commands/BMad/tasks/shard-doc.md": [],
+    ".iflow/commands/BMad/tasks/test-design.md": [],
+    ".iflow/commands/BMad/tasks/trace-requirements.md": [],
+    ".iflow/commands/BMad/tasks/validate-next-story.md": [],
+    ".ua/.understandignore": [],
+    "0-READ - DO_NOT_CHANGE.md": [],
+    "1-UPDATE - DO_NOT_CHANGE.md": [],
+    "11-CHANGELOG.md": [],
+    "12-CONTEXT.md": [],
+    "13-CONTEXT.md": [],
+    "14-POTENTIAL THINGS TODO.md": [],
+    "15-CONTEXT.md": [],
+    "16-API KEYS FREE USEAGE.md": [],
+    "17-iFLOW KEYBOARD SHORTCUTS.md": [],
+    "18-COMMON SOLUTIONS.md": [],
+    "2-WHERE AM I UPTO.md": [],
+    "20-LAST CONVO.md": [],
+    "21-GITHUB COMMIT.md": [],
+    "22-SELF-CONTAINED MODULES.md": [],
+    "24-TOOLS USED.md": [],
+    "27-HANDOFF PROMPT CREATION PROMPT.md": [],
+    "29-LINUX ACCESS.md": [],
+    "3-HOW_TO_RUN_2025_08_22.md": [],
+    "3-HOW_TO_RUN_2025_12_11.md": [],
+    "30-MY PROJECT INSTRUCTIONS.md": [],
+    "31-NEW LEVELS GROUPING LOGIC - 8 DEC 2025.md": [],
+    "33-RUNNING AI LOCALLY.md": [],
+    "4-THINGS TO DO.md": [],
+    "5-README ERRORS.md": [],
+    "acli.exe": [],
+    "AI_Continuation_Document-09Jul2026-1211.md": [],
+    "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/main.py": [
+      "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/analysis_service.py",
+      "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/database_service.py",
+      "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/grouping_service.py",
+      "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/image_service.py"
+    ],
+    "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/analysis_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/database_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/grouping_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200127/packages/analysis-service/services/image_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200127/packages/ui-app/src/App.js": [],
+    "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/main.py": [
+      "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/analysis_service.py",
+      "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/database_service.py",
+      "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/grouping_service.py",
+      "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/image_service.py"
+    ],
+    "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/analysis_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/database_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/grouping_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/services/image_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200451/packages/analysis-service/VERIFY_AFTER_UPLOAD.py": [],
+    "backup_before_complete_levels_fix_20260711_200451/packages/ui-app/src/App.js": [],
+    "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/main.py": [
+      "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/analysis_service.py",
+      "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/database_service.py",
+      "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/grouping_service.py",
+      "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/image_service.py"
+    ],
+    "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/analysis_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/database_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/grouping_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/services/image_service.py": [],
+    "backup_before_complete_levels_fix_20260711_200823/packages/analysis-service/VERIFY_AFTER_UPLOAD.py": [],
+    "backup_before_complete_levels_fix_20260711_200823/packages/ui-app/src/App.js": [],
+    "CLARIFICATION_NEEDED.md": [],
+    "convert_to_ico.py": [],
+    "CORRECTED_COMMANDS.md": [],
+    "corrected_test.py": [],
+    "CORRECTED_UNDERSTANDING.md": [],
+    "CURRENT_SESSION_STATUS.md": [],
+    "desktop.ini": [],
+    "direct_test.py": [],
+    "docs_new/architecture.md": [],
+    "docs_new/front-end-spec.md": [],
+    "docs_new/New Epics 1 and 2.txt": [],
+    "docs_new/prd.md": [],
+    "docs/Architecture_Document": [],
+    "docs/PRD": [],
+    "docs/project_brief.md": [],
+    "docs/Source_Tree": [],
+    "ENHANCED_UI_FEATURES.md": [],
+    "ENHANCED_UI_README.md": [],
+    "ENHANCED_UI_SUMMARY.md": [],
+    "EXPLANATION_BACK_TO_USER.md": [],
+    "FINAL_REALITY_CHECK.md": [],
+    "FINAL_SESSION_SUMMARY.md": [],
+    "FIREBASE_IMAGE_LEVELS_ANALYZER - Copy (7).code-workspace": [],
+    "FIREBASE_IMAGE_LEVELS_ANALYZER.code-workspace": [],
+    "fix_layout.py": [],
+    "FIX_NOTES.md": [],
+    "graphify-out/GRAPH_REPORT.md": [],
+    "graphify-out/GRAPH_TREE.html": [],
+    "graphify-out/graph.json": [],
+    "graphify-out/manifest.json": [],
+    "image_diff.txt": [],
+    "IMAGE_STRUCTURE_UNDERSTANDING.md": [],
+    "install_dependencies.bat": [],
+    "NEED_ACTUAL_IMAGES.md": [],
+    "OCR_REQUIREMENTS_FOR_OUR_PURPOSE.md": [],
+    "package.json": [],
+    "packages/analysis-service.rar": [],
+    "packages/analysis-service/debug_ocr.py": [
+      "packages/analysis-service/services/database_service.py",
+      "packages/analysis-service/services/image_service.py"
+    ],
+    "packages/analysis-service/debug_ticker_extraction.py": [
+      "packages/analysis-service/services/image_service.py"
+    ],
+    "packages/analysis-service/direct_app_test.py": [
+      "packages/analysis-service/main.py"
+    ],
+    "packages/analysis-service/main.py": [
+      "packages/analysis-service/services/database_service.py",
+      "packages/analysis-service/services/grouping_service.py",
+      "packages/analysis-service/services/image_service.py"
+    ],
+    "packages/analysis-service/minimal_test.py": [],
+    "packages/analysis-service/run_ocr_test.bat": [],
+    "packages/analysis-service/run_server.py": [
+      "packages/analysis-service/main.py"
+    ],
+    "packages/analysis-service/services/database_service.py": [],
+    "packages/analysis-service/services/grouping_service.py": [],
+    "packages/analysis-service/services/image_service_simple.py": [],
+    "packages/analysis-service/services/image_service_tesseract_backup.py": [],
+    "packages/analysis-service/services/image_service.py": [],
+    "packages/analysis-service/simple_ocr_debug.py": [],
+    "packages/analysis-service/simple_ocr_test.py": [],
+    "packages/analysis-service/simple_test_server.py": [],
+    "packages/analysis-service/temp_original.py": [],
+    "packages/analysis-service/tests/test_analysis_service.py": [],
+    "packages/analysis-service/tests/test_api_endpoints.py": [
+      "packages/analysis-service/main.py"
+    ],
+    "packages/analysis-service/tests/test_database_service.py": [
+      "packages/analysis-service/services/database_service.py"
+    ],
+    "packages/analysis-service/tests/test_grouping_service.py": [
+      "packages/analysis-service/services/grouping_service.py"
+    ],
+    "packages/analysis-service/tests/test_image_service.py": [
+      "packages/analysis-service/services/image_service.py"
+    ],
+    "packages/analysis-service/tests/test_main.py": [
+      "packages/analysis-service/main.py"
+    ],
+    "packages/analysis-service/tmp_rovodev_check2.py": [],
+    "packages/analysis-service/tmp_rovodev_detailed_check.py": [],
+    "packages/analysis-service/tmp_rovodev_test_logic.py": [
+      "packages/analysis-service/services/image_service.py"
+    ],
+    "packages/analysis-service/upload_endpoint_fix.py": [],
+    "packages/analysis-service/VERIFY_AFTER_UPLOAD.py": [],
+    "packages/ui-app/package.json": [],
+    "packages/ui-app/public/electron.js": [],
+    "packages/ui-app/public/index.html": [],
+    "packages/ui-app/public/manifest.json": [],
+    "packages/ui-app/public/robots.txt": [],
+    "packages/ui-app/README.md": [],
+    "packages/ui-app/src.rar": [],
+    "packages/ui-app/src/analysisResults.test.js": [
+      "packages/ui-app/src/App.js"
+    ],
+    "packages/ui-app/src/App_enhanced.css": [],
+    "packages/ui-app/src/App_enhanced.js": [
+      "packages/ui-app/src/App.css"
+    ],
+    "packages/ui-app/src/App_simple_enhanced.js": [
+      "packages/ui-app/src/App.css"
+    ],
+    "packages/ui-app/src/App.css": [],
+    "packages/ui-app/src/App.js": [
+      "packages/ui-app/src/App.css",
+      "packages/ui-app/src/components/AdvancedLevelFilter.js"
+    ],
+    "packages/ui-app/src/App.test.js": [
+      "packages/ui-app/src/App.js"
+    ],
+    "packages/ui-app/src/components/AdvancedLevelFilter.js": [],
+    "packages/ui-app/src/components/AdvancedLevelFilter.test.js": [
+      "packages/ui-app/src/components/AdvancedLevelFilter.js"
+    ],
+    "packages/ui-app/src/components/GroupFilter.js": [],
+    "packages/ui-app/src/index.css": [],
+    "packages/ui-app/src/index.js": [
+      "packages/ui-app/src/App.js",
+      "packages/ui-app/src/index.css",
+      "packages/ui-app/src/reportWebVitals.js"
+    ],
+    "packages/ui-app/src/reportWebVitals.js": [],
+    "packages/ui-app/src/setupTests.js": [],
+    "packages/ui-app/src/styling.test.js": [
+      "packages/ui-app/src/App.js"
+    ],
+    "process_all_images.py": [],
+    "process_images.ps1": [],
+    "Project_Summary": [],
+    "READ_ME_FIRST.md": [],
+    "REAL_WORLD_TESTING_GUIDE.md": [],
+    "remove_duplicate.py": [],
+    "requirements.txt": [],
+    "run_complete_workflow.bat": [],
+    "run_tests.py": [],
+    "search_scenario_templates.json": [],
+    "simple_conversion_test.py": [],
+    "simple_server_test.py": [],
+    "SIMPLE_SOLUTION.md": [],
+    "simple_test.py": [],
+    "START_APP.bat": [],
+    "START_BACKEND_COMPLETE.bat": [],
+    "START_BACKEND.bat": [],
+    "start_both_2.bat": [],
+    "start_both.bat": [],
+    "start_both.bat.bak.1783508115": [],
+    "START_FRESH_COMMANDS.md": [],
+    "start_server.bat": [],
+    "start_server.ps1": [],
+    "start_ui.bat": [],
+    "SYSTEM_STATUS_SUMMARY.md": [],
+    "TESSERACT_OPTIMIZATION_PLAN.md": [],
+    "test_2column_table_ocr.py": [],
+    "test_api_connectivity_fixed.py": [],
+    "test_api_connectivity.py": [],
+    "test_api.ps1": [],
+    "test_api.py": [],
+    "test_backend_dependencies.py": [],
+    "test_backend_setup.bat": [],
+    "test_conversion_logic.py": [],
+    "test_detect_ticker_sections.py": [],
+    "test_doctr.py": [],
+    "test_es_nq_detection.py": [],
+    "test_fixes.py": [],
+    "test_full_flow.py": [],
+    "test_ocr_parsing.py": [],
+    "test_ocr.py": [],
+    "test_paddle.py": [],
+    "test_slider_range.js": [],
+    "test_specific_case.py": [],
+    "test_tesseract_table_sectioning.py": [],
+    "test_ticker_api.py": [],
+    "test_visual_analysis.py": [],
+    "TICKER_DETECTION_FIX.md": [],
+    "tmp_rovodev_FINAL_STATUS.md": [],
+    "ui-app/package.json": [],
+    "ui-app/public/electron.js": [],
+    "ui-app/public/index.html": [],
+    "ui-app/public/manifest.json": [],
+    "ui-app/public/robots.txt": [],
+    "ui-app/README.md": [],
+    "ui-app/src/App.css": [],
+    "ui-app/src/App.js": [
+      "ui-app/src/App.css"
+    ],
+    "ui-app/src/App.test.js": [
+      "ui-app/src/App.js"
+    ],
+    "ui-app/src/components/AdvancedLevelFilter.js": [],
+    "ui-app/src/components/ImageUpload.js": [],
+    "ui-app/src/index.css": [],
+    "ui-app/src/index.js": [
+      "ui-app/src/App.js",
+      "ui-app/src/index.css",
+      "ui-app/src/reportWebVitals.js"
+    ],
+    "ui-app/src/reportWebVitals.js": [],
+    "ui-app/src/setupTests.js": [],
+    "UPDATE_CONFIRMATION.md": [],
+    "update_function.py": []
+  }
+}

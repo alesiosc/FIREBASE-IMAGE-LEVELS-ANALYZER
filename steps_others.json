@@ -1,0 +1,12 @@
+[
+  {"js":"window.__ONE__='NQU2026';'SET'","tag":"setNQ"},
+  {"js":"js_sel_one.js","file":true,"await":true,"tag":"selNQ"},
+  {"js":"window.__ONE__='ESU2026';'SET'","tag":"setES"},
+  {"js":"js_sel_one.js","file":true,"await":true,"tag":"selES"},
+  {"js":"window.__OPT__='Gamma Levels Intraday';'OPT'","tag":"optIA"},
+  {"js":"js_capture2.js","file":true,"await":true,"tag":"capIA"},
+  {"js":"window.__OPT__='Blindspots';'OPT'","tag":"optBK"},
+  {"js":"js_capture2.js","file":true,"await":true,"tag":"capBK"},
+  {"js":"window.__OPT__='Swing Levels';'OPT'","tag":"optSW"},
+  {"js":"js_capture2.js","file":true,"await":true,"tag":"capSW"}
+]

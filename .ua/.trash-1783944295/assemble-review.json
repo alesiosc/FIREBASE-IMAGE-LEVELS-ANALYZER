@@ -1,0 +1,25 @@
+{
+  "issues": [],
+  "warnings": [
+    "234 orphan nodes (no edges): config:.bmad-core/agent-teams/team-all.yaml, config:.bmad-core/agent-teams/team-fullstack.yaml, config:.bmad-core/agent-teams/team-ide-minimal.yaml, config:.bmad-core/agent-teams/team-no-ui.yaml, document:.bmad-core/agents/analyst.md..."
+  ],
+  "stats": {
+    "totalNodes": 566,
+    "totalEdges": 542,
+    "nodeTypes": {
+      "file": 131,
+      "function": 253,
+      "class": 5,
+      "config": 34,
+      "document": 143
+    },
+    "edgeTypes": {
+      "contains": 258,
+      "imports": 42,
+      "exports": 238,
+      "tested_by": 4
+    },
+    "orphans": 234
+  },
+  "passed": true
+}

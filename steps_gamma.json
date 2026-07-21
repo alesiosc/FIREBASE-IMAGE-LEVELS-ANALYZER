@@ -1,0 +1,8 @@
+[
+  {"js":"window.__ONE__='NQU2026';'SET'","tag":"setNQ"},
+  {"js":"js_sel_one.js","file":true,"await":true,"tag":"selNQ"},
+  {"js":"window.__ONE__='ESU2026';'SET'","tag":"setES"},
+  {"js":"js_sel_one.js","file":true,"await":true,"tag":"selES"},
+  {"js":"window.__OPT__='Gamma Levels EOD';'OPT'","tag":"setOpt"},
+  {"js":"js_capture2.js","file":true,"await":true,"tag":"capGamma"}
+]
